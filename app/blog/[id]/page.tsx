@@ -58,13 +58,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       publishedTime: article.date,
       authors: [article.author],
       tags: article.tags,
-      images: ["/og.jpg"],
+      images: ["/og.png"],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og.jpg"],
+      images: ["/og.png"],
     },
   };
 }
@@ -84,7 +84,7 @@ export default async function ArticlePage({ params }: PageProps) {
   });
 
   return (
-    <main className="flex flex-col items-center justify-center pb-16 px-6 sm:px-12 max-w-4xl mx-auto w-full">
+    <main id="main-content" tabIndex={-1} className="flex flex-col items-center justify-center pb-16 px-6 sm:px-12 max-w-4xl mx-auto w-full">
       <SectionWrapper className="w-full">
         <div className="flex flex-col gap-4 mb-8">
           <Link

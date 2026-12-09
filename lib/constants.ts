@@ -10,22 +10,64 @@ export const CONTACT_EMAIL = "y.yordanov.work@gmail.com";
 export const RESUME_PATH = "/cv.pdf";
 export const PROFILE_IMAGE = "/me.jpg";
 
+export const TECH_STACK = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Tailwind CSS",
+  "Neon Postgres",
+  "Drizzle ORM",
+  "Clerk Auth",
+  "Vercel AI SDK",
+  "Zod",
+  "shadcn/ui",
+  "Upstash / QStash",
+] as const;
+
 export const PROJECTS = [
   {
-    title: "Website Audit Tool",
+    title: "Ghosty AI",
     featured: true,
+    status: "Live product",
+    summary:
+      "A real-time canvas where teams map system designs and refine them with streaming AI.",
+    focus: "Collaborative system design",
+    image: "/projects/ghosty-ai.png",
+    imageAlt: "Ghosty AI",
+    link: "https://ghosty-ai.vercel.app/",
+    article: undefined,
+  },
+  {
+    title: "Architectural Guardrails",
+    featured: true,
+    status: "Architecture framework",
+    summary:
+      "A set of architecture patterns and automated checks for keeping AI-assisted projects consistent across sessions.",
+    focus: "Shared rules, protected paths, and drift checks",
+    image: "/projects/architectural-guardrails.svg",
+    imageAlt: "Architectural Guardrails diagram linking shared rules, a protected path, feature structure, and checks",
+    link: "https://ag-lac.vercel.app/",
+    article: undefined,
+  },
+  {
+    title: "GoBot Packs",
+    featured: true,
+    status: "Free agent toolkit",
+    summary:
+      "Nine ready-to-use prompts give Grok Bot a focused job, clear limits, and a handoff a person can review.",
+    focus: "Focused, reviewable agent tasks",
+    image: "/projects/gobot-packs.svg",
+    imageAlt: "GoBot Packs preview showing a scoped task, clear boundaries, and a review handoff",
+    link: "https://go-bot-two.vercel.app/",
+    article: undefined,
+  },
+  {
+    title: "Website Audit Tool",
+    featured: false,
     status: "Free client tool",
     summary:
-      "A privacy-minded website health check that gives businesses useful direction before the first call.",
-    description:
-      "A focused, single-page audit covering performance, technical SEO, accessibility, content clarity, and conversion readiness, with a printable report people can act on.",
-    evidence: [
-      "Five practical audit areas",
-      "No email or account required",
-      "Printable action report",
-    ],
-    tags: ["Performance", "Technical SEO", "Accessibility", "Content", "Conversion"],
-    focus: "Useful insight before the engagement starts",
+      "A free website health check with practical next steps and a printable report.",
+    focus: "Performance, SEO, accessibility, content, and conversion",
     image: "/projects/website-audit-tool.png",
     imageAlt: "Website Audit Tool homepage with URL input and five audit areas",
     link: "https://website-audit-tool-livid.vercel.app/en",
@@ -33,39 +75,31 @@ export const PROJECTS = [
   },
   {
     title: "AI Spec Blueprint",
-    featured: true,
+    featured: false,
     status: "Live product",
     summary:
-      "A system-definition layer that turns early ideas into reviewed decisions and durable context for coding agents.",
-    description:
-      "A web and CLI workflow for defining product context, architecture, schemas, guardrails, and implementation scope before an agent writes code.",
-    evidence: [
-      "Human-approved decisions",
-      "Schema-validated context",
-      "Deterministic Markdown output",
-    ],
-    tags: ["TypeScript", "Schemas", "Guardrails", "CLI workflow", "AI agents"],
+      "A web and CLI workflow for agreeing on a product's scope, architecture, and rules before an AI agent writes code.",
     focus: "Spec-first guardrails for agent-built software",
     image: "/projects/ai-spec-blueprint.png",
     imageAlt: "AI Spec Blueprint project blueprint dashboard",
+    story: {
+      challenge:
+        "AI coding agents move quickly, but ambiguous product decisions create drift, rework, and fragile features.",
+      role:
+        "Product engineer: I shaped the workflow, validation rules, CLI path, and interface that keeps decisions visible.",
+      outcome:
+        "Human-approved decisions become schema-validated context and deterministic Markdown that an agent can implement against.",
+    },
     link: "https://ai-spec-blueprint.vercel.app/",
     article: "/blog/ai-spec-blueprint-system-definition-layer",
   },
   {
     title: "PineForge",
-    featured: true,
+    featured: false,
     status: "Live product",
     summary:
-      "AI-powered Pine Script generation for TradingView, with strategy helpers and account controls.",
-    description:
-      "AI-powered Pine Script v5 generator for TradingView, with auth, rate limiting and strategy helper features.",
-    evidence: [
-      "Authentication + rate limiting",
-      "Strategy helper features",
-      "Spec-driven context files",
-    ],
-    tags: ["Next.js", "TypeScript", "Vercel AI SDK", "Neon", "Clerk"],
-    focus: "Auth, rate limiting, and strategy helpers",
+      "An AI Pine Script generator for TradingView with strategy tools and account controls.",
+    focus: "AI Pine Script generation",
     image: "/projects/pineforge.png",
     imageAlt: "PineForge",
     link: "https://pine-forge.vercel.app/",
@@ -73,18 +107,10 @@ export const PROJECTS = [
   },
   {
     title: "Finerel",
-    featured: true,
+    featured: false,
     status: "Live product",
     summary:
       "Turns overnight financial news into a relationship map and confidence-scored daily briefing.",
-    description:
-      "A relationship intelligence engine that reads overnight financial news and turns it into a structured map of company connections — partnerships, supply chains, investments — with a daily confidence-scored briefing before market open.",
-    evidence: [
-      "Relationship mapping",
-      "Confidence-scored briefing",
-      "Overnight news input",
-    ],
-    tags: ["Next.js", "TypeScript", "Vercel AI SDK", "Neon", "Clerk"],
     focus: "Financial relationships mapped into a daily briefing",
     image: "/projects/finerel.png",
     imageAlt: "Finerel",
@@ -92,30 +118,12 @@ export const PROJECTS = [
     article: undefined,
   },
   {
-    title: "Ghosty AI",
-    featured: false,
-    status: "Live product",
-    summary: "A collaborative workspace for shaping system designs with AI.",
-    description:
-      "A real-time system design workspace where teams can map ideas visually and use streaming AI responses to refine the plan.",
-    evidence: ["Collaborative canvas", "Streaming responses", "Next.js App Router"],
-    tags: ["Next.js", "Tailwind CSS", "shadcn/ui", "AI SDK"],
-    focus: "Collaborative system design with AI",
-    image: "/projects/ghosty-ai.png",
-    imageAlt: "Ghosty AI",
-    link: "https://ghosty-ai.vercel.app/",
-    article: undefined,
-  },
-  {
     title: "LeverCast AI",
     featured: false,
     status: "Live product",
-    summary: "An AI generation workflow for drafting and scheduling social content.",
-    description:
-      "AI social media tool for drafting and scheduling content across platforms, built around AI generation pipelines.",
-    evidence: ["AI generation pipelines", "Multi-platform scheduling", "Drizzle data layer"],
-    tags: ["Next.js", "Drizzle", "Vercel AI SDK"],
-    focus: "AI generation pipelines for social scheduling",
+    summary:
+      "An AI-assisted workflow for drafting and scheduling social posts across platforms.",
+    focus: "Content drafting and scheduling",
     image: "/projects/levercast-ai.png",
     imageAlt: "LeverCast AI",
     link: "https://levercast-ai.vercel.app/",

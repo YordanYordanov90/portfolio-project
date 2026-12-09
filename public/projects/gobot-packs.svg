@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="110" y1="74" x2="1465" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101928"/>
+      <stop offset="1" stop-color="#080D16"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="1140" y1="120" x2="1470" y2="820" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A5F3C1" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#A5F3C1" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1315" cy="315" r="365" fill="url(#glow)"/>
+  <path d="M0 767H1600M0 828H1600" stroke="#A5F3C1" stroke-opacity=".09"/>
+  <text x="100" y="116" fill="#A5F3C1" font-family="monospace" font-size="25" letter-spacing="5">GOBOT PACKS  /  OPERATING CONTRACTS</text>
+  <text x="100" y="300" fill="#F5F7F9" font-family="Arial, sans-serif" font-size="94" font-weight="700">Narrow work.</text>
+  <text x="100" y="405" fill="#F5F7F9" font-family="Arial, sans-serif" font-size="94" font-weight="700">Clear handoffs.</text>
+  <text x="104" y="477" fill="#AAB5C4" font-family="Arial, sans-serif" font-size="29">One focused job. Clear boundaries. A report you can review.</text>
+  <rect x="100" y="550" width="278" height="60" rx="30" fill="#A5F3C1"/>
+  <text x="139" y="590" fill="#0B1420" font-family="monospace" font-size="20" font-weight="700" letter-spacing="2">9 FREE PACKS</text>
+  <rect x="865" y="172" width="635" height="570" rx="28" fill="#111D2D" stroke="#A5F3C1" stroke-opacity=".23"/>
+  <text x="915" y="230" fill="#718096" font-family="monospace" font-size="18" letter-spacing="3">CONTRACT / HELPER</text>
+  <rect x="915" y="260" width="535" height="1" fill="#A5F3C1" fill-opacity=".18"/>
+  <text x="915" y="322" fill="#F5F7F9" font-family="Arial, sans-serif" font-size="34" font-weight="700">Inspect one page.</text>
+  <text x="915" y="370" fill="#AAB5C4" font-family="Arial, sans-serif" font-size="23">Return a concise, reviewable handoff.</text>
+  <rect x="915" y="410" width="535" height="92" rx="14" fill="#172638"/>
+  <circle cx="950" cy="445" r="7" fill="#A5F3C1"/>
+  <text x="973" y="452" fill="#E7EBF0" font-family="monospace" font-size="18">TASK</text>
+  <text x="1120" y="452" fill="#AAB5C4" font-family="Arial, sans-serif" font-size="20">One small, scoped job</text>
+  <circle cx="950" cy="480" r="7" fill="#F2C879"/>
+  <text x="973" y="487" fill="#E7EBF0" font-family="monospace" font-size="18">STOP</text>
+  <text x="1120" y="487" fill="#AAB5C4" font-family="Arial, sans-serif" font-size="20">No pay, send, or deploy</text>
+  <rect x="915" y="530" width="535" height="154" rx="14" fill="#0C1521" stroke="#A5F3C1" stroke-opacity=".2"/>
+  <text x="945" y="576" fill="#A5F3C1" font-family="monospace" font-size="18" letter-spacing="2">HANDOFF / READY FOR REVIEW</text>
+  <text x="945" y="620" fill="#F5F7F9" font-family="Arial, sans-serif" font-size="23">Findings, evidence, and next steps.</text>
+  <text x="100" y="914" fill="#718096" font-family="monospace" font-size="18" letter-spacing="3">FOCUSED TASKS  ·  HUMAN REVIEW  ·  CLEAR STOPS</text>
+</svg>

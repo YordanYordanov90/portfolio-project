@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-[55svh] w-full max-w-4xl flex-col justify-center px-6 py-20 sm:px-12">
+    <main id="main-content" tabIndex={-1} className="mx-auto flex min-h-[55svh] w-full max-w-4xl flex-col justify-center px-6 py-20 sm:px-12">
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
         404 / route not found
       </p>

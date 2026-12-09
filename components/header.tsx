@@ -1,16 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { href: "#projects", label: "Work", sectionId: "projects" },
-  { href: "#process", label: "Process", sectionId: "process" },
-  { href: "#about", label: "About", sectionId: "about" },
   { href: "#services", label: "Services", sectionId: "services" },
-  { href: "#stack", label: "Stack", sectionId: "stack" },
+  { href: "#process", label: "Approach", sectionId: "process" },
+  { href: "#about", label: "About", sectionId: "about" },
   { href: "/blog", label: "Blog", sectionId: null },
   { href: "#contact", label: "Contact", sectionId: "contact" },
 ];
@@ -20,6 +19,12 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+
+  const closeMenu = useCallback(() => {
+    setIsMenuOpen(false);
+    menuToggleRef.current?.focus();
+  }, []);
 
   const resolveHref = (link: (typeof navLinks)[number]) => {
     if (link.sectionId) {
@@ -68,20 +73,20 @@ export function Header() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setIsMenuOpen(false);
+        closeMenu();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isMenuOpen]);
+  }, [closeMenu, isMenuOpen]);
 
   return (
     <header
@@ -111,10 +116,6 @@ export function Header() {
         </nav>
 
         <div className="header-actions">
-          <span className="header-status" aria-label="Available for new opportunities">
-            <span className="header-status__dot" aria-hidden="true" />
-            <span>Available</span>
-          </span>
           <a
             href="/cv.pdf"
             download
@@ -125,6 +126,7 @@ export function Header() {
 
           <button
             type="button"
+            ref={menuToggleRef}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="header-menu-toggle focus-ring"
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
@@ -141,21 +143,18 @@ export function Header() {
         aria-hidden={!isMenuOpen}
         inert={!isMenuOpen ? true : undefined}
       >
-        <nav className="flex flex-col gap-1" aria-label="Main">
+        <nav className="flex flex-col gap-1" aria-label="Mobile">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={resolveHref(link)}
-              onClick={() => setIsMenuOpen(false)}
+              onClick={closeMenu}
               data-active={isLinkActive(link)}
               className="nav-link pressable focus-ring py-2 text-sm text-muted-foreground"
             >
               {link.label}
             </Link>
           ))}
-          <a href="/cv.pdf" download className="nav-link pressable focus-ring py-2 text-sm text-primary">
-            Download CV
-          </a>
         </nav>
       </div>
 

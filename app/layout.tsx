@@ -40,11 +40,8 @@ export const metadata: Metadata = {
   description:
     "Full-stack developer building secure, AI-powered web apps with Next.js, React, and TypeScript.",
   icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/icon.png", type: "image/png" },
-    ],
-    apple: "/favicon.svg",
+    icon: "/icon.png",
+    apple: "/icon.png",
   },
   openGraph: {
     title: "Yordan Yordanov — Full-Stack Developer",
@@ -55,9 +52,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og.jpg",
-        width: 768,
-        height: 1152,
+        url: "/og.png",
+        width: 1200,
+        height: 630,
         alt: "Yordan Yordanov — Full-Stack Developer",
       },
     ],
@@ -68,7 +65,7 @@ export const metadata: Metadata = {
     description:
       "Full-stack developer building secure, AI-powered web apps with Next.js, React, and TypeScript.",
     creator: "@yordanov_y_",
-    images: ["/og.jpg"],
+    images: ["/og.png"],
   },
 };
 

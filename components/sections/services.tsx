@@ -1,27 +1,23 @@
 "use client";
 
-import { ArrowUpRight, Bot, Layers3, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { AnimatedItem } from "@/components/section-wrapper";
 
 const services = [
   {
-    icon: Bot,
     title: "AI integrations",
-    description: "Turn a useful AI idea into a reliable feature people can actually use.",
-    deliverable: "AI workflows, streaming interfaces, and guardrails",
+    description:
+      "Build grounded AI features with clear behavior and useful safeguards.",
   },
   {
-    icon: Layers3,
     title: "Full-stack web apps",
-    description: "Ship the product around the model: auth, data, billing, and a polished interface.",
-    deliverable: "Next.js products from first screen to production",
+    description:
+      "Develop the full product around the interface, data, and user accounts.",
   },
   {
-    icon: Sparkles,
     title: "Website improvements",
-    description: "Find the friction that costs attention, then make the experience clearer and faster.",
-    deliverable: "Audits, focused redesigns, and conversion improvements",
+    description: "Find and fix the friction that makes a website harder to use.",
   },
 ];
 
@@ -31,24 +27,20 @@ export function Services() {
       <AnimatedItem>
         <div className="services-heading">
           <div>
-            <p className="services-eyebrow">How I can help</p>
-            <h2>From a sharp first screen to a product that holds up.</h2>
+            <h2>What I can help you build</h2>
           </div>
           <p>
-            Bring me a product idea, a stubborn workflow, or a website that is
-            not doing enough work. We will make the next useful version clear.
+            Work that needs thoughtful product decisions, reliable engineering,
+            and attention to the details people notice.
           </p>
         </div>
       </AnimatedItem>
 
-      <div className="services-grid">
-        {services.map(({ icon: Icon, title, description, deliverable }, index) => (
-          <AnimatedItem key={title} className="services-item" style={{ "--reveal-delay": `${index * 60}ms` } as React.CSSProperties}>
-            <Icon className="services-item__icon" aria-hidden="true" />
-            <span className="services-item__index">0{index + 1}</span>
+      <div className="services-list">
+        {services.map(({ title, description }) => (
+          <AnimatedItem key={title} className="services-item">
             <h3>{title}</h3>
             <p>{description}</p>
-            <span className="services-item__deliverable">{deliverable}</span>
           </AnimatedItem>
         ))}
       </div>

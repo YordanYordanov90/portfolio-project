@@ -12,19 +12,27 @@ const RATE_LIMIT_MINUTES = 5;
 
 function getRateLimitStatus(): { allowed: boolean; remainingMinutes: number } {
   if (typeof window === "undefined") return { allowed: true, remainingMinutes: 0 };
-  
-  const lastSubmit = localStorage.getItem(RATE_LIMIT_KEY);
-  if (!lastSubmit) return { allowed: true, remainingMinutes: 0 };
 
-  const lastSubmitTime = parseInt(lastSubmit, 10);
-  const now = Date.now();
-  const minutesSinceLastSubmit = (now - lastSubmitTime) / (1000 * 60);
+  try {
+    const lastSubmit = localStorage.getItem(RATE_LIMIT_KEY);
+    if (!lastSubmit) return { allowed: true, remainingMinutes: 0 };
 
-  if (minutesSinceLastSubmit < RATE_LIMIT_MINUTES) {
-    return {
-      allowed: false,
-      remainingMinutes: Math.ceil(RATE_LIMIT_MINUTES - minutesSinceLastSubmit),
-    };
+    const lastSubmitTime = Number(lastSubmit);
+    const now = Date.now();
+    if (!Number.isFinite(lastSubmitTime) || lastSubmitTime <= 0 || lastSubmitTime > now) {
+      return { allowed: true, remainingMinutes: 0 };
+    }
+
+    const minutesSinceLastSubmit = (now - lastSubmitTime) / (1000 * 60);
+
+    if (minutesSinceLastSubmit < RATE_LIMIT_MINUTES) {
+      return {
+        allowed: false,
+        remainingMinutes: Math.ceil(RATE_LIMIT_MINUTES - minutesSinceLastSubmit),
+      };
+    }
+  } catch {
+    // Browser storage is a convenience for the cooldown, not a requirement for sending.
   }
 
   return { allowed: true, remainingMinutes: 0 };
@@ -32,7 +40,11 @@ function getRateLimitStatus(): { allowed: boolean; remainingMinutes: number } {
 
 function setRateLimit() {
   if (typeof window !== "undefined") {
-    localStorage.setItem(RATE_LIMIT_KEY, Date.now().toString());
+    try {
+      localStorage.setItem(RATE_LIMIT_KEY, Date.now().toString());
+    } catch {
+      // Keep a successful send successful when browser storage is unavailable.
+    }
   }
 }
 
@@ -256,7 +268,7 @@ export function Footer() {
             <div className="flex flex-col gap-3 pt-1">
               <button
                 type="submit"
-                disabled={status === "sending" || status === "success" || status === "rate_limited" || status === "fallback"}
+                disabled={status === "sending" || status === "success"}
                 className="btn-primary focus-ring relative w-full overflow-hidden disabled:pointer-events-none disabled:opacity-60"
               >
                 <span

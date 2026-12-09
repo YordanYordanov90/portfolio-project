@@ -14,6 +14,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="site-shell relative min-h-screen">
+      <a className="skip-link focus-ring" href="#main-content">
+        Skip to content
+      </a>
       <Header />
       <div className="relative z-[1] pt-[var(--header-height)]">{children}</div>
       <Footer />

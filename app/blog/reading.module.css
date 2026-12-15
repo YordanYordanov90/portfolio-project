@@ -67,9 +67,13 @@
   position: relative;
   min-width: 0;
   padding: var(--space-inset);
+  border: 1px solid var(--glass-card-border);
   border-radius: var(--radius-card);
-  background: var(--color-card);
-  box-shadow: var(--shadow-card), inset 0 0 0 1px var(--color-shadow);
+  background-color: var(--glass-card-fill);
+  background-image: var(--glass-card-sheen);
+  -webkit-backdrop-filter: var(--glass-card-filter);
+  backdrop-filter: var(--glass-card-filter);
+  box-shadow: var(--glass-card-shadow);
 }
 .label, .meta {
   color: var(--color-muted);

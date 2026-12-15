@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/space-grotesk/index.css";
+import "@fontsource-variable/manrope/index.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 import "../tokens.css";
 import "./new-ui.css";

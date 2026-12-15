@@ -8,7 +8,6 @@ import {
 import { ContactForm } from "@/components/contact-form";
 import articles from "@/articles/articles.json";
 import { CONTACT_EMAIL, PROFILE_IMAGE, PROJECTS, RESUME_PATH, SOCIAL_LINKS, TECH_STACK } from "@/lib/constants";
-import "@fontsource-variable/inter-tight/index.css";
 import { GalaxyBackdrop } from "./galaxy-backdrop";
 import s from "./catalogue.module.css";
 

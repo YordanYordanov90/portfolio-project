@@ -5,7 +5,6 @@ import {
   MousePointer2, Network, PanelsTopLeft, Server, Database, Sparkles,
 } from "lucide-react";
 import { CONTACT_EMAIL, PROFILE_IMAGE, PROJECTS, RESUME_PATH, SOCIAL_LINKS } from "@/lib/constants";
-import "@fontsource-variable/inter-tight/index.css";
 import s from "./profile.module.css";
 
 export const metadata = {

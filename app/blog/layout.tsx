@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, BookOpen } from "lucide-react";
 import { GalaxyBackdrop } from "@/components/profile-catalogue/galaxy-backdrop";
-import "@fontsource-variable/inter-tight/index.css";
 import s from "./reading.module.css";
 
 export default function BlogLayout({ children }: Readonly<{ children: React.ReactNode }>) {

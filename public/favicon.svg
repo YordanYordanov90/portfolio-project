@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
   <title>Yordanov monogram</title>
-  <rect width="64" height="64" rx="14" fill="#11100f" />
-  <rect x="7" y="7" width="50" height="50" rx="11" fill="none" stroke="#3a352e" stroke-width="2" />
-  <path d="M17 18h8l7 10 7-10h8L36 34v13h-8V34L17 18Z" fill="#f1e6d2" />
+  <rect width="64" height="64" rx="15" fill="#171614" />
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="none" stroke="#38322c" stroke-width="1" />
+  <ellipse cx="32" cy="33" rx="25" ry="12" transform="rotate(-32 32 33)" fill="none" stroke="#693b25" stroke-width="1.8" />
+  <path d="M15 19h8l9 12 9-12h8L36 37v12h-8V37L15 19Z" fill="#ff7b22" />
+  <path d="M49 7.5 50.4 11l3.6 1.5-3.6 1.4L49 17.5l-1.4-3.6-3.6-1.4 3.6-1.5L49 7.5Z" fill="#ffd1a2" />
 </svg>

@@ -7,8 +7,9 @@ import { Footer } from "@/components/sections/footer";
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isDemo = pathname.startsWith("/demo");
+  const isBlog = pathname === "/blog" || pathname.startsWith("/blog/");
 
-  if (isDemo) {
+  if (pathname === "/" || isDemo || isBlog) {
     return <>{children}</>;
   }
 

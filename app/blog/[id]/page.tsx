@@ -1,9 +1,10 @@
-import { SectionWrapper } from "@/components/section-wrapper";
 import Link from "next/link";
-import { ArrowLeft, Calendar, User, Tag } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import articles from "@/articles/articles.json";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { formatArticleDate } from "../format";
+import s from "../reading.module.css";
 
 const BASE_URL = "https://yordanov.vercel.app";
 
@@ -71,101 +72,69 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ArticlePage({ params }: PageProps) {
   const { id } = await params;
-  const article: Article | undefined = articles.find((a) => a.id === id);
+  const article: Article | undefined = articles.find(a => a.id === id);
+  if (!article) notFound();
 
-  if (!article) {
-    notFound();
-  }
-
-  const formattedDate = new Date(article.date).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const related = articles
+    .filter(post => post.id !== article.id)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 2);
 
   return (
-    <main id="main-content" tabIndex={-1} className="flex flex-col items-center justify-center pb-16 px-6 sm:px-12 max-w-4xl mx-auto w-full">
-      <SectionWrapper className="w-full">
-        <div className="flex flex-col gap-4 mb-8">
-          <Link
-            href="/blog"
-            className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-foreground mb-4 w-fit transition-colors"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Blog
-          </Link>
+    <>
+      <article className={s.article}>
+        <header className={s.card}>
+          <p className={s.label}>/ {article.category}</p>
+          <h1 className={s.title}>{article.title}</h1>
+          <p className={s.meta}>
+            <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
+            <span aria-hidden="true">·</span> {article.author}
+          </p>
+          <ul className={s.tags} aria-label="Article tags">
+            {article.tags.map(tag => <li key={tag}>{tag}</li>)}
+          </ul>
+        </header>
 
-          <div className="flex items-center gap-4 text-sm text-muted-foreground mb-2">
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-4 w-4" />
-              {formattedDate}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <User className="h-4 w-4" />
-              {article.author}
-            </span>
-          </div>
-
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary w-fit">
-            <Tag className="h-4 w-4" />
-            {article.category}
-          </span>
-
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-tight">
-            {article.title}
-          </h1>
-
-          <div className="flex flex-wrap gap-2 mt-2">
-            {article.tags.map((tag) => (
-              <span
-                key={tag}
-                className="text-xs font-medium px-3 py-1 rounded-full bg-muted text-muted-foreground"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <article className="prose prose-lg dark:prose-invert max-w-none">
-          <div className="space-y-12 mt-12">
-            {article.content.map((section, idx) => (
-              <section key={idx} className="group">
-                <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-4 group-hover:text-primary transition-colors">
+        <div className={s.card}>
+          <details className={s.contents}>
+            <summary>On this page</summary>
+            <nav aria-label="Article sections">
+              <ol>
+                {article.content.map(section => (
+                  <li key={section.section}><a href={`#${section.section}`}>{section.heading}</a></li>
+                ))}
+              </ol>
+            </nav>
+          </details>
+          <div className={s.prose}>
+            {article.content.map(section => (
+              <section key={section.section} id={section.section}>
+                <h2>
                   {section.link ? (
-                    <a
-                      href={section.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 underline decoration-border underline-offset-4 transition-colors hover:decoration-primary"
-                    >
-                      {section.heading}
-                      <span className="text-base font-normal" aria-hidden="true">
-                        ↗
-                      </span>
+                    <a href={section.link} target="_blank" rel="noopener noreferrer">
+                      {section.heading} <ArrowUpRight aria-hidden="true" />
                     </a>
-                  ) : (
-                    section.heading
-                  )}
+                  ) : section.heading}
                 </h2>
-                <p className="text-muted-foreground leading-relaxed text-lg">
-                  {section.body}
-                </p>
+                <p>{section.body}</p>
               </section>
             ))}
           </div>
-        </article>
-
-        <div className="mt-16 pt-8 border-t border-border">
-          <Link
-            href="/blog"
-            className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to all articles
-          </Link>
+          <Link className={s.backLink} href="/blog"><ArrowLeft aria-hidden="true" /> Back to all articles</Link>
         </div>
-      </SectionWrapper>
-    </main>
+      </article>
+
+      <section className={s.card} aria-labelledby="related-title">
+        <p className={s.label}>/ keep reading</p>
+        <h2 id="related-title" className={s.postTitle}>More articles</h2>
+        <div className={s.related}>
+          {related.map(post => (
+            <Link key={post.id} href={`/blog/${post.id}`}>
+              {post.title} <ArrowUpRight aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

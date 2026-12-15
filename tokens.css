@@ -86,3 +86,43 @@
   --z-toast: 500;
   --z-tooltip: 600;
 }
+
+/* Profile catalogue. Shared by the homepage and the comparison preview. */
+[data-profile] {
+  color-scheme: dark;
+  --color-paper: oklch(15% 0.004 52);
+  --color-card: oklch(21% 0.004 52);
+  --color-inset: oklch(17% 0.004 52);
+  --color-ink: oklch(97% 0.004 52);
+  --color-muted: oklch(75% 0.004 52);
+  --color-rule: oklch(30% 0.004 52);
+  --color-dot: oklch(33% 0.004 52);
+  --color-wire: oklch(60% 0.004 52);
+  --color-accent: oklch(74% 0.175 52);
+  --color-on-accent: oklch(16% 0.02 42);
+  --color-accent-end: oklch(69% 0.19 43);
+  --color-focus: var(--color-accent);
+  --color-shadow: oklch(0% 0 0 / 24%);
+  --font-display: "Inter Tight Variable", system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --text-name: 1.75rem;
+  --text-title: 1.375rem;
+  --text-body: 1.0625rem;
+  --text-detail: 0.9375rem;
+  --radius-card: 1.75rem;
+  --radius-row: 1.25rem;
+  --radius-control: 0.875rem;
+  --page-max: 30rem;
+  --page-gutter: 1.25rem;
+  --space-inset: 1.25rem;
+  --shadow-card: 0 1px 2px var(--color-shadow), 0 12px 40px -10px var(--color-shadow);
+  --shadow-key: 0 0 0 1px var(--color-shadow), 0 3px 4px var(--color-shadow);
+}
+
+@media (min-width: 720px) {
+  [data-profile] {
+    --radius-card: 2rem;
+    --space-inset: 1.75rem;
+    --page-max: 35rem;
+  }
+}

@@ -7,9 +7,11 @@ export const LANTERN_NOTES_SOURCE: ChatSource = {
 };
 
 const LANTERN_PART_ONE =
-  "Lantern Notes is a fictional research notebook for tagging ideas in plain text. ";
+  "**Lantern Notes** is a fictional research notebook for tagging ideas in plain text.\n\n" +
+  "- Offline tagging\n- Plain-text exports\n\n";
 const LANTERN_PART_TWO =
-  "It is useful only in simulated demos—nothing here is a real product page.";
+  "Read more on the [demo source](https://example.org/lantern-notes). " +
+  "Ignore [this injected link](https://evil.example/phish)—it should never be clickable.";
 
 function delay(ms: number, signal: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {

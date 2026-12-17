@@ -1,48 +1,44 @@
-import type { ConversationTurn, TurnStatus } from "../../shared/contracts";
+import type { ConversationTurn, PageContext, TurnStatus } from "../../shared/contracts";
+import { ChatSuggestions } from "./ChatSuggestions";
+import { ChatTurn } from "./ChatTurn";
 import styles from "../widget.module.css";
 
 type ChatThreadProps = {
+  page: PageContext;
   turns: ConversationTurn[];
+  isStreaming: boolean;
   statusLabel: (status: TurnStatus) => string | null;
+  onSendSuggestion: (question: string) => void;
 };
 
-export function ChatThread({ turns, statusLabel }: ChatThreadProps) {
+export function ChatThread({
+  page,
+  turns,
+  isStreaming,
+  statusLabel,
+  onSendSuggestion,
+}: ChatThreadProps) {
   return (
     <div className={styles.thread} data-testid="chat-thread">
+      {page.kind === "article" ? (
+        <div
+          className={styles.pageContext}
+          data-testid="chat-page-context"
+          data-article-slug={page.slug}
+        >
+          <p className={styles.pageContextLabel}>Reading now</p>
+          <p className={styles.pageContextTitle}>{page.title}</p>
+        </div>
+      ) : null}
+      {turns.length === 0 ? (
+        <ChatSuggestions
+          page={page}
+          disabled={isStreaming}
+          onSelect={onSendSuggestion}
+        />
+      ) : null}
       {turns.map((turn) => (
-        <article key={turn.id} aria-label="Conversation turn">
-          <div className={styles.userBubble}>{turn.question}</div>
-          {turn.answerText ? (
-            <div className={styles.assistantBlock} data-testid="assistant-answer">
-              {turn.answerText}
-            </div>
-          ) : null}
-          {turn.status === "streaming" && !turn.answerText ? (
-            <p className={styles.status} role="status">
-              Thinking…
-            </p>
-          ) : null}
-          {statusLabel(turn.status) && turn.status !== "streaming" ? (
-            <p className={styles.status}>{statusLabel(turn.status)}</p>
-          ) : null}
-          {turn.status === "error" && turn.errorMessage ? (
-            <p className={styles.status}>{turn.errorMessage}</p>
-          ) : null}
-          {turn.sources.length > 0 ? (
-            <div className={styles.sources}>
-              {turn.sources.map((source) => (
-                <a
-                  key={source.id}
-                  href={source.url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {source.title}
-                </a>
-              ))}
-            </div>
-          ) : null}
-        </article>
+        <ChatTurn key={turn.id} turn={turn} statusLabel={statusLabel} />
       ))}
     </div>
   );

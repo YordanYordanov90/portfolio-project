@@ -100,6 +100,7 @@ export function ChatWidget({
         <Suspense fallback={null}>
           <ChatPanel
             open={open}
+            page={page}
             simulated={simulated}
             conversation={conversation}
             onMinimize={() => {

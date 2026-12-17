@@ -49,8 +49,7 @@ describe("ChatWidget (simulated transport)", () => {
 
     const answer = await screen.findByTestId("assistant-answer");
     expect(answer).toHaveTextContent("fictional research notebook");
-    expect(answer).not.toHaveTextContent("real product page");
-    await waitFor(() => expect(answer).toHaveTextContent("real product page"));
+    await waitFor(() => expect(answer).toHaveTextContent("demo source"));
     await waitFor(() => {
       expect(
         screen.getByRole("link", { name: LANTERN_NOTES_SOURCE.title }),
@@ -112,6 +111,9 @@ describe("ChatWidget (simulated transport)", () => {
     await openPanel(user);
     expect(screen.getByText("Hello")).toBeInTheDocument();
     expect(screen.getByTestId("assistant-answer")).toHaveTextContent("Lantern Notes");
+    expect(
+      screen.getByRole("link", { name: "demo source" }),
+    ).toHaveAttribute("href", LANTERN_NOTES_SOURCE.url);
     expect(screen.getByRole("textbox")).toHaveValue("Follow up");
   });
 
@@ -126,7 +128,8 @@ describe("ChatWidget (simulated transport)", () => {
     expect(screen.getByTestId("assistant-answer")).toHaveTextContent("press Stop");
     await user.type(screen.getByRole("textbox"), "Draft");
     await user.click(screen.getByRole("button", { name: "New chat" }));
-    expect(screen.getByTestId("chat-thread")).toBeEmptyDOMElement();
+    expect(screen.queryByRole("article", { name: "Conversation turn" })).toBeNull();
+    expect(screen.getByTestId("chat-suggestions")).toBeInTheDocument();
     expect(screen.getByRole("textbox")).toHaveValue("");
   });
 

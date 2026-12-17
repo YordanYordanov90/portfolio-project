@@ -141,10 +141,10 @@ Start with the working [ChatPanel](../../features/portfolio-chat/client/ChatPane
 
 Extend the Step 4 components. Add the following children under `client/components/` as you implement each state.
 
-- [ ] **ChatSuggestions.tsx** — Render inside `ChatThread` only when there are no turns. Show “Ask me about Yordan’s projects, skills or writing.” on home and three stacked questions for the current page. Pass the selected text directly to the same `send` callback used by the composer. Exercise blog and article states with fixtures until Step 13.
-- [ ] **ChatTurn.tsx** — Extract the existing `<article>` from the thread loop. Render one `ConversationTurn` with its question, answer, waiting state, interruption or error. Keep `turn.id` as the React key in `ChatThread`.
-- [ ] **ChatSources.tsx** — Move the source link loop into this child of `ChatTurn`. Pass only that turn’s validated sources. Render nothing for an empty list and use each source ID as its key.
-- [ ] Pass the current `page` from `ChatWidget` through `ChatPanel` to `ChatThread`. Keep “Reading now” and the full wrapping article title above both empty and populated states so they remain visible after the first question. Preserve each turn’s original `pageAtSend`.
+- [x] **ChatSuggestions.tsx** — Render inside `ChatThread` only when there are no turns. Show “Ask me about Yordan’s projects, skills or writing.” on home and three stacked questions for the current page. Pass the selected text directly to the same `send` callback used by the composer. Exercise blog and article states with fixtures until Step 13.
+- [x] **ChatTurn.tsx** — Extract the existing `<article>` from the thread loop. Render one `ConversationTurn` with its question, answer, waiting state, interruption or error. Keep `turn.id` as the React key in `ChatThread`.
+- [x] **ChatSources.tsx** — Move the source link loop into this child of `ChatTurn`. Pass only that turn’s validated sources. Render nothing for an empty list and use each source ID as its key.
+- [x] Pass the current `page` from `ChatWidget` through `ChatPanel` to `ChatThread`. Keep “Reading now” and the full wrapping article title above both empty and populated states so they remain visible after the first question. Preserve each turn’s original `pageAtSend`.
 
 The resulting component tree should look like this.
 
@@ -166,10 +166,12 @@ ChatWidget
 | Blog | What topics does Yordan cover? · Where should I start? · Which posts discuss AI? |
 | Article | Summarize this article · Explain the main idea · What should I try first? |
 
-- [ ] Align compact user bubbles right and answers left. Allow paragraphs, lists and code through a restricted Markdown renderer. Disable raw HTML, embedded media and arbitrary links. Render only destinations matched to validated source metadata. Show source titles below the relevant answer. Wrap long strings and scroll wide code inside its block.
-- [ ] Keep the multiline “Ask a question…” composer and notice visible below the thread. Public copy reads “Messages go to OpenAI. Avoid sensitive details.” Enter sends, Shift+Enter inserts a newline and Enter during input method composition does nothing. Guard against blank input, double clicks and simultaneous sends from every entry point.
+- [x] Align compact user bubbles right and answers left. Allow paragraphs, lists and code through a restricted Markdown renderer. Disable raw HTML, embedded media and arbitrary links. Render only destinations matched to validated source metadata. Show source titles below the relevant answer. Wrap long strings and scroll wide code inside its block.
+- [x] Keep the multiline “Ask a question…” composer and notice visible below the thread. Public copy reads “Messages go to OpenAI. Avoid sensitive details.” Enter sends, Shift+Enter inserts a newline and Enter during input method composition does nothing. Guard against blank input, double clicks and simultaneous sends from every entry point.
 
 **Check** · Each starter sends once. Type a multiline question and test keyboard composition. In a component test, change the page prop with an empty thread, then with messages. The page label changes, previous messages remain and suggestions appear only when empty.
+
+**Step 5 review** · Added `ChatSuggestions.tsx`, `ChatTurn.tsx`, `ChatSources.tsx`, `AssistantMarkdown.tsx` and `chatStarters.ts`; `page` flows from `ChatWidget` through `ChatPanel` to `ChatThread` with article “Reading now” context. Installed `react-markdown` and `remark-gfm`. Simulated transport demonstrates Markdown, allowed links and blocked destinations. Added `portfolio-chat-empty-states.test.tsx` and `portfolio-chat-markdown.test.tsx`. All 39 chat tests, lint, TypeScript and production build passed.
 
 ### 6. Make interruptions predictable
 

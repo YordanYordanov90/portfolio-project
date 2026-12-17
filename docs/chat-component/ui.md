@@ -75,6 +75,7 @@ Only offer prompts supported by published content. On navigation, update the pag
 ## Interaction and recovery
 
 - Enter sends, Shift+Enter adds a line. Ignore Enter during IME composition. Disable empty submissions and duplicate sends.
+- Selecting a starter sends that question once and returns focus to the composer. Preserve any unsent draft and keep the composer read-only while streaming.
 - Minimize preserves the draft and thread. Stop cancels generation and marks partial text as interrupted. New chat cancels any stream and clears the local thread and draft.
 - Scroll with incoming text only if the reader is already near the bottom. Otherwise show “Jump to latest”.
 - Escape minimizes. Move focus inside on open. Trap focus only in mobile modal mode. Announce status and completed answers once, never token by token.

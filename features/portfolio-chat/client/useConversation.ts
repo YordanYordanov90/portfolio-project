@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { validateSources } from "./lib/validateSources";
+
 import type {
   ConversationTurn,
   PageContext,
@@ -39,6 +41,7 @@ export function useConversation({ page, sendMessage }: UseConversationOptions) {
 
   const attemptRef = useRef(0);
   const abortRef = useRef<AbortController | null>(null);
+  const sendingRef = useRef(false);
 
   useEffect(() => {
     return () => {
@@ -55,11 +58,12 @@ export function useConversation({ page, sendMessage }: UseConversationOptions) {
   }, []);
 
   const send = useCallback(
-    async (rawQuestion: string) => {
+    async (rawQuestion: string, origin: "composer" | "starter") => {
       const question = rawQuestion.trim();
-      if (!question || activeTurnId !== null) {
+      if (!question || sendingRef.current) {
         return;
       }
+      sendingRef.current = true;
 
       const attemptId = ++attemptRef.current;
       const turnId = createTurnId();
@@ -77,7 +81,9 @@ export function useConversation({ page, sendMessage }: UseConversationOptions) {
 
       setTurns((current) => [...current, turn]);
       setActiveTurnId(turnId);
-      setDraft("");
+      if (origin === "composer") {
+        setDraft("");
+      }
 
       const isCurrentAttempt = () => attemptRef.current === attemptId;
 
@@ -99,7 +105,7 @@ export function useConversation({ page, sendMessage }: UseConversationOptions) {
           },
           onSources: (sources) => {
             if (!isCurrentAttempt()) return;
-            patchTurn(turnId, { sources });
+            patchTurn(turnId, { sources: validateSources(sources) });
           },
         });
 
@@ -129,9 +135,10 @@ export function useConversation({ page, sendMessage }: UseConversationOptions) {
           setActiveTurnId(null);
           abortRef.current = null;
         }
+        sendingRef.current = false;
       }
     },
-    [activeTurnId, patchTurn, sendMessage, turns],
+    [patchTurn, sendMessage, turns],
   );
 
   const stop = useCallback(() => {
@@ -142,6 +149,7 @@ export function useConversation({ page, sendMessage }: UseConversationOptions) {
     attemptRef.current += 1;
     abortRef.current?.abort();
     abortRef.current = null;
+    sendingRef.current = false;
     setActiveTurnId(null);
     setTurns([]);
     setDraft("");

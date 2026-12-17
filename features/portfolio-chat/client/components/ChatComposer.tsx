@@ -1,6 +1,8 @@
+import type { Ref } from "react";
 import styles from "../widget.module.css";
 
 type ChatComposerProps = {
+  inputRef: Ref<HTMLTextAreaElement>;
   simulated: boolean;
   draft: string;
   isStreaming: boolean;
@@ -10,6 +12,7 @@ type ChatComposerProps = {
 };
 
 export function ChatComposer({
+  inputRef,
   simulated,
   draft,
   isStreaming,
@@ -25,15 +28,16 @@ export function ChatComposer({
         onSubmit();
       }}
     >
-      {simulated ? (
-        <p className={styles.notice}>
-          Simulated answers. Nothing is sent to OpenAI.
-        </p>
-      ) : null}
+      <p className={styles.notice}>
+        {simulated
+          ? "Simulated answers. Nothing is sent to OpenAI."
+          : "Messages go to OpenAI. Avoid sensitive details."}
+      </p>
       <label className={styles.visuallyHidden} htmlFor="portfolio-chat-input">
         Ask a question
       </label>
       <textarea
+        ref={inputRef}
         autoFocus
         id="portfolio-chat-input"
         className={styles.textarea}
@@ -47,7 +51,7 @@ export function ChatComposer({
           onSubmit();
         }}
         placeholder="Ask a question…"
-        disabled={isStreaming}
+        readOnly={isStreaming}
       />
       <div className={styles.actions}>
         {isStreaming ? (

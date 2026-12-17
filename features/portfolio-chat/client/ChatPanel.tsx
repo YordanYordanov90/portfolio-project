@@ -1,16 +1,19 @@
 "use client";
 
+import { useRef } from "react";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { ChatComposer } from "./components/ChatComposer";
 import { ChatHeader } from "./components/ChatHeader";
 import { ChatThread } from "./components/ChatThread";
 import { useMobileChatModal } from "./lib/useChatPanelShell";
+import type { PageContext } from "../shared/contracts";
 import type { ConversationController } from "./useConversation";
 import { BorderBeam } from "./components/BorderBeam";
 import styles from "./widget.module.css";
 
 type ChatPanelProps = {
   open: boolean;
+  page: PageContext;
   simulated: boolean;
   conversation: ConversationController;
   onMinimize: () => void;
@@ -25,10 +28,12 @@ export function ChatPanel({ open, ...props }: ChatPanelProps) {
 }
 
 function PanelContents({
+  page,
   simulated,
   conversation,
   onMinimize,
 }: Omit<ChatPanelProps, "open">) {
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const present = useIsPresent();
   const reduced = useReducedMotion();
   const mobileModal = useMobileChatModal(present);
@@ -49,7 +54,7 @@ function PanelContents({
     if (isStreaming || !draft.trim()) {
       return;
     }
-    void send(draft);
+    void send(draft, "composer");
   };
 
   return (
@@ -84,8 +89,21 @@ function PanelContents({
         exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.09 } }}
       >
         <ChatHeader onReset={reset} onMinimize={onMinimize} />
-        <ChatThread turns={turns} statusLabel={statusLabel} />
+        <ChatThread
+          page={page}
+          turns={turns}
+          isStreaming={isStreaming}
+          statusLabel={statusLabel}
+          onSendSuggestion={(question) => {
+            if (isStreaming || !question.trim()) {
+              return;
+            }
+            inputRef.current?.focus({ preventScroll: true });
+            void send(question, "starter");
+          }}
+        />
         <ChatComposer
+          inputRef={inputRef}
           simulated={simulated}
           draft={draft}
           isStreaming={isStreaming}

@@ -1,0 +1,44 @@
+# Portfolio architecture
+
+The [portfolio](product.md) is a Next.js 16 App Router application using React 19 and TypeScript. Content lives in the repository. Publishing changes requires a new build. The contact form submits directly from the browser to Web3Forms. The site has no application database or custom submission endpoint.
+
+## Routes and rendering
+
+[Root layout](../app/layout.tsx) wraps pages in [SiteChrome](../components/site-chrome.tsx). This client component checks the pathname and bypasses the shared header and footer for the homepage, blog, and demo routes.
+
+| Route | Responsibility |
+| --- | --- |
+| `/` | [Home](../app/page.tsx) renders [ProfileCatalogue](../components/profile-catalogue/profile-catalogue.tsx), which owns the introduction, section navigation, services, project presentation, recent writing, and contact area. |
+| `/blog` | The [index](../app/blog/page.tsx) sorts articles by descending date. The [blog layout](../app/blog/layout.tsx) supplies shared reading navigation. |
+| `/blog/[id]` | The [article page](../app/blog/%5Bid%5D/page.tsx) generates static parameters and metadata from article records. Unknown IDs call `notFound()`. |
+| `/demo/profile` | A separate [preview](../app/demo/profile/page.tsx) shares portfolio data and requests no indexing. It remains publicly accessible. |
+
+Tailwind CSS 4 and global styles support the site. CSS Modules scope the catalogue, blog, and preview styles. [GalaxyBackdrop](../components/profile-catalogue/galaxy-backdrop.tsx) loads the decorative animation only in the browser and skips it when reduced motion is requested.
+
+## Content ownership
+
+- [Shared constants](../lib/constants.ts) hold projects, technology names, profile links, email, and asset paths. The catalogue selects Ghosty AI by exact title. Renaming it also requires updating the selection and featured link text.
+- [Article records](../articles/articles.json) feed the catalogue, blog, article metadata, and [sitemap](../app/sitemap.ts). Keep IDs unique and stable, use sortable ISO dates, and include at least one content section because metadata reads the first body. Section identifiers serve as in-page anchors.
+- When changing the public domain, check metadata, [robots](../app/robots.ts), and the sitemap together. The site URL appears in multiple files.
+
+## Contact boundary
+
+```mermaid
+flowchart LR
+  subgraph Browser
+    Form[ContactForm] --> Checks[Client checks]
+    Checks -->|Valid and configured| Send[Submit message]
+    Send -->|After success| Storage[(localStorage)]
+    Storage -->|Last send time| Checks
+  end
+  Send -->|HTTPS POST| Provider[Web3Forms]
+  Provider -->|Response| Form
+```
+
+[ContactForm](../components/contact-form.tsx) owns the Zod schema, spam checks, cooldown, and submission feedback. These browser checks can be bypassed. The cooldown depends on local storage and cannot enforce a global limit.
+
+Configure `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` before building to enable submission. Its value is visible to visitors. Keep private credentials out of client code. Without the key, the form offers an email fallback.
+
+## Verification
+
+Run `npm run dev` for local review. Check homepage navigation, a case study, an unknown article ID, reduced motion, and the contact fallback without sending a real message. Use `npm run lint`, `npx tsc --noEmit`, and `npm run build` for code changes. The [package scripts](../package.json) use Webpack for production builds and define no automated test command.

@@ -28,14 +28,23 @@ type PageContext =
   | { kind: 'blog' }
   | { kind: 'article'; slug: string; title: string }
 
+type Invitation = { label: string, compactLabel?: string, draft: string }
+
 type ChatWidgetProps = {
+  invitations?: {
+    initial: Invitation
+    contextual?: Invitation
+    suppressed?: boolean
+  }
   endpoint: string
   page: PageContext
   accent?: string // Opaque #RGB or #RRGGBB, otherwise use the Paper default
 }
 ~~~
 
-In Phase 3, move the homepage host into the shared layout, removing its original mount. It maps the current route to page props and renders ChatWidget. A thin POST route at `app/api/chat/route.ts` delegates to the server handler. Verify actual route names and content format before wiring either adapter. Keep the shared layout server-rendered.
+The development homepage host owns invitation copy, form focus and the Selected work observer. It supplies contextual copy only while that section intersects the viewport. The widget owns visible time and dismissal in memory. Omit invitations for a manual launcher. Selecting a prompt fills an empty draft locally and leaves submission to the visitor.
+
+In Step 13, move the homepage host into the shared layout, removing its original mount. It maps the current route to page props and renders ChatWidget. A thin POST route at `app/api/chat/route.ts` delegates to the server handler. Verify actual route names and content format before wiring either adapter. Keep the shared layout server-rendered.
 
 Use React, TypeScript, CSS Modules and Motion for React. Reuse local shadcn/ui or AI Elements primitives where helpful. Use the Vercel AI SDK with OpenAI on the server. No database, Python service, authentication, browser storage or background agent in V1.
 

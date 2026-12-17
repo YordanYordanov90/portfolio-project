@@ -13,9 +13,17 @@ Use [React Bits Orb](https://reactbits.dev/backgrounds/orb) for the silhouette a
 - Give it the accessible name “Ask YordanovLab AI”. Show the same label on hover or keyboard focus. Never open automatically or play audio.
 - Keep the launcher fixed while scrolling. Only its visible hit area should intercept clicks. Loading the page and opening the panel make no AI requests.
 
+### Homepage invitations
+
+After 2 visible seconds, show “Ask me about my projects”. From 20 visible seconds onward, show “Curious how I built these?” when Selected work is in view. Below 640 px use “Ask about my projects” and “How I built these”. Each button appears once for five seconds. Hidden tabs pause the clock.
+
+Keep focus on the page. Suppress prompts during form entry. Orb hover or keyboard focus dismisses the current prompt, as does leaving Selected work for the contextual prompt. Keep a focused invitation until blur or activation. Opening chat ends invitations until the widget remounts. Selecting an invitation fills an empty composer for editing without sending.
+
+Use the launcher label and beam beside the orb with a minimum 44 px target. Fade in from 8 px away over 250 ms and fade out over 180 ms. Skip movement and the beam for reduced motion and forced colors.
+
 ## Motion
 
-Use [Motion for React](https://motion.dev/docs/react) for the transition. Study [Morphing Popover](https://motion-primitives.com/docs/morphing-popover) for the expansion. Skip [Ripple](https://magicui.design/docs/components/ripple) and [Border Beam](https://magicui.design/docs/components/border-beam) in V1 to keep attention on the orb.
+Use [Motion for React](https://motion.dev/docs/react) for the transition. Study [Morphing Popover](https://motion-primitives.com/docs/morphing-popover) for the expansion. Use a thin [Border Beam](https://magicui.design/docs/components/border-beam) around the open panel and the launcher label during hover or keyboard focus. Pause it in hidden tabs and disable it for reduced motion and forced colors. Skip Ripple.
 
 | Event | Visual response |
 | --- | --- |
@@ -26,7 +34,7 @@ Use [Motion for React](https://motion.dev/docs/react) for the transition. Study 
 | Streaming | Keep the text stable. Use a subtle header pulse for the first few seconds. |
 | Minimize | Reverse toward the launcher over 200 ms. Restore focus to the button. |
 
-Use CSS transforms and opacity. Motion for React may coordinate the shell transition. Avoid stretching text during the morph. Keep the composer still while streaming. Stop decorative motion when the tab is hidden. With reduced motion enabled, skip movement and use an optional short fade. No WebGL, bouncing, animated borders or continuous idle loop.
+Use CSS transforms and opacity. Motion for React may coordinate the shell transition. Avoid stretching text during the morph. Keep the composer still while streaming. Stop decorative motion when the tab is hidden. With reduced motion enabled, skip movement and use an optional short fade. Keep the idle launcher still after its initial drift. Avoid WebGL and bouncing.
 
 ## Open panel
 

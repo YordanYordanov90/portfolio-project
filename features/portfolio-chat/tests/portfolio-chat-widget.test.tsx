@@ -84,6 +84,22 @@ describe("ChatWidget (simulated transport)", () => {
     }
   });
 
+  it("returns focus on Escape and supports reopening during exit", async () => {
+    const user = userEvent.setup();
+    render(<ChatWidget {...baseProps} />);
+    await openPanel(user);
+    const launcher = screen.getByRole("button", { name: "Ask YordanovLab AI" });
+    expect(screen.getByRole("textbox")).toHaveFocus();
+    await user.keyboard("{Escape}");
+    expect(launcher).toHaveFocus();
+    expect(screen.getByTestId("chat-panel")).toHaveAttribute("inert");
+    await user.click(launcher);
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    expect(screen.getByRole("dialog")).not.toHaveAttribute("inert");
+    await user.click(launcher);
+    await waitFor(() => expect(screen.queryByTestId("chat-panel")).toBeNull());
+  });
+
   it("preserves the answer and unsent draft across minimize", async () => {
     const user = userEvent.setup();
     render(<ChatWidget {...baseProps} />);

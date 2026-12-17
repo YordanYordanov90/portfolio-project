@@ -1,10 +1,13 @@
 "use client";
 
-import { lazy, Suspense, useState, type CSSProperties } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
 
 import type { ChatWidgetMountProps } from "../shared/contracts";
+import { ChatInvitation } from "./components/ChatInvitation";
+import { useChatInvitation } from "./lib/useChatInvitation";
 import { Orb } from "./components/Orb";
 import { useConversation } from "./useConversation";
+import { BorderBeam } from "./components/BorderBeam";
 import styles from "./widget.module.css";
 
 const ChatPanel = lazy(() =>
@@ -30,15 +33,32 @@ function accentStyle(accent?: string): CSSProperties | undefined {
 export function ChatWidget({
   page,
   sendMessage,
+  invitations,
   simulated = false,
   accent,
 }: ChatWidgetMountProps) {
+  const launcher = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [panelMounted, setPanelMounted] = useState(false);
 
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    const syncVisibility = () => setHidden(document.hidden);
+    syncVisibility();
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => document.removeEventListener("visibilitychange", syncVisibility);
+  }, []);
+
   const conversation = useConversation({ page, sendMessage });
 
-  const togglePanel = () => {
+  const [hovered, setHovered] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
+  const invitation = useChatInvitation(
+    invitations, hidden, hovered || keyboardFocus, panelMounted,
+  );
+
+  const togglePanel = (draft?: string) => {
+    if (draft && !conversation.draft) conversation.setDraft(draft);
     setPanelMounted(true);
     setOpen((value) => !value);
   };
@@ -46,18 +66,33 @@ export function ChatWidget({
   return (
     <div
       className={`${styles.widget} ${styles.root}`}
+      data-hidden={hidden || undefined}
       data-testid="portfolio-chat-widget"
       style={accentStyle(accent)}
     >
+      {invitation.copy && (
+        <ChatInvitation
+          copy={invitation.copy}
+          visible={invitation.visible}
+          onFocusChange={invitation.setFocused}
+          onSelect={togglePanel}
+        />
+      )}
       <button
         type="button"
+        ref={launcher}
         className={styles.launcher}
         aria-label="Ask YordanovLab AI"
         aria-expanded={open}
-        onClick={togglePanel}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={(event) => setKeyboardFocus(event.currentTarget.matches(":focus-visible"))}
+        onBlur={() => setKeyboardFocus(false)}
+        onClick={() => togglePanel()}
       >
         <Orb size={52} />
         <span className={styles.launcherLabel} aria-hidden="true">
+          <BorderBeam />
           Ask YordanovLab AI
         </span>
       </button>
@@ -67,7 +102,10 @@ export function ChatWidget({
             open={open}
             simulated={simulated}
             conversation={conversation}
-            onMinimize={() => setOpen(false)}
+            onMinimize={() => {
+              launcher.current?.focus({ preventScroll: true });
+              setOpen(false);
+            }}
           />
         </Suspense>
       ) : null}

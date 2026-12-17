@@ -10,7 +10,7 @@ Use one numbered step per work session or agent handoff. Paths start at the repo
 
 | Milestone | Steps | What you can review |
 | --- | --- | --- |
-| [Homepage widget](#a-homepage-widget) | 1–6 | The full interaction in dark mode with predictable fake answers |
+| [Homepage widget](#a-homepage-widget) | 1–6, including [3.5](#35-chat-launcher-discoverability-and-contextual-invitations) | The dark widget, contextual invitations and simulated answers |
 | [Answers and safeguards](#b-answers-and-safeguards) | 7–11 | Which facts the assistant knows, what it sends, what it costs and how failures behave |
 | [Portfolio integration](#c-portfolio-integration) | 12–13 | One conversation across home, blog and article pages |
 | [Release review](#d-release-review) | 14–15 | Evidence that the feature is usable, bounded and safe to disable |
@@ -78,6 +78,46 @@ _Step 3 details: [step-3-progress.md](step-3-progress.md)._
 
 **Check** · Compare the dark widget with Foundations. Tab to the orb, scroll the page and click immediately beside it. Focus is visible, the orb stays put and adjacent content remains clickable. No layout shift, automatic opening, sound or WebGL.
 
+### 3.5. Chat launcher discoverability and contextual invitations
+
+**Goal** · Help a first-time visitor recognize the orb as an interactive assistant. Offer up to two invitations per widget mount. Only the visitor can open chat or send a question. Build on Step 3’s launcher and the existing panel transitions.
+
+| Trigger | Desktop label | Compact mobile label | Editable draft when selected |
+| --- | --- | --- | --- |
+| After 2 seconds on the homepage | Ask me about my projects | Ask about my projects | What projects has Yordan built? |
+| After 20 seconds on the homepage, while Selected work is visible | Curious how I built these? | How I built these | How did Yordan build the projects in Selected work? |
+
+#### 3.5.1. Keep portfolio knowledge in the host
+
+- [x] In [portfolio-chat-host.tsx](../../components/portfolio-chat-host.tsx), define the two sets of copy above. Observe the [Selected work section](../../components/profile-catalogue/profile-catalogue.tsx) with `IntersectionObserver`. Target `section[aria-labelledby="work-title"]`. The earlier `#projects` anchor points to featured work. If the section is absent, skip the second invitation.
+- [x] In `shared/contracts.ts`, add an optional `invitations` prop to the widget contract. Each invitation needs a label, optional compact label and draft. Pass the initial invitation and an optional contextual invitation only while its section is visible. Pass a suppression flag while the visitor edits a host form. Forward these values through `DevChatRoot.tsx` without changing the mock transport.
+- [x] Keep selectors, routing, form detection and portfolio copy outside the feature. Without invitation props, a host gets the existing manual launcher. In Step 13, supply these invitations on home only and reconnect the observer when returning home. Keep the widget mounted across route changes.
+
+#### 3.5.2. Manage timing in one hook
+
+- [x] Create `client/lib/useChatInvitation.ts`. Keep the 2-second initial delay, 20-second contextual threshold and 5-second display duration together. Track elapsed visible homepage time from mount, the current invitation and which invitations were shown. A contextual prop changing on scroll must never reset the clock or repeat a shown invitation.
+- [x] If the visitor reaches Selected work at 10 seconds, wait until 20 seconds. If they leave before then, wait for their return. If they first arrive at 45 seconds, show it immediately. Hide a visible contextual invitation when the section leaves view. Never stack invitations.
+- [x] Pause time in hidden tabs. Suppress automatic prompts during form entry, including while the contact keyboard is open. Give manual orb hover and keyboard focus priority. Hide a displaced automatic invitation without replaying it. Keep a focused invitation available until focus leaves or the visitor activates it.
+- [x] Opening chat by any path cancels both invitations for the rest of the mount, including after Minimize or New chat. Refresh starts over. Use React memory only. Clean up timers, observers and listeners on unmount. Reuse the widget’s existing tab visibility signal.
+
+#### 3.5.3. Reuse the launcher and composer
+
+- [x] Create `client/components/ChatInvitation.tsx` as a presentation component. Reuse the existing label treatment and `BorderBeam`. Render the clickable invitation as a sibling button beside the orb. Keep the manual “Ask YordanovLab AI” label and the orb’s accessible name. Only visible controls should accept clicks or keyboard focus.
+- [x] In `ChatWidget.tsx`, use one open handler. Selecting an invitation opens the panel and fills an empty draft through the existing `conversation.setDraft`. Preserve any existing draft. Selecting the orb opens normally. Never call `send` from an invitation or timer. Keep all conversation state in `useConversation`.
+- [x] In `client/widget.module.css`, fade and slide the invitation from 8 px to rest over 250 ms, then fade out over 180 ms. Respect reduced motion and forced colors. Keep the 52 px orb fixed, reserve a 44 px minimum invitation target and allow wrapping within 16 px gutters plus safe areas. Avoid moving the page or stealing focus.
+
+#### 3.5.4. Verify before continuing
+
+- [x] Add `tests/portfolio-chat-invitation.test.tsx` using fake timers. Check the first prompt at 2 seconds, disappearance at 7 seconds, early and late section arrival, leaving and returning, hidden-tab pause, form suppression, manual priority and the two-invitation limit. Verify cleanup on unmount.
+- [x] Test activation by click and keyboard. Assert that the editable draft matches the chosen prompt and the mock sender has zero calls until Send. Open via the orb before 2 seconds, minimize, advance beyond 20 seconds and confirm no automatic prompt returns. Verify the widget still works without invitation props.
+- [x] Run `npm run test:chat`, `npm run lint`, `npx tsc --noEmit` and `npm run build`. Update [UI behavior](ui.md) and the [host contract](architecture.md#host-contract) alongside implementation.
+
+**Check** · Visit `/` at 320 px, 390 px and desktop widths. Wait for the first invitation to disappear, then scroll to Selected work after 20 seconds. Select the second invitation, edit the draft and confirm that only Send submits it. Repeat with keyboard navigation and reduced motion. Verify the contact form remains usable and no invitation appears over an active input.
+
+**Step 3.5 review** · Updated `components/portfolio-chat-host.tsx`, `shared/contracts.ts`, `client/DevChatRoot.tsx`, `client/ChatWidget.tsx`, `client/widget.module.css`, `ui.md` and `architecture.md`. Added `client/lib/useChatInvitation.ts`, `client/components/ChatInvitation.tsx` and `tests/portfolio-chat-invitation.test.tsx`.
+
+All 30 chat tests, lint, TypeScript and the production build passed. Chromium checks passed at 320, 390 and 1280 px with simulated sends, including keyboard activation with reduced motion at 390 px and a separate active contact field check. When form entry delays both invitations until Selected work is eligible, the contextual invitation takes priority and the initial one is skipped. The public name remains provisional. Shared routing stays in Step 13.
+
 ### 4. Finish the responsive shell and motion
 
 Start with the working [ChatPanel](../../features/portfolio-chat/client/ChatPanel.tsx). Extract one section at a time into `client/components/`. Run `npm run test:chat` after each move before changing the layout.
@@ -88,7 +128,10 @@ Start with the working [ChatPanel](../../features/portfolio-chat/client/ChatPane
 - [ ] **Keep the shell in ChatPanel.tsx.** Arrange the three sections and handle dialog behavior, focus and transitions. Pass each child only the values and callbacks it needs. Keep the launcher, open state, lazy loading and single `useConversation` call in `ChatWidget.tsx`. Leave turns, history and cancellation in `useConversation.ts`.
 - [ ] At 640 px and above use a non-modal 380 × 540 px panel anchored bottom right, clamped to leave at least 16 px around it. Use 16 px insets, 20 px corners, opaque surface, subtle border and shadow. Keep the host interactive.
 - [ ] Below 640 px use a full-screen modal with dynamic viewport height, safe areas and a keyboard-visible composer. Move focus inside on open. Trap focus and lock background scroll only in mobile mode. Undo both on resize, close and unmount. Escape minimizes and returns focus to the launcher.
-- [ ] Use `motion/react` for the bottom-right expansion. Drift once for 4 s, scale to 1.04 on hover/focus over 150 ms, open over 320 ms and reverse over 200 ms. Fade content after expansion starts. Animate transforms and opacity so text stays stable. Pause decorations in hidden tabs and skip movement with reduced motion.
+- [x] Use `motion/react` to expand the shell from the bottom right over 320 ms and reverse over 200 ms. Fade the content separately after 80 ms so text never stretches. Start the beam after expansion. Skip movement with reduced motion.
+- [ ] Add the one-time 4 s orb drift. Retain the 1.04 hover/focus scale over 150 ms and pause decorations in hidden tabs.
+
+**Animation check** · Open the panel, watch the shell lead the text and check that the beam starts after expansion. Minimize and press Escape in separate runs. Confirm the panel fades toward the orb, focus returns and the draft survives. Reopen halfway through closing and check for a single interactive panel. With reduced motion enabled, verify immediate opening and closing without scaling or a beam.
 
 **Check** · Open and close five times, then resize across 639 and 640 px while open. Only one panel exists. Tab can leave it on desktop and stays inside on mobile. Closing always restores normal page scrolling.
 

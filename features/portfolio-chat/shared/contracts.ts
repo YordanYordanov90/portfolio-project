@@ -3,7 +3,18 @@ export type PageContext =
   | { kind: "blog" }
   | { kind: "article"; slug: string; title: string };
 
+export type Invitation = {
+  label: string;
+  compactLabel?: string;
+  draft: string;
+};
+
 export type ChatWidgetProps = {
+  invitations?: {
+    initial: Invitation;
+    contextual?: Invitation;
+    suppressed?: boolean;
+  };
   endpoint: string;
   page: PageContext;
   accent?: string;

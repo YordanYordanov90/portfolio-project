@@ -72,6 +72,10 @@
 }
 
 .launcherLabel {
+  --beam-state: paused;
+  --beam-length: 76px;
+  --beam-duration: 2.8s;
+  --beam-radius: var(--chat-spacing-8);
   position: absolute;
   right: calc(100% + var(--chat-spacing-12));
   top: 50%;
@@ -93,6 +97,12 @@
 .launcher:hover .launcherLabel,
 .launcher:focus-visible .launcherLabel {
   opacity: 1;
+  --beam-state: running;
+}
+
+.widget[data-hidden] .panel,
+.widget[data-hidden] .launcherLabel {
+  --beam-state: paused;
 }
 
 .panel {
@@ -100,14 +110,27 @@
   right: 0;
   bottom: calc(52px + var(--chat-spacing-16));
   width: min(var(--chat-container-380), calc(100vw - var(--chat-spacing-32)));
-  max-height: min(540px, calc(100vh - 120px));
-  display: flex;
-  flex-direction: column;
+  color: var(--ink);
+  --beam-delay: 320ms;
+}
+
+.shell {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: bottom right;
   border: 1px solid var(--line);
   border-radius: var(--chat-radius-20);
   background: var(--shell);
-  color: var(--ink);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.content {
+  position: relative;
+  max-height: min(540px, calc(100vh - 120px));
+  display: flex;
+  flex-direction: column;
+  padding: 1px;
 }
 
 .header {
@@ -243,6 +266,19 @@
   cursor: not-allowed;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .button:enabled:hover {
+    background-color: color-mix(in srgb, var(--raised), var(--ink) 8%);
+    border-color: color-mix(in srgb, var(--line), var(--signal) 55%);
+  }
+
+  .buttonPrimary:enabled:hover {
+    background-color: var(--signal);
+    border-color: color-mix(in srgb, var(--signal), white 50%);
+    box-shadow: 0 2px 12px color-mix(in srgb, var(--signal) 30%, transparent);
+  }
+}
+
 .visuallyHidden {
   position: absolute;
   width: 1px;
@@ -266,6 +302,72 @@
   }
 
   .launcherLabel {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out,
+      box-shadow 150ms ease-out,
+      transform 100ms ease-out;
+  }
+
+  .button:enabled:active {
+    transform: scale(0.97);
+  }
+
+  .launcher:active {
+    transform: scale(0.94);
+  }
+}
+
+.invitation {
+  min-height: 44px;
+  width: max-content;
+  max-width: calc(100vw - 96px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: opacity 180ms ease, display 180ms allow-discrete;
+}
+
+.invitation:not([hidden]) {
+  --beam-state: running;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 250ms ease, translate 250ms ease;
+}
+
+@starting-style {
+  .invitation:not([hidden]) {
+    opacity: 0;
+    translate: 8px 0;
+  }
+}
+
+.invitation:focus-visible {
+  outline: 2px solid var(--chat-focus-ring);
+  outline-offset: 3px;
+}
+
+.root:has(.invitation:focus) .launcherLabel:not(.invitation),
+.root:has(.launcher:hover, .launcher:focus-visible) .invitation[hidden],
+.fullLabel {
+  display: none;
+  transition: none;
+}
+
+@media (min-width: 640px) {
+  .fullLabel { display: inline; }
+  .compactLabel { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .invitation,
+  .invitation:not([hidden]) {
     transition: none;
   }
 }

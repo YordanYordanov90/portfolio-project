@@ -122,18 +122,20 @@ All 30 chat tests, lint, TypeScript and the production build passed. Chromium ch
 
 Start with the working [ChatPanel](../../features/portfolio-chat/client/ChatPanel.tsx). Extract one section at a time into `client/components/`. Run `npm run test:chat` after each move before changing the layout.
 
-- [ ] **ChatHeader.tsx** — Move the existing header here. Reuse the 24 px `Orb` from Step 3 beside “YordanovLab AI”. Connect New chat to `reset` and Minimize to `onMinimize`. Label icon buttons and give all controls at least 44 px hit areas.
-- [ ] **ChatThread.tsx** — Move the scrollable thread and existing `turns.map(...)` here. Preserve questions, partial answers, status messages, errors and links. Keep scrolling local to the thread so the header and composer stay in place.
-- [ ] **ChatComposer.tsx** — Move the form, simulated notice, textarea and Send/Stop controls here. Pass in the draft, change handler, send and stop callbacks, streaming state and simulation flag. Keep the draft in the hook so minimizing preserves it.
-- [ ] **Keep the shell in ChatPanel.tsx.** Arrange the three sections and handle dialog behavior, focus and transitions. Pass each child only the values and callbacks it needs. Keep the launcher, open state, lazy loading and single `useConversation` call in `ChatWidget.tsx`. Leave turns, history and cancellation in `useConversation.ts`.
-- [ ] At 640 px and above use a non-modal 380 × 540 px panel anchored bottom right, clamped to leave at least 16 px around it. Use 16 px insets, 20 px corners, opaque surface, subtle border and shadow. Keep the host interactive.
-- [ ] Below 640 px use a full-screen modal with dynamic viewport height, safe areas and a keyboard-visible composer. Move focus inside on open. Trap focus and lock background scroll only in mobile mode. Undo both on resize, close and unmount. Escape minimizes and returns focus to the launcher.
+- [x] **ChatHeader.tsx** — Move the existing header here. Reuse the 24 px `Orb` from Step 3 beside “YordanovLab AI”. Connect New chat to `reset` and Minimize to `onMinimize`. Label icon buttons and give all controls at least 44 px hit areas.
+- [x] **ChatThread.tsx** — Move the scrollable thread and existing `turns.map(...)` here. Preserve questions, partial answers, status messages, errors and links. Keep scrolling local to the thread so the header and composer stay in place.
+- [x] **ChatComposer.tsx** — Move the form, simulated notice, textarea and Send/Stop controls here. Pass in the draft, change handler, send and stop callbacks, streaming state and simulation flag. Keep the draft in the hook so minimizing preserves it.
+- [x] **Keep the shell in ChatPanel.tsx.** Arrange the three sections and handle dialog behavior, focus and transitions. Pass each child only the values and callbacks it needs. Keep the launcher, open state, lazy loading and single `useConversation` call in `ChatWidget.tsx`. Leave turns, history and cancellation in `useConversation.ts`.
+- [x] At 640 px and above use a non-modal 380 × 540 px panel anchored bottom right, clamped to leave at least 16 px around it. Use 16 px insets, 20 px corners, opaque surface, subtle border and shadow. Keep the host interactive.
+- [x] Below 640 px use a full-screen modal with dynamic viewport height, safe areas and a keyboard-visible composer. Move focus inside on open. Trap focus and lock background scroll only in mobile mode. Undo both on resize, close and unmount. Escape minimizes and returns focus to the launcher.
 - [x] Use `motion/react` to expand the shell from the bottom right over 320 ms and reverse over 200 ms. Fade the content separately after 80 ms so text never stretches. Start the beam after expansion. Skip movement with reduced motion.
-- [ ] Add the one-time 4 s orb drift. Retain the 1.04 hover/focus scale over 150 ms and pause decorations in hidden tabs.
+- [x] Add the one-time 4 s orb drift. Retain the 1.04 hover/focus scale over 150 ms and pause decorations in hidden tabs.
 
 **Animation check** · Open the panel, watch the shell lead the text and check that the beam starts after expansion. Minimize and press Escape in separate runs. Confirm the panel fades toward the orb, focus returns and the draft survives. Reopen halfway through closing and check for a single interactive panel. With reduced motion enabled, verify immediate opening and closing without scaling or a beam.
 
 **Check** · Open and close five times, then resize across 639 and 640 px while open. Only one panel exists. Tab can leave it on desktop and stays inside on mobile. Closing always restores normal page scrolling.
+
+**Step 4 review** · Extracted `ChatHeader.tsx`, `ChatThread.tsx` and `ChatComposer.tsx`; `ChatPanel.tsx` owns shell motion, Escape and mobile modal mode via `useChatPanelShell.ts`. Desktop is a clamped 380 × 540 non-modal panel; below 640 px the panel is full-screen with scroll lock and focus trap. Launcher orb uses a one-time 4 s gradient drift paused in hidden tabs. Added `portfolio-chat-panel-shell.test.tsx`. All 34 chat tests, lint, TypeScript and production build passed.
 
 ### 5. Build the three empty states and readable answers
 

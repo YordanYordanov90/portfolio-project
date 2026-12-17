@@ -90,7 +90,7 @@ export function ChatWidget({
         onBlur={() => setKeyboardFocus(false)}
         onClick={() => togglePanel()}
       >
-        <Orb size={52} />
+        <Orb size={52} drift />
         <span className={styles.launcherLabel} aria-hidden="true">
           <BorderBeam />
           Ask YordanovLab AI

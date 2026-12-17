@@ -1,6 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
+import { ChatComposer } from "./components/ChatComposer";
+import { ChatHeader } from "./components/ChatHeader";
+import { ChatThread } from "./components/ChatThread";
+import { useMobileChatModal } from "./lib/useChatPanelShell";
 import type { ConversationController } from "./useConversation";
 import { BorderBeam } from "./components/BorderBeam";
 import styles from "./widget.module.css";
@@ -27,6 +31,7 @@ function PanelContents({
 }: Omit<ChatPanelProps, "open">) {
   const present = useIsPresent();
   const reduced = useReducedMotion();
+  const mobileModal = useMobileChatModal(present);
   const closed = { opacity: 0, scale: reduced ? 1 : 0.78, y: reduced ? 0 : 32 };
 
   const {
@@ -49,15 +54,17 @@ function PanelContents({
 
   return (
     <div
-      className={styles.panel}
+      className={`${styles.panel} ${mobileModal ? styles.panelModal : ""}`}
       role="dialog"
       inert={!present}
       aria-hidden={!present}
+      aria-modal={mobileModal ? true : undefined}
       onKeyDown={(event) => {
         if (event.key === "Escape" && !event.nativeEvent.isComposing) onMinimize();
       }}
       aria-label="YordanovLab AI"
       data-testid="chat-panel"
+      data-mobile-modal={mobileModal || undefined}
     >
       <motion.div
         aria-hidden="true"
@@ -76,102 +83,16 @@ function PanelContents({
         transition={{ delay: reduced ? 0 : 0.08, duration: reduced ? 0 : 0.2 }}
         exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.09 } }}
       >
-        <header className={styles.header}>
-          <span>YordanovLab AI</span>
-          <div className={styles.actions}>
-            <button type="button" className={styles.button} onClick={reset}>
-              New chat
-            </button>
-            <button type="button" className={styles.button} onClick={onMinimize}>
-              Minimize
-            </button>
-          </div>
-        </header>
-
-        <div className={styles.thread} data-testid="chat-thread">
-          {turns.map((turn) => (
-            <article key={turn.id} aria-label="Conversation turn">
-              <div className={styles.userBubble}>{turn.question}</div>
-              {turn.answerText ? (
-                <div className={styles.assistantBlock} data-testid="assistant-answer">
-                  {turn.answerText}
-                </div>
-              ) : null}
-              {turn.status === "streaming" && !turn.answerText ? (
-                <p className={styles.status} role="status">
-                  Thinking…
-                </p>
-              ) : null}
-              {statusLabel(turn.status) && turn.status !== "streaming" ? (
-                <p className={styles.status}>{statusLabel(turn.status)}</p>
-              ) : null}
-              {turn.status === "error" && turn.errorMessage ? (
-                <p className={styles.status}>{turn.errorMessage}</p>
-              ) : null}
-              {turn.sources.length > 0 ? (
-                <div className={styles.sources}>
-                  {turn.sources.map((source) => (
-                    <a
-                      key={source.id}
-                      href={source.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {source.title}
-                    </a>
-                  ))}
-                </div>
-              ) : null}
-            </article>
-          ))}
-        </div>
-
-        <form
-          className={styles.composer}
-          onSubmit={(event) => {
-            event.preventDefault();
-            submitDraft();
-          }}
-        >
-          {simulated ? (
-            <p className={styles.notice}>
-              Simulated answers. Nothing is sent to OpenAI.
-            </p>
-          ) : null}
-          <label className={styles.visuallyHidden} htmlFor="portfolio-chat-input">
-            Ask a question
-          </label>
-          <textarea
-            autoFocus
-            id="portfolio-chat-input"
-            className={styles.textarea}
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) {
-                return;
-              }
-              event.preventDefault();
-              submitDraft();
-            }}
-            placeholder="Ask a question…"
-            disabled={isStreaming}
-          />
-          <div className={styles.actions}>
-            {isStreaming ? (
-              <button type="button" className={`${styles.button} ${styles.buttonPrimary}`} onClick={stop}>
-                Stop
-              </button>
-            ) : null}
-            <button
-              type="submit"
-              className={`${styles.button} ${styles.buttonPrimary}`}
-              disabled={isStreaming || !draft.trim()}
-            >
-              Send
-            </button>
-          </div>
-        </form>
+        <ChatHeader onReset={reset} onMinimize={onMinimize} />
+        <ChatThread turns={turns} statusLabel={statusLabel} />
+        <ChatComposer
+          simulated={simulated}
+          draft={draft}
+          isStreaming={isStreaming}
+          onDraftChange={setDraft}
+          onSubmit={submitDraft}
+          onStop={stop}
+        />
       </motion.div>
     </div>
   );

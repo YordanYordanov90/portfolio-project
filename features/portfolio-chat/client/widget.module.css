@@ -105,6 +105,10 @@
   --beam-state: paused;
 }
 
+.widget[data-hidden] [data-orb-surface] {
+  animation-play-state: paused;
+}
+
 .panel {
   position: absolute;
   right: 0;
@@ -112,6 +116,43 @@
   width: min(var(--chat-container-380), calc(100vw - var(--chat-spacing-32)));
   color: var(--ink);
   --beam-delay: 320ms;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+@media (min-width: 640px) {
+  .panel {
+    width: min(var(--chat-container-380), calc(100vw - var(--chat-spacing-32)));
+    height: min(
+      540px,
+      calc(
+        100dvh - 52px - var(--chat-spacing-24) - var(--chat-spacing-16) -
+          env(safe-area-inset-top, 0px)
+      )
+    );
+  }
+}
+
+.panelModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding:
+    env(safe-area-inset-top, 0px)
+    env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left, 0px);
+  box-sizing: border-box;
+}
+
+.panelModal .shell {
+  border-radius: 0;
 }
 
 .shell {
@@ -127,10 +168,24 @@
 
 .content {
   position: relative;
-  max-height: min(540px, calc(100vh - 120px));
+  flex: 1;
+  min-height: 0;
+  max-height: min(540px, calc(100dvh - 120px));
   display: flex;
   flex-direction: column;
   padding: 1px;
+}
+
+@media (min-width: 640px) {
+  .content {
+    max-height: none;
+    height: 100%;
+  }
+}
+
+.panelModal .content {
+  max-height: none;
+  height: 100%;
 }
 
 .header {
@@ -138,10 +193,18 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--chat-spacing-8);
+  flex-shrink: 0;
   padding: var(--chat-spacing-12) var(--chat-spacing-16);
   border-bottom: 1px solid var(--line);
   font-size: var(--chat-fontsize-15);
   font-weight: 600;
+}
+
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--chat-spacing-8);
+  min-width: 0;
 }
 
 .thread {
@@ -185,12 +248,14 @@
 }
 
 .sources a {
+  overflow-wrap: anywhere;
   color: var(--chat-link);
   font-size: 13px;
   line-height: 18px;
 }
 
 .composer {
+  flex-shrink: 0;
   border-top: 1px solid var(--line);
   padding: var(--chat-spacing-12) var(--chat-spacing-16);
   display: flex;

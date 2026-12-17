@@ -43,6 +43,51 @@
     radial-gradient(circle at 85% 40%, var(--orb-accent-dark) 8%, transparent 52%),
     radial-gradient(circle at 12% 65%, var(--orb-accent-light), transparent 38%),
     linear-gradient(150deg, var(--orb-accent-light), var(--orb-accent) 39%, #641032 78%);
+  background-size:
+    140% 140%,
+    130% 130%,
+    125% 125%,
+    120% 120%,
+    100% 100%;
+}
+
+.drift .surface {
+  animation: orbGradientDrift 4s ease-in-out 1 forwards;
+}
+
+@keyframes orbGradientDrift {
+  0% {
+    background-position:
+      35% 40%,
+      68% 84%,
+      85% 40%,
+      12% 65%,
+      0% 0%;
+  }
+
+  50% {
+    background-position:
+      55% 32%,
+      58% 78%,
+      72% 48%,
+      22% 58%,
+      0% 0%;
+  }
+
+  100% {
+    background-position:
+      41% 39%,
+      68% 84%,
+      85% 40%,
+      12% 65%,
+      0% 0%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift .surface {
+    animation: none;
+  }
 }
 
 @media (forced-colors: active) {

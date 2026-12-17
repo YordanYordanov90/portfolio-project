@@ -1,0 +1,57 @@
+.orb {
+  --orb-accent: var(--signal, #ff783e);
+  --orb-accent-light: color-mix(in srgb, var(--orb-accent) 52%, #ffffff);
+  --orb-accent-dark: color-mix(in srgb, var(--orb-accent) 36%, #850e45);
+  --orb-highlight: #fff3d4;
+  --orb-center: #160f18;
+
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.size52 {
+  width: 52px;
+  height: 52px;
+}
+
+.size24 {
+  width: 24px;
+  height: 24px;
+}
+
+.halo {
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    color-mix(in srgb, var(--orb-accent) 24%, transparent) 48%,
+    transparent 100%
+  );
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 41% 39%, var(--orb-center) 10%, transparent 58%),
+    radial-gradient(ellipse at 68% 84%, var(--orb-highlight) 3%, transparent 34%),
+    radial-gradient(circle at 85% 40%, var(--orb-accent-dark) 8%, transparent 52%),
+    radial-gradient(circle at 12% 65%, var(--orb-accent-light), transparent 38%),
+    linear-gradient(150deg, var(--orb-accent-light), var(--orb-accent) 39%, #641032 78%);
+}
+
+@media (forced-colors: active) {
+  .halo {
+    display: none;
+  }
+
+  .surface {
+    background: ButtonFace;
+    border: 2px solid ButtonText;
+  }
+}

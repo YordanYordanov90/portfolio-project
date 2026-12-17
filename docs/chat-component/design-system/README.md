@@ -16,7 +16,7 @@ This snapshot captures the portfolio design on 17 December 2026. Paper holds the
 
 [JSON](tokens.json) and [CSS](tokens.css) contain the same 13 Paper tokens. The JSON preserves each token’s name, type and value. The CSS uses Paper’s exported global `:root` selector. Scope these declarations to the widget in its CSS Module before using them in Next.js. The files are documentation and are not loaded by the application.
 
-Use shell and raised for dark surfaces, line for dividers, ink and muted for text, and signal for the primary action. Day and charcoal form the light surface and text pair. The orb blends warm highlights with a dark center, keeping the reading area quiet.
+Use shell and raised for dark surfaces, line for dividers, ink and muted for text, and signal for the primary action. The portfolio widget is dark-only. The light artboard and day token remain in the original Paper snapshot for reference. The orb blends warm highlights with a dark center, keeping the reading area quiet.
 
 ## Layout and interaction
 

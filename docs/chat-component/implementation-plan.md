@@ -10,7 +10,7 @@ Use one numbered step per work session or agent handoff. Paths start at the repo
 
 | Milestone | Steps | What you can review |
 | --- | --- | --- |
-| [Homepage widget](#a-homepage-widget) | 1–6 | The full interaction in both themes with predictable fake answers |
+| [Homepage widget](#a-homepage-widget) | 1–6 | The full interaction in dark mode with predictable fake answers |
 | [Answers and safeguards](#b-answers-and-safeguards) | 7–11 | Which facts the assistant knows, what it sends, what it costs and how failures behave |
 | [Portfolio integration](#c-portfolio-integration) | 12–13 | One conversation across home, blog and article pages |
 | [Release review](#d-release-review) | 14–15 | Evidence that the feature is usable, bounded and safe to disable |
@@ -53,7 +53,7 @@ _Step 1 details: [step-1-progress.md](step-1-progress.md)._
 - [x] In `shared/contracts.ts`, reproduce the exact `PageContext` and `ChatWidgetProps` from the [host contract](architecture.md#host-contract). Define a turn as one question, the page at send time, an answer, sources and status. A source has a stable ID, display title and canonical URL.
 - [x] Create `client/ChatWidget.tsx` as the client entry. Keep it independent of Next.js routing. Start with a simple button, panel, text area, Send and answer text. Load panel code on first open. Keep the conversation owner mounted after that.
 - [x] In `client/useConversation.ts`, accept a send function internally. The development host supplies a fake implementation that waits, emits two text fragments, attaches a fictional source and completes. Keep test behavior out of the public props and production endpoint.
-- [x] Render the widget with home context only. Use development-only mock inputs such as `/slow`, `/offline`, `/interrupt` and `/limit` to trigger each scenario. Test other page props and themes in component tests. Keep fixtures out of production bundles. Label the simulated composer “Simulated answers. Nothing is sent to OpenAI.” Use fictional data such as “Lantern Notes” with an example.org source.
+- [x] Render the widget with home context only. Use development-only mock inputs such as `/slow`, `/offline`, `/interrupt` and `/limit` to trigger each scenario. Test other page props in component tests. Keep fixtures out of production bundles. Label the simulated composer “Simulated answers. Nothing is sent to OpenAI.” Use fictional data such as “Lantern Notes” with an example.org source.
 
 _Step 2 details: [step-2-progress.md](step-2-progress.md)._
 
@@ -61,20 +61,22 @@ _Step 2 details: [step-2-progress.md](step-2-progress.md)._
 
 ### 3. Apply the design system and build the orb
 
-- [ ] Compare [Foundations](design-system/previews/foundations.png), [Desktop](design-system/previews/desktop.png) and [Mobile](design-system/previews/mobile.png) side by side. The [PDF](design-system/design-system.pdf) and PNGs are at 55% scale. Use the dimensions below at normal browser zoom.
-- [ ] Copy the 13 declarations from [chat tokens.css](design-system/tokens.css) under a local widget class in `client/widget.module.css`. Check names and values against [tokens.json](design-system/tokens.json). Leave the exported `:root`, repository-level `tokens.css` and global styles untouched. Keep any dialog or portal inside the themed scope.
-- [ ] Map tokens to the roles below. Derive and check light-theme secondary colors and focus states locally. Resolve `system` from browser preference, honor explicit themes and test accent overrides for contrast.
+- [x] Compare [Foundations](design-system/previews/foundations.png), [Desktop](design-system/previews/desktop.png) and [Mobile](design-system/previews/mobile.png) side by side. The [PDF](design-system/design-system.pdf) and PNGs are at 55% scale. Use the dimensions below at normal browser zoom.
+- [x] Copy the 13 declarations from [chat tokens.css](design-system/tokens.css) under a local widget class in `client/widget.module.css`. Check names and values against [tokens.json](design-system/tokens.json). Leave the exported `:root`, repository-level `tokens.css` and global styles untouched. Keep any dialog or portal inside the themed scope.
+- [x] Map tokens to the roles below. Use dark mode only. Keep the focus ring independent of the accent and test action text contrast.
 
 | Design role | Implementation target |
 | --- | --- |
 | Dark panel, composer and user bubble | `--shell`, then `--raised` for raised elements, `--line` for dividers |
-| Text and actions | `--ink` and `--muted` on dark, `--day` with `--charcoal` on light, `--signal` for Send and Stop with a dark icon. Use a darker link color on light surfaces. |
+| Text and actions | `--ink` and `--muted` on dark, `--signal` for Send and Stop with a contrasting foreground. |
 | Type | Avenir Next when available, then the site's Manrope and a system sans fallback. Conversation 15/21 px, supporting text 13/18 px, mobile input at least 16 px. IBM Plex Mono labels belong to the artboards. |
 | Geometry | Use the exported 15 px font, 380 px width, 8 and 16 px spacing and 20 px radius variables. Complete the spacing scale with 4, 12, 24 and 32 px. |
 
-- [ ] Build `client/components/Orb.tsx` with clipped radial gradients, two accent-derived shades, dark center, highlight and halo. Use a solid forced-colors fallback. Put it in a fixed 52 px button 24 px from bottom/right, or 16 px plus safe-area insets on mobile. Show “Ask YordanovLab AI” on hover and focus and use it as the accessible name.
+- [x] Build `client/components/Orb.tsx` with clipped radial gradients, two accent-derived shades, dark center, highlight and halo. Use a solid forced-colors fallback. Put it in a fixed 52 px button 24 px from bottom/right, or 16 px plus safe-area insets on mobile. Show “Ask YordanovLab AI” on hover and focus and use it as the accessible name.
 
-**Check** · Compare both themes with Foundations. Tab to the orb, scroll the page and click immediately beside it. Focus is visible, the orb stays put and adjacent content remains clickable. No layout shift, automatic opening, sound or WebGL.
+_Step 3 details: [step-3-progress.md](step-3-progress.md)._
+
+**Check** · Compare the dark widget with Foundations. Tab to the orb, scroll the page and click immediately beside it. Focus is visible, the orb stays put and adjacent content remains clickable. No layout shift, automatic opening, sound or WebGL.
 
 ### 4. Finish the responsive shell and motion
 
@@ -139,7 +141,7 @@ ChatWidget
 | Reach a usage limit | Show when retry is available using server guidance. Avoid automatic retries. |
 | New chat | Abort, clear thread and draft, ignore delayed events and show current starters. Refresh also clears state. |
 
-**Check** · Run the table in both themes. Save screenshots matching the desktop starter and answer views and mobile waiting and retry views. Compare spacing and states against the boards, allowing fictional copy. Review the widget against the homepage background and check for overlap with links and contact controls before starting backend work.
+**Check** · Run the table in dark mode. Save screenshots matching the desktop starter and answer views and mobile waiting and retry views. Compare spacing and states against the boards, allowing fictional copy. Review the widget against the homepage background and check for overlap with links and contact controls before starting backend work.
 
 ## B. Answers and safeguards
 
@@ -235,7 +237,7 @@ ChatWidget
 
 ### 13. Mount one persistent widget
 
-- [ ] Remove the Phase 1 mount from `app/page.tsx` and replace the mock transport and simulated notice with the real transport and public notice. Extend `components/portfolio-chat-host.tsx` following [SiteChrome](../../components/site-chrome.tsx) for pathname access. Render it once alongside SiteChrome in the [server root layout](../../app/layout.tsx). Pass the small title list, endpoint `/api/chat` and proposed dark portfolio theme. Verify there is exactly one launcher on the homepage.
+- [ ] Remove the Phase 1 mount from `app/page.tsx` and replace the mock transport and simulated notice with the real transport and public notice. Extend `components/portfolio-chat-host.tsx` following [SiteChrome](../../components/site-chrome.tsx) for pathname access. Render it once alongside SiteChrome in the [server root layout](../../app/layout.tsx). Pass the small title list and endpoint `/api/chat`. Verify there is exactly one launcher on the homepage.
 - [ ] Map `/` to home, `/blog` to blog and a known [article ID](../../app/blog/%5Bid%5D/page.tsx) to article with its title. Exclude unknown articles and all other routes. Never key the widget by pathname. Keep routing out of the reusable client.
 - [ ] Update the page label and empty starters on navigation. Capture the page when Send is pressed. A response underway keeps its original context.
 
@@ -257,8 +259,8 @@ npm run start
 
 Use the production server for final checks. Repeat with chat off and on in a protected environment. Keep real provider use within the agreed allowance.
 
-- [ ] **320 px and 390 × 844 px** · Test both themes, touch and a real software keyboard. Send stays reachable, title wraps, safe areas are clear and background scroll returns after closing.
-- [ ] **639 px, 640 px and desktop** · Verify the modal boundary, short viewport clamping, keyboard navigation, focus restoration, both themes, forced colors and reduced motion. Check that long code and URLs stay inside the panel.
+- [ ] **320 px and 390 × 844 px** · Test touch and a real software keyboard. Send stays reachable, title wraps, safe areas are clear and background scroll returns after closing.
+- [ ] **639 px, 640 px and desktop** · Verify the modal boundary, short viewport clamping, keyboard navigation, focus restoration, forced colors and reduced motion. Check that long code and URLs stay inside the panel.
 - [ ] **Screen reader** · Hear button labels, waiting status and a single completed answer. No announcement per token.
 - [ ] **Portfolio** · Test skip links, project navigation, a case study, unknown article recovery, the bottom-right contact area and direct email fallback without sending a real form. Compare closed-page screenshots with step 1.
 - [ ] **Production boundaries** · No mock commands, fixture text, provider key, full knowledge bundle in chat client code or conversation storage. Verify no pre-send model call. Repeat the failure and budget tests against the deployed configuration before enabling public traffic.

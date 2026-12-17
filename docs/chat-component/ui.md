@@ -50,7 +50,7 @@ Below 640 px, open a full-screen modal using dynamic viewport height. Respect sa
 3. **Conversation** uses left-aligned assistant text and compact right-aligned user bubbles. Render links, lists and code clearly. Show verified source titles as links below the answer.
 4. **Composer** contains a multiline input, Send or Stop, and a short notice that messages go to OpenAI. Ask visitors to avoid sensitive information.
 
-Use 14–16 px body text, at least 16 px for mobile input, 44 px touch targets and visible focus rings. Support light and dark themes through local tokens. Scope all styles to the widget.
+Use 14–16 px body text, at least 16 px for mobile input, 44 px touch targets and visible focus rings. Keep the widget dark regardless of device preference. Preserve forced-colors support. Scope all styles to the widget.
 
 ## Suggested questions
 
@@ -74,4 +74,4 @@ Only offer prompts supported by published content. On navigation, update the pag
 
 ## Acceptance checks
 
-Test at 320 px, 390 px and desktop widths with keyboard, touch, reduced motion and both themes. Verify that long URLs wrap, code scrolls inside its block, the keyboard leaves Send reachable and repeated opening never duplicates the panel. Confirm the closed widget causes no page layout shift or changes to host controls.
+Test at 320 px, 390 px and desktop widths with keyboard, touch, reduced motion and forced colors. Verify that long URLs wrap, code scrolls inside its block, the keyboard leaves Send reachable and repeated opening never duplicates the panel. Confirm the closed widget causes no page layout shift or changes to host controls.

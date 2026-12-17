@@ -10,7 +10,6 @@ export function DevChatRoot() {
     <ChatWidget
       endpoint="/api/chat"
       page={{ kind: "home" }}
-      theme="dark"
       sendMessage={devSend}
       simulated
     />

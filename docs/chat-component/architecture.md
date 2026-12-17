@@ -11,7 +11,7 @@ Keep the specifications in `docs/chat-component/` and reusable code in `features
 | client/ChatWidget.tsx | Public React entry, launcher and panel lifecycle |
 | client/components/ | Orb, header, thread, suggestions, sources and composer |
 | client/useConversation.ts | Messages, request status, cancellation and retry |
-| client/widget.module.css | Scoped styles and local theme tokens |
+| client/widget.module.css | Scoped styles and local dark palette |
 | shared/contracts.ts | Request, page context, source and stream types |
 | server/knowledge.ts | Approved public content and source lookup |
 | server/answer.ts | Model instructions, context selection and streaming |
@@ -31,8 +31,7 @@ type PageContext =
 type ChatWidgetProps = {
   endpoint: string
   page: PageContext
-  theme?: 'light' | 'dark' | 'system'
-  accent?: string
+  accent?: string // Opaque #RGB or #RRGGBB, otherwise use the Paper default
 }
 ~~~
 

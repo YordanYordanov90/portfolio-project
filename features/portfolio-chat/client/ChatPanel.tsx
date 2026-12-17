@@ -31,6 +31,13 @@ export function ChatPanel({
     statusLabel,
   } = conversation;
 
+  const submitDraft = () => {
+    if (isStreaming || !draft.trim()) {
+      return;
+    }
+    void send(draft);
+  };
+
   return (
     <div
       className={styles.panel}
@@ -92,7 +99,7 @@ export function ChatPanel({
         className={styles.composer}
         onSubmit={(event) => {
           event.preventDefault();
-          void send(draft);
+          submitDraft();
         }}
       >
         {simulated ? (
@@ -108,12 +115,19 @@ export function ChatPanel({
           className={styles.textarea}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) {
+              return;
+            }
+            event.preventDefault();
+            submitDraft();
+          }}
           placeholder="Ask a question…"
           disabled={isStreaming}
         />
         <div className={styles.actions}>
           {isStreaming ? (
-            <button type="button" className={styles.button} onClick={stop}>
+            <button type="button" className={`${styles.button} ${styles.buttonPrimary}`} onClick={stop}>
               Stop
             </button>
           ) : null}

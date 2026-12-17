@@ -139,6 +139,22 @@ describe("ChatWidget (simulated transport)", () => {
     expect(signal.aborted).toBe(true);
   });
 
+  it("sends on Enter and inserts a newline on Shift+Enter", async () => {
+    const user = userEvent.setup();
+    render(<ChatWidget {...baseProps} />);
+    await openPanel(user);
+
+    const input = screen.getByLabelText("Ask a question");
+    await user.type(input, "Hello{Shift>}{Enter}{/Shift}world");
+    expect(input).toHaveValue("Hello\nworld");
+    expect(screen.queryByText("Hello")).not.toBeInTheDocument();
+
+    await user.keyboard("{Enter}");
+    const turn = await screen.findByRole("article", { name: "Conversation turn" });
+    expect(turn).toHaveTextContent("Hello");
+    expect(turn).toHaveTextContent("world");
+  });
+
   it("shows the simulated notice in the composer", async () => {
     const user = userEvent.setup();
     render(<ChatWidget {...baseProps} />);

@@ -6,7 +6,6 @@ export type PageContext =
 export type ChatWidgetProps = {
   endpoint: string;
   page: PageContext;
-  theme?: "light" | "dark" | "system";
   accent?: string;
 };
 

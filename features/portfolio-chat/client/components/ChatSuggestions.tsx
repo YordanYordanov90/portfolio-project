@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import type { PageContext } from "../../shared/contracts";
 import { chatStartersFor } from "../lib/chatStarters";
 import styles from "../widget.module.css";
@@ -24,6 +25,7 @@ export function ChatSuggestions({ page, disabled, onSelect }: ChatSuggestionsPro
               onClick={() => onSelect(question)}
             >
               {question}
+              <ArrowUpRight size={17} aria-hidden="true" />
             </button>
           </li>
         ))}

@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -135,13 +135,15 @@ describe("ChatWidget (simulated transport)", () => {
 
   it.each([
     ["/offline", /Check your connection and retry/],
-    ["/limit", /Try again later/],
+    ["/limit", /Usage limit reached. Try again after/],
   ] as const)("shows guidance for %s", async (command, guidance) => {
     const user = userEvent.setup();
     render(<ChatWidget {...baseProps} />);
     await openPanel(user);
     await submit(user, command);
-    expect(await screen.findByText(guidance)).toBeInTheDocument();
+    const thread = within(screen.getByTestId("chat-thread"));
+    expect(await thread.findByText(guidance)).toBeVisible();
+    expect(screen.getByRole("status")).toHaveTextContent(guidance);
     expect(screen.getByText(command)).toBeInTheDocument();
   });
 

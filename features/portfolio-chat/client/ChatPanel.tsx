@@ -47,7 +47,8 @@ function PanelContents({
     stop,
     reset,
     isStreaming,
-    statusLabel,
+    latest,
+    retry,
   } = conversation;
 
   const submitDraft = () => {
@@ -88,12 +89,16 @@ function PanelContents({
         transition={{ delay: reduced ? 0 : 0.08, duration: reduced ? 0 : 0.2 }}
         exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.09 } }}
       >
-        <ChatHeader onReset={reset} onMinimize={onMinimize} />
+        <ChatHeader status={latest?.status} onReset={reset} onMinimize={onMinimize} />
         <ChatThread
           page={page}
           turns={turns}
+          latest={latest}
           isStreaming={isStreaming}
-          statusLabel={statusLabel}
+          onRetry={(id) => {
+            inputRef.current?.focus({ preventScroll: true });
+            void retry(id);
+          }}
           onSendSuggestion={(question) => {
             if (isStreaming || !question.trim()) {
               return;
@@ -109,7 +114,10 @@ function PanelContents({
           isStreaming={isStreaming}
           onDraftChange={setDraft}
           onSubmit={submitDraft}
-          onStop={stop}
+          onStop={() => {
+            stop();
+            inputRef.current?.focus({ preventScroll: true });
+          }}
         />
       </motion.div>
     </div>

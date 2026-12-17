@@ -8,6 +8,7 @@
   .beam {
     position: absolute;
     inset: -1px;
+    overflow: clip;
     border-radius: inherit;
     padding: 1px;
     pointer-events: none;

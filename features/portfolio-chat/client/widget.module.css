@@ -94,8 +94,8 @@
   transition: opacity 120ms ease;
 }
 
-.launcher:hover .launcherLabel,
-.launcher:focus-visible .launcherLabel {
+.launcher[aria-expanded="false"]:hover .launcherLabel,
+.launcher[aria-expanded="false"]:focus-visible .launcherLabel {
   opacity: 1;
   --beam-state: running;
 }
@@ -200,6 +200,13 @@
   font-weight: 600;
 }
 
+.header .button {
+  background: transparent;
+  border-color: transparent;
+  display: grid;
+  place-items: center;
+}
+
 .headerTitle {
   display: flex;
   align-items: center;
@@ -259,14 +266,15 @@
 .suggestions {
   display: flex;
   flex-direction: column;
-  gap: var(--chat-spacing-12);
+  gap: var(--chat-spacing-16);
 }
 
 .suggestionsIntro {
   margin: 0;
-  font-size: var(--chat-fontsize-15);
-  line-height: 21px;
-  color: var(--muted);
+  max-width: 25ch;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
 }
 
 .suggestionList {
@@ -279,6 +287,10 @@
 }
 
 .suggestionButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   min-height: 44px;
   width: 100%;
   padding: var(--chat-spacing-12);
@@ -291,6 +303,11 @@
   text-align: left;
   cursor: pointer;
   overflow-wrap: anywhere;
+}
+
+.suggestionButton svg {
+  flex-shrink: 0;
+  color: var(--muted);
 }
 
 .suggestionButton:disabled {
@@ -396,43 +413,70 @@
 
 .composer {
   flex-shrink: 0;
-  border-top: 1px solid var(--line);
-  padding: var(--chat-spacing-12) var(--chat-spacing-16);
+  padding: var(--chat-spacing-12) var(--chat-spacing-16) var(--chat-spacing-16);
   display: flex;
   flex-direction: column;
   gap: var(--chat-spacing-8);
 }
 
 .notice {
+  text-align: center;
   margin: 0;
   font-size: 13px;
   line-height: 18px;
   color: var(--muted);
 }
 
-.textarea {
-  width: 100%;
-  min-height: 72px;
-  resize: vertical;
-  border-radius: var(--chat-spacing-12);
+.inputRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--chat-spacing-8);
+  padding: 5px;
+  border-radius: var(--chat-spacing-16);
   border: 1px solid var(--line);
   background: var(--raised);
-  color: var(--ink);
-  padding: var(--chat-spacing-12);
-  font: inherit;
-  line-height: 21px;
 }
 
-@media (max-width: 639px) {
-  .textarea {
-    font-size: 16px;
-    line-height: 22px;
-  }
+.textarea {
+  flex: 1;
+  min-width: 0;
+  field-sizing: content;
+  min-height: 44px;
+  max-height: 112px;
+  resize: none;
+  background: transparent;
+  padding: 11px 0 11px 10px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 22px;
+  outline: none;
 }
 
 .textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.inputRow:has(.textarea:focus-visible) {
   outline: 2px solid var(--chat-focus-ring);
   outline-offset: 2px;
+}
+
+.submitAction {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: var(--signal);
+  color: var(--chat-on-signal);
+  cursor: pointer;
+}
+
+.submitAction:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .actions {
@@ -454,16 +498,10 @@
   cursor: pointer;
 }
 
+.submitAction:focus-visible,
 .button:focus-visible {
   outline: 2px solid var(--chat-focus-ring);
   outline-offset: 2px;
-}
-
-.buttonPrimary {
-  background: var(--signal);
-  color: var(--chat-on-signal);
-  border-color: transparent;
-  font-weight: 600;
 }
 
 .button:disabled {
@@ -472,12 +510,13 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .suggestionButton:enabled:hover,
   .button:enabled:hover {
     background-color: color-mix(in srgb, var(--raised), var(--ink) 8%);
     border-color: color-mix(in srgb, var(--line), var(--signal) 55%);
   }
 
-  .buttonPrimary:enabled:hover {
+  .submitAction:enabled:hover {
     background-color: var(--signal);
     border-color: color-mix(in srgb, var(--signal), white 50%);
     box-shadow: 0 2px 12px color-mix(in srgb, var(--signal) 30%, transparent);
@@ -574,5 +613,45 @@
   .invitation,
   .invitation:not([hidden]) {
     transition: none;
+  }
+}
+
+.recovery .button {
+  color: var(--chat-link);
+}
+
+.recovery {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--chat-spacing-8);
+}
+
+.jump {
+  align-self: center;
+  margin-bottom: var(--chat-spacing-8);
+  flex-shrink: 0;
+}
+
+@keyframes waiting {
+  to { transform: translateY(-2px) rotate(25deg); }
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.09); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .waitingOrb {
+    animation: waiting 850ms ease-in-out infinite alternate;
+  }
+
+  .pulseOrb {
+    animation: pulse 900ms ease-in-out 2;
+  }
+
+  .widget[data-hidden] .waitingOrb,
+  .widget[data-hidden] .pulseOrb {
+    animation-play-state: paused;
   }
 }

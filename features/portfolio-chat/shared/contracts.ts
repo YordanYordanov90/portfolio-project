@@ -41,6 +41,7 @@ export type ConversationTurn = {
   sources: ChatSource[];
   status: TurnStatus;
   errorMessage?: string;
+  retryHistory?: ChatHistoryMessage[];
 };
 
 export type ChatHistoryMessage = {
@@ -53,6 +54,7 @@ export type SendMessageParams = {
   history: ChatHistoryMessage[];
   page: PageContext;
   signal: AbortSignal;
+  isRetry?: boolean;
   onTextDelta: (delta: string) => void;
   onSources: (sources: ChatSource[]) => void;
 };
@@ -64,3 +66,8 @@ export type ChatWidgetMountProps = ChatWidgetProps & {
   sendMessage: SendMessageFn;
   simulated?: boolean;
 };
+export class ChatUsageLimit extends Error {
+  constructor(readonly retryAt: Date) {
+    super("Usage limit reached");
+  }
+}

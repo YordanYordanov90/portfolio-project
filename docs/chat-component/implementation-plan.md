@@ -175,8 +175,8 @@ ChatWidget
 
 ### 6. Make interruptions predictable
 
-- [ ] Give each attempt an ID and abort controller in `useConversation.ts`. Capture page, question and completed history once when sending. Ignore events for an old ID, even if they arrive after a new chat starts.
-- [ ] Implement and test each row with the simulated responses. Announce status changes and the completed answer once to screen readers. Keep partial tokens out of live announcements.
+- [x] Give each attempt an ID and abort controller in `useConversation.ts`. Capture page, question and completed history once when sending. Ignore events for an old ID, even if they arrive after a new chat starts.
+- [x] Implement and test each row with the simulated responses. Announce status changes and the completed answer once to screen readers. Keep partial tokens out of live announcements.
 
 | Action | Expected result |
 | --- | --- |
@@ -189,6 +189,14 @@ ChatWidget
 | New chat | Abort, clear thread and draft, ignore delayed events and show current starters. Refresh also clears state. |
 
 **Check** · Run the table in dark mode. Save screenshots matching the desktop starter and answer views and mobile waiting and retry views. Compare spacing and states against the boards, allowing fictional copy. Review the widget against the homepage background and check for overlap with links and contact controls before starting backend work.
+
+**Step 6 review** · Updated `useConversation.ts`, `shared/contracts.ts` and `devMockTransport.ts` for attempt ownership, retry snapshots and usage guidance. Updated `ChatPanel.tsx`, `useChatPanelShell.ts`, `ChatHeader.tsx`, `ChatThread.tsx`, `ChatTurn.tsx`, `AssistantMarkdown.tsx`, `ChatComposer.tsx`, `ChatSuggestions.tsx`, `widget.module.css` and `border-beam.module.css` for recovery controls, scrolling, announcements and layout. Added `portfolio-chat-interruptions.test.tsx` and updated `portfolio-chat-widget.test.tsx`.
+
+All 42 tests, lint, TypeScript and the production build passed. Chromium checks covered 320 px with reduced motion, 390 px and desktop. The closed launcher cleared contact controls at the bottom of the page. The open panel can cover part of the navigation at 1280 px until minimized. Live-region updates were tested in the DOM. Actual screen-reader speech and a physical mobile keyboard remain release checks.
+
+Compared the [desktop starters](step-6/desktop-starters.png), [desktop answer](step-6/desktop-answer.png), [mobile waiting](step-6/mobile-waiting.png) and [mobile retry](step-6/mobile-retry.png) with the boards. The screenshots use the development homepage, fictional content and dark mode. The header uses labeled icon buttons and the composer shares one 44 px action position between Send and Stop. Mobile article integration remains in Step 13.
+
+Use `/slow` for a long answer, `/interrupt` for a partial answer, `/offline` for a failure that succeeds on manual Retry and `/limit` for a simulated one-minute wait. The future server adapter must supply the actual retry time.
 
 ## B. Answers and safeguards
 

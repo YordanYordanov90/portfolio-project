@@ -14,7 +14,9 @@ function queryFocusable(container: HTMLElement): HTMLElement[] {
 }
 
 export function useMobileChatModal(active: boolean) {
-  const [mobileModal, setMobileModal] = useState(false);
+  const [mobileModal, setMobileModal] = useState(
+    () => window.matchMedia(MOBILE_MODAL_QUERY).matches,
+  );
 
   useEffect(() => {
     const media = window.matchMedia(MOBILE_MODAL_QUERY);

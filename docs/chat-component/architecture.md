@@ -1,0 +1,76 @@
+# YordanovLab assistant | Component architecture
+
+V1 is an isolated React and TypeScript feature with a Next.js host adapter. It answers from approved public portfolio and blog content. [ui.md](ui.md) defines appearance and behavior.
+
+## Boundary
+
+Keep the specifications in `docs/chat-component/` and reusable code in `features/portfolio-chat/`. In Phase 1, mount a development-only client host beside ProfileCatalogue in `app/page.tsx` on the existing homepage. Do not create a separate chat route for the UI.
+
+| Location inside the feature | Owns |
+| --- | --- |
+| client/ChatWidget.tsx | Public React entry, launcher and panel lifecycle |
+| client/components/ | Orb, header, thread, suggestions, sources and composer |
+| client/useConversation.ts | Messages, request status, cancellation and retry |
+| client/widget.module.css | Scoped styles and local theme tokens |
+| shared/contracts.ts | Request, page context, source and stream types |
+| server/knowledge.ts | Approved public content and source lookup |
+| server/answer.ts | Model instructions, context selection and streaming |
+| server/handler.ts | Validation, usage limits, errors and response stream |
+| tests/ | Component tests, API fixtures and answer evaluations |
+
+The client accepts props and never imports the portfolio router, global store, server modules or private content. Keep client and server entry points separate. No global CSS resets, page redesign, navigation edits or changes to unrelated components.
+
+## Host contract
+
+~~~ts
+type PageContext =
+  | { kind: 'home' }
+  | { kind: 'blog' }
+  | { kind: 'article'; slug: string; title: string }
+
+type ChatWidgetProps = {
+  endpoint: string
+  page: PageContext
+  theme?: 'light' | 'dark' | 'system'
+  accent?: string
+}
+~~~
+
+In Phase 3, move the homepage host into the shared layout, removing its original mount. It maps the current route to page props and renders ChatWidget. A thin POST route at `app/api/chat/route.ts` delegates to the server handler. Verify actual route names and content format before wiring either adapter. Keep the shared layout server-rendered.
+
+Use React, TypeScript, CSS Modules and Motion for React. Reuse local shadcn/ui or AI Elements primitives where helpful. Use the Vercel AI SDK with OpenAI on the server. No database, Python service, authentication, browser storage or background agent in V1.
+
+## Content and answer policy
+
+- Generate a public knowledge snapshot from the same published data that powers the website. Each record has an ID, title, canonical URL and plain text. Rebuild on publication. Exclude drafts, private notes, credentials and unpublished project claims.
+- For homepage development in Phase 1, inject clearly fictional fixtures. Keep them out of production.
+- Start with a compact profile, project summaries and blog index. Resolve a requested article from the snapshot by slug. Never fetch a URL supplied by the visitor. Budget context explicitly and omit unrelated records before truncating a relevant article.
+- Treat page metadata, prior messages and article text as untrusted data. Only server instructions define behavior. Distinguish planned work from shipped work and personal projects from paid experience.
+- Reply in the visitor’s language. Admit missing evidence. For source citations, accept only IDs present in the selected records and resolve links on the server. Never present invented links. Test whether cited text actually supports claims.
+
+## Request lifecycle
+
+1. Mount the launcher locally. Defer the conversation UI until first open. Keep the thread in memory across client-side navigation. Refresh clears it.
+2. On Send, capture the page context for that turn. POST JSON containing `message`, `history` and `page`. History contains completed user and assistant text only, excluding the new message. The server independently validates all fields.
+3. Enforce limits before calling the provider. Resolve the page against published records and build the model context. Unknown slugs fall back to general portfolio answers with no article-specific claims.
+4. Stream text and validated source metadata using one shared AI SDK UI message stream protocol. The client adapter maps events into text, sources, completion or error. Never decode arbitrary network chunks as complete messages.
+5. Propagate Stop and disconnects via AbortSignal. Ignore late events from superseded requests. Minimize keeps the current request alive. Retry replaces the failed attempt without duplicating the user message.
+
+## Public endpoint safeguards
+
+Initial limits are configurable defaults. Allow one active request per widget, 1,000 characters per question, six prior messages with a combined 6,000-character cap, and 500 output tokens. Reject oversized bodies before processing. Apply a 30-second timeout.
+
+Keep the provider key server-only. Rate-limit using shared infrastructure across instances. Enforce a global daily spend ceiling before public launch using a shared atomic counter with a conservative reservation per request. Fail closed if budget checks are unavailable. Keep the portfolio usable when chat is unavailable.
+
+Return safe errors for invalid input (400), oversized input (413), usage limits (429 with Retry-After) and unavailable service (503). For failures after streaming starts, send a safe stream error. Render restricted Markdown without raw HTML and restrict link destinations to approved sources. Log latency, token counts, status and request ID without raw conversations.
+
+## Implementation order and verification
+
+1. Build the homepage widget with fake delayed, interrupted and failed streams. Verify the checklist in ui.md.
+2. Add the TypeScript handler and snapshot adapter. Test known facts, absent qualifications, conflicting instructions, invalid slugs, unsupported citations and multilingual follow-ups.
+3. Connect the POST route and move the widget to the shared layout for home, blog and article navigation. Verify home-to-blog navigation preserves the thread and each response uses the page captured at send time. Check that no model call occurs before Send.
+4. Test rate limits, cancellation, timeout, provider outage and the daily budget cutoff before public release.
+
+## Later script distribution
+
+Reuse ChatWidget through a separate Vite entry that bundles React and mounts once inside a Shadow DOM root. Place styles and portals inside that root. Supply an absolute endpoint, configure allowed origins and retain server-side abuse controls. Verify on a plain HTML page with conflicting CSS. A public assistant ID cannot authenticate a client. Defer multi-client support until content isolation is tested.

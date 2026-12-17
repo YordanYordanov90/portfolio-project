@@ -1,0 +1,15 @@
+:root {
+  --shell: #191715;
+  --raised: #282522;
+  --line: #423C37;
+  --ink: #F8F5F1;
+  --muted: #BCB6AF;
+  --signal: #FF783E;
+  --day: #FFFDFA;
+  --charcoal: #24211F;
+  --chat-fontsize-15: 15px;
+  --chat-container-380: 380px;
+  --chat-spacing-8: 8px;
+  --chat-spacing-16: 16px;
+  --chat-radius-20: 20px;
+}

@@ -1,0 +1,151 @@
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { ChatWidget } from "@/features/portfolio-chat/client/ChatWidget";
+import {
+  createDevMockSend,
+  LANTERN_NOTES_SOURCE,
+} from "@/features/portfolio-chat/client/devMockTransport";
+import type { SendMessageFn } from "@/features/portfolio-chat/shared/contracts";
+
+const baseProps = {
+  endpoint: "/api/chat",
+  page: { kind: "home" as const },
+  sendMessage: createDevMockSend(),
+  simulated: true,
+};
+
+async function openPanel(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(
+    screen.getByRole("button", { name: "Ask YordanovLab AI" }),
+  );
+  return waitFor(() => {
+    expect(screen.getByTestId("chat-panel")).toBeInTheDocument();
+  });
+}
+
+describe("ChatWidget (simulated transport)", () => {
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it("streams a Lantern Notes answer and source without calling fetch", async () => {
+    const user = userEvent.setup();
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+
+    render(<ChatWidget {...baseProps} />);
+    await openPanel(user);
+
+    await user.type(
+      screen.getByLabelText("Ask a question"),
+      "What is Lantern Notes?",
+    );
+    await user.click(screen.getByRole("button", { name: "Send" }));
+
+    expect(screen.getByText("What is Lantern Notes?")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Thinking…");
+
+    const answer = await screen.findByTestId("assistant-answer");
+    expect(answer).toHaveTextContent("fictional research notebook");
+    expect(answer).not.toHaveTextContent("real product page");
+    await waitFor(() => expect(answer).toHaveTextContent("real product page"));
+    await waitFor(() => {
+      expect(
+        screen.getByRole("link", { name: LANTERN_NOTES_SOURCE.title }),
+      ).toHaveAttribute("href", LANTERN_NOTES_SOURCE.url);
+    });
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+  });
+
+  async function submit(user: ReturnType<typeof userEvent.setup>, message: string) {
+    await user.type(screen.getByLabelText("Ask a question"), message);
+    await user.click(screen.getByRole("button", { name: "Send" }));
+  }
+
+  it("sends the current page with each question", async () => {
+    const user = userEvent.setup();
+    const sendMessage = vi.fn<SendMessageFn>(async () => {});
+    const { rerender } = render(<ChatWidget {...baseProps} sendMessage={sendMessage} />);
+    await openPanel(user);
+    for (const page of [
+      { kind: "home" },
+      { kind: "blog" },
+      { kind: "article", slug: "blueprint", title: "Blueprint" },
+    ] as const) {
+      rerender(<ChatWidget {...baseProps} page={page} sendMessage={sendMessage} />);
+      await submit(user, page.kind);
+      expect(sendMessage).toHaveBeenLastCalledWith(
+        expect.objectContaining({ page, message: page.kind }),
+      );
+    }
+  });
+
+  it("preserves the answer and unsent draft across minimize", async () => {
+    const user = userEvent.setup();
+    render(<ChatWidget {...baseProps} />);
+    await openPanel(user);
+    await submit(user, "Hello");
+    await screen.findByRole("link", { name: "Lantern Notes" });
+    await user.type(screen.getByRole("textbox"), "Follow up");
+    await user.click(screen.getByRole("button", { name: "Minimize" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await openPanel(user);
+    expect(screen.getByText("Hello")).toBeInTheDocument();
+    expect(screen.getByTestId("assistant-answer")).toHaveTextContent("Lantern Notes");
+    expect(screen.getByRole("textbox")).toHaveValue("Follow up");
+  });
+
+  it("keeps the partial answer on Stop and clears it and the draft on New chat", async () => {
+    const user = userEvent.setup();
+    render(<ChatWidget {...baseProps} />);
+    await openPanel(user);
+    await submit(user, "/interrupt");
+    await screen.findByTestId("assistant-answer");
+    await user.click(screen.getByRole("button", { name: "Stop" }));
+    expect(await screen.findByText("Answer interrupted")).toBeInTheDocument();
+    expect(screen.getByTestId("assistant-answer")).toHaveTextContent("press Stop");
+    await user.type(screen.getByRole("textbox"), "Draft");
+    await user.click(screen.getByRole("button", { name: "New chat" }));
+    expect(screen.getByTestId("chat-thread")).toBeEmptyDOMElement();
+    expect(screen.getByRole("textbox")).toHaveValue("");
+  });
+
+  it.each([
+    ["/offline", /Check your connection and retry/],
+    ["/limit", /Try again later/],
+  ] as const)("shows guidance for %s", async (command, guidance) => {
+    const user = userEvent.setup();
+    render(<ChatWidget {...baseProps} />);
+    await openPanel(user);
+    await submit(user, command);
+    expect(await screen.findByText(guidance)).toBeInTheDocument();
+    expect(screen.getByText(command)).toBeInTheDocument();
+  });
+
+  it("keeps the request alive on minimize and aborts on unmount", async () => {
+    const user = userEvent.setup();
+    const sendMessage = vi.fn(createDevMockSend());
+    const { unmount } = render(<ChatWidget {...baseProps} sendMessage={sendMessage} />);
+    await openPanel(user);
+    await submit(user, "/interrupt");
+    const { signal } = sendMessage.mock.calls[0][0];
+    await user.click(screen.getByRole("button", { name: "Minimize" }));
+    expect(signal.aborted).toBe(false);
+    unmount();
+    expect(signal.aborted).toBe(true);
+  });
+
+  it("shows the simulated notice in the composer", async () => {
+    const user = userEvent.setup();
+    render(<ChatWidget {...baseProps} />);
+    await openPanel(user);
+
+    expect(
+      screen.getByText("Simulated answers. Nothing is sent to OpenAI."),
+    ).toBeInTheDocument();
+  });
+});

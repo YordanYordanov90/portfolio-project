@@ -134,3 +134,18 @@ it("uses the supplied retry time without automatically sending again", async () 
   expect(result.current.latest?.retryHistory).toBeUndefined();
   expect(sendMessage).toHaveBeenCalledTimes(1);
 });
+
+it("keeps an overlong draft editable and blocks both Enter and Send", async () => {
+  const sendMessage = vi.fn<SendMessageFn>(async () => {});
+  render(<ChatWidget page={home} endpoint="/test" sendMessage={sendMessage} />);
+  fireEvent.click(screen.getByRole("button", { name: "Ask YordanovLab AI" }));
+  const input = await screen.findByRole("textbox");
+  fireEvent.change(input, { target: { value: "x".repeat(1001) } });
+  expect(screen.getByRole("alert")).toHaveTextContent("1000");
+  expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+  fireEvent.keyDown(input, { key: "Enter" });
+  expect(sendMessage).not.toHaveBeenCalled();
+  fireEvent.change(input, { target: { value: "x".repeat(1000) } });
+  await act(async () => { fireEvent.keyDown(input, { key: "Enter" }); });
+  expect(sendMessage).toHaveBeenCalledTimes(1);
+});

@@ -186,3 +186,35 @@ describe("ChatWidget (simulated transport)", () => {
     ).toBeInTheDocument();
   });
 });
+it("renders one completed answer from a fragmented SDK stream", async () => {
+  const { createStreamSend } = await import("../client/lib/streamTransport");
+  const user = userEvent.setup();
+  const events = [
+    { type: "text-start", id: "1" },
+    { type: "text-delta", id: "1", delta: "One " },
+    { type: "text-delta", id: "1", delta: "answer." },
+    { type: "text-end", id: "1" },
+    { type: "finish" },
+  ];
+  const payload = events.map(event => "data: " + JSON.stringify(event) + "\n\n").join("");
+  const bytes = new TextEncoder().encode(payload);
+  const reply = new Response(new ReadableStream({
+    start(controller) {
+      controller.enqueue(bytes.slice(0, 10));
+      controller.enqueue(bytes.slice(10));
+      controller.close();
+    },
+  }), { headers: { "Content-Type": "text/event-stream" } });
+  const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(reply);
+  try {
+    render(<ChatWidget {...baseProps} simulated={false} sendMessage={createStreamSend(baseProps.endpoint)} />);
+    await openPanel(user);
+    await user.type(await screen.findByRole("textbox"), "Question{Enter}");
+    await screen.findByText("Answer complete. One answer.");
+    expect(screen.getAllByText("One answer.")).toHaveLength(1);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  } finally {
+    fetchSpy.mockRestore();
+    cleanup();
+  }
+});

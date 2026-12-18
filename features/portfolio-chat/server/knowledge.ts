@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { ChatSource } from "../shared/contracts";
+import { articleSlugSchema, type ChatSource } from "../shared/contracts";
 
 const fields = z.object({
   id: z.string().trim().min(1),
@@ -10,7 +10,7 @@ const fields = z.object({
 
 const recordSchema = z.discriminatedUnion("kind", [
   fields.extend({ kind: z.enum(["about", "services", "stack", "project", "blog-index"]) }),
-  fields.extend({ kind: z.literal("article"), slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/) }),
+  fields.extend({ kind: z.literal("article"), slug: articleSlugSchema }),
 ]);
 
 export type KnowledgeRecord = Readonly<ChatSource & z.infer<typeof recordSchema>>;

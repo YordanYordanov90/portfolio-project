@@ -1,6 +1,6 @@
 # YordanovLab AI chat implementation plan
 
-**Status** · 18 December 2026. Steps 1–7 implemented. The development widget uses simulated answers. No public chat endpoint exists yet.
+**Status** · 18 December 2026. Steps 1–8 implemented. The development widget uses simulated answers. No public chat endpoint exists yet.
 
 Build Phase 1 directly on the existing homepage (`/`) on the chat branch. Do not create a separate chat page. You should be able to open it, ask a question, stop the answer and retry a failed request without an OpenAI key. Review that experience before connecting the backend or extending chat to the blog.
 
@@ -31,7 +31,7 @@ Use the [product brief](../product.md) and [site architecture](../architecture.m
 | --- | --- |
 | Homepage review | The UI brief says Dancho. The [homepage](../../components/profile-catalogue/profile-catalogue.tsx) and artboards say Yordan. Use **Yordan** provisionally on the homepage. Confirm the public name before finalizing copy. |
 | Homepage review | The desktop board asks “How does this assistant work?” Use “What services does Yordan offer?” in production unless an approved public explanation is published. Never feed internal docs to the model to answer it. |
-| Before choosing new packages | [package.json](../../package.json) already includes Motion, Lucide, Zod and TypeScript. There is no test script, AI SDK or ready-made chat control set. Proposed test setup is Vitest, jsdom and React Testing Library. Check compatibility and agree on additions before installation. Use native controls where adequate. |
+| Before choosing new packages | [package.json](../../package.json) already includes Motion, Lucide, Zod and TypeScript. Vitest, jsdom, React Testing Library and the core AI SDK are installed. Run `npm run test:chat`. Check compatibility and agree on additions before installation. Use native controls where adequate. |
 | Before real calls | Choose the OpenAI model, input token budget, pricing assumptions and a small authorized test allowance. Confirm the privacy notice and which published fields may be sent. Fake tests can proceed independently. |
 | Before any public endpoint | Agree on shared rate and spend infrastructure, trusted request identity, rate window and count, daily amount, currency and reset time. The site currently has no such service. Shared counters store usage only. Keep chat disabled if these decisions or controls are missing. |
 
@@ -221,7 +221,7 @@ The snapshot is assembled when the adapter loads. Step 12 still needs to connect
 
 ### 8. Define the request and response contract
 
-- [ ] Add strict Zod validation to the shared contract and enforce it on the server. Keep one set of configurable limits. A first article question should look like this.
+- [x] Add strict Zod validation to the shared contract and enforce it on the server. Keep one set of configurable limits. A first article question should look like this.
 
 ```json
 {
@@ -235,11 +235,15 @@ The snapshot is assembled when the adapter loads. Step 12 still needs to connect
 }
 ```
 
-- [ ] Allow a trimmed, nonempty question up to 1,000 characters. Send the newest complete user/assistant pairs fitting six prior messages and 6,000 characters combined. Exclude the current question, pending, failed and interrupted turns. Reject invalid roles, extra fields, malformed page shapes and excessive history on the server. Treat even valid history as untrusted.
-- [ ] Define bounded slug and title lengths and a separate raw byte limit before parsing JSON. Proposed starting body cap is 64 KiB. Verify it against escaped Unicode and the largest valid payload. Count actual bytes during reading even when Content-Length is absent.
-- [ ] Use a single AI SDK UI message stream format for text, validated sources, completion and safe errors. Map decoded events to the same client actions as the simulated responses. No custom parsing of arbitrary network chunks.
+- [x] Allow a trimmed, nonempty question up to 1,000 characters. Send the newest complete user/assistant pairs fitting six prior messages and 6,000 characters combined. Exclude the current question, pending, failed and interrupted turns. Reject invalid roles, extra fields, malformed page shapes and excessive history on the server. Treat even valid history as untrusted.
+- [x] Define bounded slug and title lengths and a separate raw byte limit before parsing JSON. The body cap is 64 KiB. Verify it against escaped Unicode and the largest valid payload. Count actual bytes during reading even when Content-Length is absent.
+- [x] Use a single AI SDK UI message stream format for text, validated sources, completion and safe errors. Map decoded events to the same client actions as the simulated responses. No custom parsing of arbitrary network chunks.
 
 **Check** · Test 1,000 versus 1,001 characters, six versus seven messages, 6,000 versus 6,001 characters, blank text, forged system messages and a body over the byte limit. Split one event across reads and combine multiple events in one read. The answer must render exactly once.
+
+**Step 8 review** · [Shared limits](../../features/portfolio-chat/shared/limits.ts) use JavaScript UTF-16 lengths, including 128 for article slugs and 256 for titles. The composer preserves overlong drafts for editing. History retains the newest contiguous complete pairs. The [server parser](../../features/portfolio-chat/server/parseRequest.ts) returns validated data or a 400/413 result. Page titles remain untrusted.
+
+Installed `ai` 7.1.14 for the [stream adapter](../../features/portfolio-chat/client/lib/streamTransport.ts). It posts only the contract fields and reads SDK text deltas, HTTPS source URLs and finish events. Missing finish and stream errors trigger recovery. All 83 tests, lint, TypeScript and the production build passed. Tests covered escaped Unicode, request byte limits and a fragmented stream rendering one answer. The development host still injects the mock. Provider integration and the public route remain in Steps 11 and 12.
 
 ### 9. Select evidence and evaluate answer quality
 

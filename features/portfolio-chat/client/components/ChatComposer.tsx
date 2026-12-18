@@ -1,5 +1,6 @@
 import { ArrowUp, Square } from "lucide-react";
 import type { Ref } from "react";
+import { chatLimits } from "../../shared/limits";
 import styles from "../widget.module.css";
 
 type ChatComposerProps = {
@@ -21,12 +22,13 @@ export function ChatComposer({
   onSubmit,
   onStop,
 }: ChatComposerProps) {
+  const tooLong = draft.trim().length > chatLimits.question;
   return (
     <form
       className={styles.composer}
       onSubmit={(event) => {
         event.preventDefault();
-        onSubmit();
+        if (!tooLong) onSubmit();
       }}
     >
       <label className={styles.visuallyHidden} htmlFor="portfolio-chat-input">
@@ -39,6 +41,8 @@ export function ChatComposer({
           autoFocus
           id="portfolio-chat-input"
           className={styles.textarea}
+          aria-invalid={tooLong || undefined}
+          aria-describedby={tooLong ? "portfolio-chat-length" : undefined}
           value={draft}
           onChange={(event) => onDraftChange(event.target.value)}
           onKeyDown={(event) => {
@@ -46,7 +50,7 @@ export function ChatComposer({
               return;
             }
             event.preventDefault();
-            onSubmit();
+            if (!tooLong) onSubmit();
           }}
           placeholder="Ask a question…"
           readOnly={isStreaming}
@@ -67,12 +71,17 @@ export function ChatComposer({
             type="submit"
             aria-label="Send"
             className={styles.submitAction}
-            disabled={!draft.trim()}
+            disabled={tooLong || !draft.trim()}
           >
             <ArrowUp size={21} aria-hidden="true" />
           </button>
         )}
       </div>
+      {tooLong && (
+        <p id="portfolio-chat-length" role="alert" className={styles.notice}>
+          Shorten your question to {chatLimits.question} characters or fewer.
+        </p>
+      )}
       <p className={styles.notice}>
         {simulated
           ? "Simulated answers. Nothing is sent to OpenAI."

@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 import { ChatUsageLimit } from "../shared/contracts";
+import { chatLimits } from "../shared/limits";
+import { buildHistory } from "./lib/buildHistory";
 import { validateSources } from "./lib/validateSources";
 
 import type {
@@ -14,15 +16,6 @@ import type {
 
 function createTurnId(): string {
   return `turn-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-}
-
-function completedHistory(turns: ConversationTurn[]) {
-  return turns
-    .filter((turn) => turn.status === "complete" && turn.answerText.trim())
-    .flatMap((turn) => [
-      { role: "user" as const, content: turn.question },
-      { role: "assistant" as const, content: turn.answerText },
-    ]);
 }
 
 export type UseConversationOptions = {
@@ -114,7 +107,7 @@ export function useConversation({ page, sendMessage }: UseConversationOptions) {
 
   function send(rawQuestion: string, origin: "composer" | "starter") {
     const question = rawQuestion.trim();
-    if (!question || active.current) return;
+    if (!question || question.length > chatLimits.question || active.current) return;
     const turn: ConversationTurn = {
       id: createTurnId(),
       question,
@@ -125,7 +118,7 @@ export function useConversation({ page, sendMessage }: UseConversationOptions) {
     };
     setTurns((current) => [...current, turn]);
     if (origin === "composer") setDraft("");
-    return run(turn, completedHistory(turns), false);
+    return run(turn, buildHistory(turns), false);
   }
 
   function retry(turnId: string) {

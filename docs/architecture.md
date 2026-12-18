@@ -4,16 +4,15 @@ The [portfolio](product.md) is a Next.js 16 App Router application using React 1
 
 ## Routes and rendering
 
-[Root layout](../app/layout.tsx) wraps pages in [SiteChrome](../components/site-chrome.tsx). This client component checks the pathname and bypasses the shared header and footer for the homepage, blog, and demo routes.
+[Root layout](../app/layout.tsx) wraps pages in [SiteChrome](../components/site-chrome.tsx). This client component checks the pathname and bypasses the shared header and footer for the homepage and blog routes.
 
 | Route | Responsibility |
 | --- | --- |
 | `/` | [Home](../app/page.tsx) renders [ProfileCatalogue](../components/profile-catalogue/profile-catalogue.tsx), which owns the introduction, section navigation, services, project presentation, recent writing, and contact area. |
 | `/blog` | The [index](../app/blog/page.tsx) sorts articles by descending date. The [blog layout](../app/blog/layout.tsx) supplies shared reading navigation. |
 | `/blog/[id]` | The [article page](../app/blog/%5Bid%5D/page.tsx) generates static parameters and metadata from article records. Unknown IDs call `notFound()`. |
-| `/demo/profile` | A separate [preview](../app/demo/profile/page.tsx) shares portfolio data and requests no indexing. It remains publicly accessible. |
 
-Tailwind CSS 4 and global styles support the site. CSS Modules scope the catalogue, blog, and preview styles. [GalaxyBackdrop](../components/profile-catalogue/galaxy-backdrop.tsx) loads the decorative animation only in the browser and skips it when reduced motion is requested.
+Tailwind CSS 4 and global styles support the site. CSS Modules scope the catalogue and blog styles. [GalaxyBackdrop](../components/profile-catalogue/galaxy-backdrop.tsx) loads the decorative animation only in the browser and skips it when reduced motion is requested.
 
 ## Content ownership
 

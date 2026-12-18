@@ -19,4 +19,4 @@ The portfolio helps prospective clients and hiring teams decide whether Yordanâ€
 - Explain invalid form entries, distinguish a successful send from a failure, and keep direct email available if the form is unavailable.
 - Give readers who follow an unknown article link a way back to the blog.
 
-The public experience is the homepage and blog. The profile preview at `/demo/profile` is a comparison page. Use the [visual references](profile/README.md) for design context and the [architecture guide](architecture.md) for implementation details.
+The public experience is the homepage and blog. Use the [visual references](profile/README.md) for design context and the [architecture guide](architecture.md) for implementation details.

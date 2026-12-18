@@ -1,6 +1,6 @@
 # YordanovLab AI chat implementation plan
 
-**Status** · Proposed V1, 17 December 2026. No widget or endpoint exists yet.
+**Status** · 18 December 2026. Steps 1–7 implemented. The development widget uses simulated answers. No public chat endpoint exists yet.
 
 Build Phase 1 directly on the existing homepage (`/`) on the chat branch. Do not create a separate chat page. You should be able to open it, ask a question, stop the answer and retry a failed request without an OpenAI key. Review that experience before connecting the backend or extending chat to the blog.
 
@@ -202,8 +202,8 @@ Use `/slow` for a long answer, `/interrupt` for a partial answer, `/offline` for
 
 ### 7. Build the public knowledge snapshot
 
-- [ ] In `server/knowledge.ts` define the approved record shape and deterministic lookup by ID and article slug. A snapshot is a build-time collection of plain text, IDs, titles and canonical URLs. Start with fixtures and keep the builder independent of portfolio imports.
-- [ ] Prepare a server-only portfolio data adapter using the following mapping. Rebuild records with the site. Reject duplicate IDs, empty records and malformed destinations in tests. Keep fixture imports entirely separate.
+- [x] In `server/knowledge.ts` define the approved record shape and deterministic lookup by ID and article slug. A snapshot is a build-time collection of plain text, IDs, titles and canonical URLs. Start with fixtures and keep the builder independent of portfolio imports.
+- [x] Prepare a server-only portfolio data adapter using the following mapping. Rebuild records with the site. Reject duplicate IDs, empty records and malformed destinations in tests. Keep fixture imports entirely separate.
 
 | Current source | What to include and where to link |
 | --- | --- |
@@ -211,9 +211,13 @@ Use `/slow` for a long answer, `/interrupt` for a partial answer, `/offline` for
 | [Shared constants](../../lib/constants.ts) | Project titles, summaries and approved status or focus fields, plus the published tech stack. Use verified project links or `/#projects`. Ghosty AI has an external link and no `article` field value. Avoid inventing a case-study mapping. |
 | [Article records](../../articles/articles.json) | Index of titles and topics plus per-article records from `content[].heading` and `content[].body`. Use `id` as slug and `/blog/{id}` as path. Match the [sitemap](../../app/sitemap.ts) origin. |
 
-- [ ] Include only published fields. Exclude private notes, drafts, credentials, fixture copy and unreviewed claims. Never crawl URLs from messages, article text or page metadata. Resolve titles server-side from trusted IDs.
+- [x] Include only published fields. Exclude private notes, drafts, credentials, fixture copy and unreviewed claims. Never crawl URLs from messages, article text or page metadata. Resolve titles server-side from trusted IDs.
 
 **Check** · Inspect a generated project and article record beside the live page. Change a fixture heading and rebuild to verify propagation. Test an unknown slug, a forged title, a duplicate ID and an excluded private fixture. No private field reaches model input.
+
+**Step 7 review** · The [builder](../../features/portfolio-chat/server/knowledge.ts) and [server-only adapter](../../lib/portfolio-chat/knowledge.ts) produced 17 records in tests. Project citations use `/#projects` and the stack uses `/#stack`. Verified Ghosty AI’s summary and all seven articles against locally built HTML. All 57 chat tests, lint, TypeScript and the production build passed.
+
+The snapshot is assembled when the adapter loads. Step 12 still needs to connect the adapter, validate the snapshot during publication and extract the inline About and Services copy. See the [implementation details](step-7-public-knowledge-plan.md).
 
 ### 8. Define the request and response contract
 

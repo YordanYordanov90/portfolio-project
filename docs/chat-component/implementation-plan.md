@@ -167,7 +167,7 @@ ChatWidget
 | Article | Summarize this article · Explain the main idea · What should I try first? |
 
 - [x] Align compact user bubbles right and answers left. Allow paragraphs, lists and code through a restricted Markdown renderer. Disable raw HTML, embedded media and arbitrary links. Render only destinations matched to validated source metadata. Show source titles below the relevant answer. Wrap long strings and scroll wide code inside its block.
-- [x] Keep the multiline “Ask a question…” composer and notice visible below the thread. Public copy reads “Messages go to OpenAI. Avoid sensitive details.” Enter sends, Shift+Enter inserts a newline and Enter during input method composition does nothing. Guard against blank input, double clicks and simultaneous sends from every entry point.
+- [x] Keep the multiline “Ask a question…” composer and notice visible below the thread. Public copy reads “OpenAI receives your question and recent chat history. Avoid sensitive details.” Enter sends, Shift+Enter inserts a newline and Enter during input method composition does nothing. Guard against blank input, double clicks and simultaneous sends from every entry point.
 
 **Check** · Each starter sends once. Type a multiline question and test keyboard composition. In a component test, change the page prop with an empty thread, then with messages. The page label changes, previous messages remain and suggestions appear only when empty.
 
@@ -292,11 +292,16 @@ All 92 tests, lint, TypeScript and the production build passed. Tests measured s
 
 ### 11. Connect the SDK behind the tested boundaries
 
-- [ ] Verify compatible AI SDK and OpenAI provider package versions and the UI stream APIs before installing. Keep the provider import and key in server-only code. Use a private environment variable such as `OPENAI_API_KEY`. Never prefix it with `NEXT_PUBLIC_`.
-- [ ] Implement generation inside `server/answer.ts` with the approved model, output limit and abort signal. In the client transport send the exact JSON contract, handle HTTP failures before decoding and map SDK stream events into the existing hook.
-- [ ] Run handler-to-client tests with a simulated provider first. Once approved, run a small private evaluation using step 9 and synthetic questions. Record pass/fail, cost and timing without storing conversations.
+- [x] Verify compatible AI SDK and OpenAI provider package versions and the UI stream APIs before installing. Keep the provider import and key in server-only code. Use a private environment variable such as `OPENAI_API_KEY`. Never prefix it with `NEXT_PUBLIC_`.
+- [x] Implement generation inside `server/answer.ts` with a server-supplied model ID, output limit and abort signal. In the client transport send the exact JSON contract, handle HTTP failures before decoding and map SDK stream events into the existing hook.
+- [x] Run handler-to-client tests with a simulated provider first.
+- [x] Once approved, run a small private evaluation using step 9 and synthetic questions. Record pass/fail, cost and timing without storing conversations.
 
 **Check** · A simulated outage, early disconnect and late event all produce the step 6 behavior. Inspect client assets for server imports and secrets. Keep public access off until the shared controls are verified.
+
+**Step 11 offline review** · AI SDK 7.1.14 and @ai-sdk/openai 4.0.141 share the same provider dependencies. The server uses Chat Completions with storage disabled and zero retries. A § separator keeps the trailing JSON citation IDs out of streamed text. The handler resolves IDs against selected evidence. The existing Step 8 transport passed simulated streaming, outage, truncation and disconnect tests including a late response. All 130 tests, lint, TypeScript and production build passed. No provider or key markers were found in browser assets with chat unmounted. Repeat the scan after mounting.
+
+**Private evaluation** · Six GPT-6 Luna requests completed within the approved allowance. Four passed automated checks and two need citation review. See [privacy and evaluation results](step-11-privacy-and-evaluation.md). Claim-level review, production input measurement and Step 10B remain open before public access.
 
 ## C. Portfolio integration
 

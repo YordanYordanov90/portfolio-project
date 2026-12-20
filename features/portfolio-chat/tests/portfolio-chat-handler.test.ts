@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { afterEach, expect, it, vi } from "vitest";
+import { chatModel, createOpenAIGenerator } from "../server/answer";
 import { createStreamSend } from "../client/lib/streamTransport";
 import { createChatHandler, type HandlerOptions } from "../server/handler";
 import { buildKnowledgeSnapshot } from "../server/knowledge";
@@ -10,6 +11,7 @@ vi.mock("server-only", () => ({}));
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 
 const body = { message: "private question", page: { kind: "home" }, history: [] };
@@ -320,4 +322,79 @@ it.each([
   expect(response.status).toBe(503);
   expect(response.headers.has("retry-after")).toBe(false);
   expect(f.generate).not.toHaveBeenCalled();
+});
+
+function providerFixture(providerFetch: typeof fetch) {
+  vi.stubEnv("OPENAI_API_KEY", "simulated-key");
+  const generate = createOpenAIGenerator(providerFetch);
+  const { handle, log } = fixture({ generate });
+  return { ...client(handle), log };
+}
+
+function simulatedStream(reason: string) {
+  const events = ["Answer", ' here§["ab', 'out","invented"]', ""].map(content => {
+    const delta = { content };
+    const choices = [{ index: 0, delta, finish_reason: content ? null : reason }];
+    return "data: " + JSON.stringify({ choices }) + "\n\n";
+  });
+  return new Response(events.join("") + "data: [DONE]\n\n", {
+    headers: { "content-type": "text/event-stream" },
+  });
+}
+
+it("streams through the OpenAI adapter and resolves split citation metadata", async () => {
+  const fetchProvider = vi.fn<typeof fetch>(async () => simulatedStream("stop"));
+  const { send, params } = providerFixture(fetchProvider);
+  await send();
+  const payload = JSON.parse(String(fetchProvider.mock.calls[0][1]?.body));
+  expect(payload).toMatchObject({
+    model: "gpt-6-luna", reasoning_effort: "none", max_completion_tokens: 500, store: false, stream: true,
+  });
+  expect(JSON.parse(payload.messages.at(-1).content)).toEqual({
+    page: "home", question: body.message,
+    evidence: [{ id: "about", title: "About", text: "Public bio" }],
+  });
+  expect(JSON.stringify(payload)).not.toContain("private identity");
+  expect(JSON.stringify(payload)).not.toContain(source.url);
+  expect(params.onTextDelta.mock.calls.flat().join("")).toBe("Answer here");
+  expect(params.onSources).toHaveBeenCalledWith([source]);
+});
+
+it("does not retry a provider outage or log the response", async () => {
+  const provider = vi.fn(async () => new Response("private failure", { status: 503 }));
+  const { send, log } = providerFixture(provider);
+  await expect(send()).rejects.toThrow();
+  expect(provider).toHaveBeenCalledTimes(1);
+  expect(log).toHaveBeenCalledWith(expect.objectContaining({ status: 503 }));
+  expect(JSON.stringify(log.mock.calls)).not.toContain("private");
+});
+
+it("preserves partial text without publishing sources on a token limit", async () => {
+  const { send, params } = providerFixture(async () => simulatedStream("length"));
+  await expect(send()).rejects.toThrow();
+  expect(params.onTextDelta.mock.calls.flat().join("")).toBe("Answer here");
+  expect(params.onSources).not.toHaveBeenCalled();
+});
+
+it("propagates a disconnect to provider fetch and ignores a late answer", async () => {
+  const started = Promise.withResolvers<AbortSignal>();
+  const late = Promise.withResolvers<Response>();
+  const { send, params } = providerFixture(async (_, init) => {
+    started.resolve(init!.signal!);
+    return late.promise;
+  });
+  const controller = new AbortController();
+  params.signal = controller.signal;
+  const pending = send();
+  const upstream = await started.promise;
+  controller.abort();
+  expect(upstream.aborted).toBe(true);
+  late.resolve(simulatedStream("stop"));
+  await expect(pending).rejects.toThrow();
+  expect(params.onTextDelta).not.toHaveBeenCalled();
+  expect(params.onSources).not.toHaveBeenCalled();
+});
+
+it("reserves Luna input and output in micro-USD without cache discounts", () => {
+  expect(reservationUnits(8_000, chatModel.pricing)).toBe(1_050);
 });

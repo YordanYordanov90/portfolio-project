@@ -85,7 +85,7 @@ export function ChatComposer({
       <p className={styles.notice}>
         {simulated
           ? "Simulated answers. Nothing is sent to OpenAI."
-          : "Messages go to OpenAI. Avoid sensitive details."}
+          : "OpenAI receives your question and recent chat history. Avoid sensitive details."}
       </p>
     </form>
   );

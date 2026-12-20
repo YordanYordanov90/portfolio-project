@@ -3,7 +3,7 @@ import "server-only";
 import { createUIMessageStreamResponse, type UIMessageChunk } from "ai";
 import { requestErrors } from "../shared/contracts";
 import { chatLimits } from "../shared/limits";
-import { prepareAnswer, resolveCitations, type AnswerInput, type Budget } from "./answer";
+import { prepareAnswer, resolveCitations, type AnswerInput, type Budget, type GenerationOptions } from "./answer";
 import type { KnowledgeSnapshot } from "./knowledge";
 import { parseRequest } from "./parseRequest";
 import { reservationUnits, type Admission, type Pricing, type UsageStore } from "./usage";
@@ -23,11 +23,7 @@ export type HandlerOptions = {
   usage: UsageStore;
   budget: Budget;
   pricing: Pricing;
-  generate?: (input: AnswerInput, options: {
-    signal: AbortSignal;
-    maxOutputTokens: number;
-    maxRetries: 0;
-  }) => Generation;
+  generate?: (input: AnswerInput, options: GenerationOptions) => Generation;
   log: (entry: LogEntry) => void | Promise<void>;
 };
 

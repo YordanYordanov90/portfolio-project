@@ -1,5 +1,7 @@
 import "server-only";
 
+import { createOpenAI } from "@ai-sdk/openai";
+import { streamText } from "ai";
 import type { ChatHistoryMessage, ChatRequest, ChatSource } from "../shared/contracts";
 import { articleText, type KnowledgeRecord, type KnowledgeSnapshot } from "./knowledge";
 
@@ -11,6 +13,7 @@ const instructions = [
   "Acknowledge missing evidence. Distinguish personal from paid work and planned from shipped features.",
   "If the article is unavailable, do not summarize it. Identify partial coverage when using an excerpt.",
   "Cite only supplied IDs that support the claim. Never supply URLs, use tools or perform external actions.",
+  'End every answer with § followed by a JSON array of cited IDs, e.g. §["about"] or §[]. Use § only for this separator.',
 ].join("\n");
 
 export type AnswerInput = { system: string; messages: ChatHistoryMessage[] };
@@ -85,4 +88,65 @@ export function resolveCitations(candidateIds: unknown, selected: readonly Evide
     allowed.delete(id);
   }
   return sources;
+}
+
+export type GenerationOptions = {
+  signal: AbortSignal;
+  maxOutputTokens: number;
+  maxRetries: 0;
+};
+
+// Standard uncached rates in micro-USD per million tokens.
+export const chatModel = {
+  id: "gpt-6-luna",
+  pricing: { inputPerMillion: 100_000, outputPerMillion: 500_000 },
+} as const;
+
+export function createOpenAIGenerator(providerFetch?: typeof fetch) {
+  const apiKey = process.env.OPENAI_API_KEY?.trim();
+  if (!apiKey) throw new Error("Missing chat provider configuration");
+  const model = createOpenAI({ apiKey, fetch: providerFetch }).chat(chatModel.id);
+
+  return async function* generate(input: AnswerInput, options: GenerationOptions) {
+    const result = streamText({
+      model,
+      ...input,
+      abortSignal: options.signal,
+      maxOutputTokens: options.maxOutputTokens,
+      maxRetries: options.maxRetries,
+      providerOptions: { openai: { store: false, reasoningEffort: "none" } },
+      // The handler records sanitized failure metadata. SDK errors can include the prompt.
+      onError: () => {},
+    });
+
+    let footer: string | undefined;
+    for await (const part of result.fullStream) {
+      options.signal.throwIfAborted();
+      if (part.type === "text-delta") {
+        if (footer !== undefined) {
+          footer += part.text;
+          continue;
+        }
+        const index = part.text.indexOf("§");
+        if (index < 0) yield part.text;
+        else {
+          footer = part.text.slice(index + 1);
+          if (index) yield part.text.slice(0, index);
+        }
+      } else if (part.type === "finish" && part.finishReason === "stop") {
+        let citationIds: unknown = [];
+        if (footer) {
+          try {
+            citationIds = JSON.parse(footer);
+          } catch {
+            // Malformed citations cannot establish a source.
+          }
+        }
+        return { citationIds, outputTokens: part.totalUsage.outputTokens };
+      } else if (part.type === "error" || part.type === "abort") {
+        break;
+      }
+    }
+    throw new Error("Incomplete provider response");
+  };
 }

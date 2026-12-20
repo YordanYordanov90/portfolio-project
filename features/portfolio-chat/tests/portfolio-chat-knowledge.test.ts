@@ -3,6 +3,7 @@ import { expect, it, vi } from "vitest";
 import articles from "@/articles/articles.json";
 import { PROJECTS, TECH_STACK } from "@/lib/constants";
 import { ABOUT, SERVICES } from "@/lib/profile";
+import { SITE_ORIGIN } from "@/lib/site-origin";
 import { articleTitles, buildPortfolioKnowledge, portfolioKnowledge } from "@/lib/portfolio-chat/knowledge";
 import { buildKnowledgeSnapshot, type KnowledgeInput } from "../server/knowledge";
 
@@ -15,7 +16,7 @@ const article = {
   content: [{ heading: "First", body: "Public body", notes: "PRIVATE" }],
   notes: "PRIVATE",
 };
-const project = { title: "Sample App", summary: "Public summary", secret: "PRIVATE" };
+const project = { id: "sample-app", title: "Sample App", summary: "Public summary", secret: "PRIVATE" };
 const input = { about: ABOUT, services: SERVICES, projects: [project], stack: ["React"], articles: [article] };
 
 it("resolves only trusted article metadata and rebuilds from changed content", () => {
@@ -26,7 +27,7 @@ it("resolves only trusted article metadata and rebuilds from changed content", (
     kind: "article", id: "article:sample-post", slug: article.id,
     sections: [{ heading: "First", body: "Public body" }],
     title: article.title, text: "First\n\nPublic body",
-    url: "https://yordanov.vercel.app/blog/sample-post",
+    url: `${SITE_ORIGIN}/blog/sample-post`,
   });
   expect(snapshot.byId("article:sample-post")).toBe(record);
   expect(snapshot.articleBySlug("missing")).toBeUndefined();
@@ -71,9 +72,10 @@ it("maps the published collection without inferring case studies", () => {
   expect(portfolioKnowledge.records).toHaveLength(PROJECTS.length + articles.length + 4);
   expect(portfolioKnowledge.byId("project:ghosty-ai")).toMatchObject({
     title: "Ghosty AI", text: PROJECTS.find(p => p.title === "Ghosty AI")?.summary,
-    url: "https://yordanov.vercel.app/#projects",
+    url: `${SITE_ORIGIN}/#projects`,
   });
-  expect(portfolioKnowledge.byId("stack")?.text).toBe(TECH_STACK.join(", "));
+  expect(portfolioKnowledge.byId("stack")?.text).toContain(TECH_STACK[0]);
+  expect(portfolioKnowledge.byId("stack")?.text).toContain("Currently learning:");
   for (const post of articles) {
     expect(portfolioKnowledge.articleBySlug(post.id)?.text).toBe(
       post.content.flatMap(section => [section.heading, section.body]).join("\n\n"),
@@ -98,11 +100,11 @@ it("keeps paragraph breaks inside immutable sections and rejects missing content
 
 it("shares the published profile and exposes only article route metadata", () => {
   expect(portfolioKnowledge.byId("about")).toMatchObject({
-    url: "https://yordanov.vercel.app/#about",
-    text: [ABOUT.bio, ABOUT.location, ABOUT.process].join("\n"),
+    url: `${SITE_ORIGIN}/#about`,
+    text: [ABOUT.intro, ABOUT.appliedAi, ABOUT.learning, ABOUT.process].join("\n\n"),
   });
   expect(portfolioKnowledge.byId("services")).toMatchObject({
-    url: "https://yordanov.vercel.app/#services",
+    url: `${SITE_ORIGIN}/#services`,
     text: SERVICES.map(service => service.title + " — " + service.description).join("\n"),
   });
   expect(articleTitles).toEqual(articles.map(({ id, title }) => ({ id, title })));

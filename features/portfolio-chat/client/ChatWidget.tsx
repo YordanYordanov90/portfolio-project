@@ -8,6 +8,10 @@ import { useChatInvitation } from "./lib/useChatInvitation";
 import { Orb } from "./components/Orb";
 import { useConversation } from "./useConversation";
 import { BorderBeam } from "./components/BorderBeam";
+import {
+  PORTFOLIO_CHAT_OPEN_EVENT,
+  type PortfolioChatOpenDetail,
+} from "./lib/portfolioChatOpen";
 import styles from "./widget.module.css";
 
 const ChatPanel = lazy(() =>
@@ -38,6 +42,7 @@ export function ChatWidget({
   accent,
 }: ChatWidgetMountProps) {
   const launcher = useRef<HTMLButtonElement>(null);
+  const cardOpener = useRef<HTMLButtonElement | null>(null);
   const [open, setOpen] = useState(false);
   const [panelMounted, setPanelMounted] = useState(false);
 
@@ -58,10 +63,27 @@ export function ChatWidget({
   );
 
   const togglePanel = (draft?: string) => {
+    cardOpener.current = null;
     if (draft && !conversation.draft) conversation.setDraft(draft);
     setPanelMounted(true);
     setOpen((value) => !value);
   };
+
+  const setDraft = conversation.setDraft;
+
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      const detail = (event as CustomEvent<PortfolioChatOpenDetail>).detail;
+      cardOpener.current = detail?.opener ?? null;
+      setPanelMounted(true);
+      setOpen(true);
+      if (detail?.draft) {
+        setDraft((current) => (current ? current : detail.draft!));
+      }
+    };
+    window.addEventListener(PORTFOLIO_CHAT_OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(PORTFOLIO_CHAT_OPEN_EVENT, onOpen);
+  }, [setDraft]);
 
   return (
     <div
@@ -90,7 +112,7 @@ export function ChatWidget({
         onBlur={() => setKeyboardFocus(false)}
         onClick={() => togglePanel()}
       >
-        <Orb size={52} drift />
+        <Orb size={52} status={conversation.latest?.status} />
         <span className={styles.launcherLabel} aria-hidden="true">
           <BorderBeam />
           Ask YordanovLab AI
@@ -104,7 +126,9 @@ export function ChatWidget({
             simulated={simulated}
             conversation={conversation}
             onMinimize={() => {
-              launcher.current?.focus({ preventScroll: true });
+              const opener = cardOpener.current;
+              const target = opener?.isConnected ? opener : launcher.current;
+              target?.focus({ preventScroll: true });
               setOpen(false);
             }}
           />

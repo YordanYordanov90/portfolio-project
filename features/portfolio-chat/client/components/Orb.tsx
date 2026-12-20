@@ -1,26 +1,29 @@
+import { useEffect, useRef } from "react";
+import type { TurnStatus } from "../../shared/contracts";
 import styles from "./orb.module.css";
 
 export type OrbSize = 24 | 52;
 
 export type OrbProps = {
   size?: OrbSize;
-  className?: string;
-  /** One-time gradient drift on the launcher orb. */
-  drift?: boolean;
+  status?: TurnStatus;
 };
 
-export function Orb({ size = 52, className, drift = false }: OrbProps) {
-  const sizeClass = size === 52 ? styles.size52 : styles.size24;
+export function Orb({ size = 52, status }: OrbProps) {
+  const sizeClass = size === 24 ? styles.size24 : styles.size52;
+  const state = status === "pending" || status === "streaming" ? status : "idle";
+  const surface = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    // Change speed without jumping to a different point in the rotation.
+    const speed = state === "pending" ? 5 : state === "streaming" ? 2 : 1;
+    surface.current?.getAnimations?.().forEach((spin) => spin.updatePlaybackRate(speed));
+  }, [state]);
 
   return (
-    <span
-      className={[styles.orb, sizeClass, drift && styles.drift, className]
-        .filter(Boolean)
-        .join(" ")}
-      aria-hidden="true"
-    >
+    <span className={`${styles.orb} ${sizeClass}`} aria-hidden="true" data-orb-state={state}>
       <span className={styles.halo} />
-      <span className={styles.surface} data-orb-surface="" />
+      <span ref={surface} className={styles.surface} data-orb-surface="" />
     </span>
   );
 }

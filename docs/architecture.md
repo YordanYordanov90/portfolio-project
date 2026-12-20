@@ -23,7 +23,7 @@ The [server-only snapshot](../lib/portfolio-chat/knowledge.ts) uses the same [Ab
 
 ## Content ownership
 
-- [Shared constants](../lib/constants.ts) hold projects, technology names, profile links, email, and asset paths. The catalogue selects Ghosty AI by exact title. Renaming it also requires updating the selection and featured link text.
+- [Shared constants](../lib/constants.ts) hold project IDs, catalogue ordering, technology groups, learning tools, profile links, email, and asset paths. [Profile copy](../lib/profile.ts) owns the public role, About text, and services. The canonical public origin is [SITE_ORIGIN](../lib/site-origin.ts).
 - [Article records](../articles/articles.json) feed the catalogue, blog, article metadata, and [sitemap](../app/sitemap.ts). Keep IDs unique and stable, use sortable ISO dates, and include at least one content section because metadata reads the first body. Section identifiers serve as in-page anchors.
 - When changing the public domain, check metadata, [robots](../app/robots.ts), and the sitemap together. The site URL appears in multiple files.
 

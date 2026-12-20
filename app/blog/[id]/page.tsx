@@ -6,8 +6,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { formatArticleDate } from "../format";
 import s from "../reading.module.css";
-
-const BASE_URL = "https://yordanov.vercel.app";
+import { SITE_ORIGIN } from "@/lib/site-origin";
 
 interface ArticleContent {
   section: string;
@@ -25,6 +24,7 @@ interface Article {
   category: string;
   author: string;
   tags: string[];
+  description: string;
   content: ArticleContent[];
 }
 
@@ -41,11 +41,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const article = articles.find((a) => a.id === id);
 
   if (!article) {
-    return { title: "Article Not Found — Yordan Yordanov" };
+    return {
+      title: "Article Not Found — Yordan Yordanov",
+      robots: { index: false, follow: true },
+    };
   }
 
   const title = `${article.title} — Yordan Yordanov`;
-  const description = article.content[0].body.slice(0, 160);
+  const description = article.description;
 
   return {
     title,
@@ -56,7 +59,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title,
       description,
-      url: `${BASE_URL}/blog/${article.id}`,
+      url: `${SITE_ORIGIN}/blog/${article.id}`,
       siteName: "Yordan Yordanov",
       type: "article",
       publishedTime: article.date,
@@ -83,8 +86,25 @@ export default async function ArticlePage({ params }: PageProps) {
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 2);
 
+  const blogPostingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: article.title,
+    description: article.description,
+    datePublished: article.date,
+    author: { "@id": `${SITE_ORIGIN}/#person` },
+    publisher: { "@id": `${SITE_ORIGIN}/#person` },
+    mainEntityOfPage: `${SITE_ORIGIN}/blog/${article.id}`,
+    url: `${SITE_ORIGIN}/blog/${article.id}`,
+    image: `${SITE_ORIGIN}/og.png`,
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }}
+      />
       <article className={s.article}>
         <header className={s.card}>
           <p className={s.label}>/ {article.category}</p>

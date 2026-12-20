@@ -2,6 +2,7 @@ import { cleanup, render, screen, waitFor, within } from "@testing-library/react
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { OpenAssistantButton } from "@/components/profile-catalogue/open-assistant-button";
 import { ChatWidget } from "@/features/portfolio-chat/client/ChatWidget";
 import {
   createDevMockSend,
@@ -31,6 +32,16 @@ describe("ChatWidget (simulated transport)", () => {
     vi.restoreAllMocks();
   });
 
+  it("returns focus to the assistant card after keyboard dismissal", async () => {
+    const user = userEvent.setup();
+    render(<><OpenAssistantButton enabled /><ChatWidget {...baseProps} /></>);
+    const opener = screen.getByRole("button", { name: "Try the assistant" });
+    await user.click(opener);
+    await user.click(await screen.findByLabelText("Ask a question"));
+    await user.keyboard("{Escape}");
+    expect(opener).toHaveFocus();
+  });
+
   it("streams a Lantern Notes answer and source without calling fetch", async () => {
     const user = userEvent.setup();
     const fetchSpy = vi.spyOn(globalThis, "fetch");
@@ -47,7 +58,10 @@ describe("ChatWidget (simulated transport)", () => {
     expect(screen.getByText("What is Lantern Notes?")).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("Thinking…");
 
+    const orbs = (state: string) => document.querySelectorAll(`[data-orb-state="${state}"]`);
+    expect(orbs("pending")).toHaveLength(2);
     const answer = await screen.findByTestId("assistant-answer");
+    await waitFor(() => expect(orbs("streaming")).toHaveLength(2));
     expect(answer).toHaveTextContent("fictional research notebook");
     await waitFor(() => expect(answer).toHaveTextContent("demo source"));
     await waitFor(() => {
@@ -56,6 +70,7 @@ describe("ChatWidget (simulated transport)", () => {
       ).toHaveAttribute("href", LANTERN_NOTES_SOURCE.url);
     });
 
+    await waitFor(() => expect(orbs("idle")).toHaveLength(2));
     expect(fetchSpy).not.toHaveBeenCalled();
 
   });

@@ -10,14 +10,10 @@ type ChatHeaderProps = {
 };
 
 export function ChatHeader({ status, onReset, onMinimize }: ChatHeaderProps) {
-  const animation = status === "pending"
-    ? styles.waitingOrb
-    : status === "streaming" ? styles.pulseOrb : undefined;
-
   return (
     <header className={styles.header}>
       <div className={styles.headerTitle}>
-        <Orb size={24} className={animation} />
+        <Orb size={24} status={status} />
         <span>YordanovLab AI</span>
       </div>
       <div className={styles.actions}>

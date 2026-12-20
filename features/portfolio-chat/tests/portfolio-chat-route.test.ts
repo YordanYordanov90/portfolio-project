@@ -218,9 +218,14 @@ it.each([
 });
 
 it("does not stream a second unsafe record after a supported first claim", async () => {
-  replyWith(JSON.stringify(ghosty) + "\n", "console.", "log(123)");
+  const cited = {
+    id: "article:" + slug,
+    quote: "Chat History Is Not Project Architecture",
+    claim: "AI Spec Blueprint defines architecture before agent-written code.",
+  };
+  replyWith(JSON.stringify(cited) + "\n", "console.", "log(123)");
   const output = await (await POST(request())).text();
-  expect(output).toContain(ghosty.claim);
+  expect(output).toContain(cited.claim);
   expect(output).not.toContain("console");
 });
 

@@ -1,102 +1,78 @@
 .orb {
-  --orb-accent: var(--signal, #ff783e);
-  --orb-accent-light: color-mix(in srgb, var(--orb-accent) 52%, #ffffff);
-  --orb-accent-dark: color-mix(in srgb, var(--orb-accent) 36%, #850e45);
-  --orb-highlight: #fff3d4;
-  --orb-center: #160f18;
-
+  --accent: var(--signal, #ff783e);
+  --fire: color-mix(in srgb, var(--accent) 80%, #ff4000);
+  --ember: color-mix(in srgb, var(--accent) 22%, #6b0928);
   position: relative;
   display: block;
-  flex-shrink: 0;
+  flex: none;
+  width: 1em;
+  height: 1em;
   border-radius: 50%;
   pointer-events: none;
 }
 
-.size52 {
-  width: 52px;
-  height: 52px;
-}
+.size52 { font-size: 52px; }
+.size24 { font-size: 24px; }
 
-.size24 {
-  width: 24px;
-  height: 24px;
+.halo,
+.surface,
+.surface::before,
+.surface::after {
+  position: absolute;
+  border-radius: inherit;
 }
 
 .halo {
-  position: absolute;
   inset: -40%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle closest-side,
-    color-mix(in srgb, var(--orb-accent) 24%, transparent) 48%,
-    transparent 100%
-  );
+  background: radial-gradient(circle closest-side,
+    color-mix(in srgb, var(--accent) 24%, transparent) 48%, transparent);
 }
 
 .surface {
-  position: absolute;
   inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 41% 39%, var(--orb-center) 10%, transparent 58%),
-    radial-gradient(ellipse at 68% 84%, var(--orb-highlight) 3%, transparent 34%),
-    radial-gradient(circle at 85% 40%, var(--orb-accent-dark) 8%, transparent 52%),
-    radial-gradient(circle at 12% 65%, var(--orb-accent-light), transparent 38%),
-    linear-gradient(150deg, var(--orb-accent-light), var(--orb-accent) 39%, #641032 78%);
-  background-size:
-    140% 140%,
-    130% 130%,
-    125% 125%,
-    120% 120%,
-    100% 100%;
+  background: conic-gradient(
+    var(--accent), var(--ember) 15%, var(--accent) 28%, #fffbd8 34%,
+    var(--fire) 43%, var(--ember) 61%, var(--accent) 77%, #fff1c1 84%, var(--accent)
+  );
+  box-shadow: 0 0 .08em var(--fire), inset 0 0 .02em white;
 }
 
-.drift .surface {
-  animation: orbGradientDrift 4s ease-in-out 1 forwards;
+.surface::before {
+  content: "";
+  inset: 0;
+  background: inherit;
+  filter: blur(.09em);
+  opacity: .85;
 }
 
-@keyframes orbGradientDrift {
-  0% {
-    background-position:
-      35% 40%,
-      68% 84%,
-      85% 40%,
-      12% 65%,
-      0% 0%;
-  }
-
-  50% {
-    background-position:
-      55% 32%,
-      58% 78%,
-      72% 48%,
-      22% 58%,
-      0% 0%;
-  }
-
-  100% {
-    background-position:
-      41% 39%,
-      68% 84%,
-      85% 40%,
-      12% 65%,
-      0% 0%;
-  }
+.surface::after {
+  content: "";
+  inset: 3% 5% 6% 3%;
+  background: radial-gradient(circle at 35% 36%, #09090e 45%, #221019 68%, var(--ember) 88%);
+  box-shadow: .02em .015em .035em #fff6b8, inset -.018em -.015em .04em var(--fire);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .drift .surface {
-    animation: none;
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes glow {
+  50% { filter: brightness(1.35) drop-shadow(0 0 .085em var(--accent)); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .surface {
+    animation: spin 12s linear infinite;
+    animation-play-state: var(--orb-play-state, running);
+  }
+
+  .orb[data-orb-state="streaming"] {
+    animation: glow 1.65s ease-in-out infinite;
+    animation-play-state: var(--orb-play-state, running);
   }
 }
 
 @media (forced-colors: active) {
-  .halo {
-    display: none;
-  }
-
-  .surface {
-    background: ButtonFace;
-    border: 2px solid ButtonText;
-  }
+  .halo, .surface::before, .surface::after { display: none; }
+  .surface { border: 2px solid ButtonText; }
 }

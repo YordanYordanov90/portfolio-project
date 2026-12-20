@@ -7,7 +7,6 @@ import { ChatInvitation } from "./components/ChatInvitation";
 import { useChatInvitation } from "./lib/useChatInvitation";
 import { Orb } from "./components/Orb";
 import { useConversation } from "./useConversation";
-import { BorderBeam } from "./components/BorderBeam";
 import {
   PORTFOLIO_CHAT_OPEN_EVENT,
   type PortfolioChatOpenDetail,
@@ -113,10 +112,17 @@ export function ChatWidget({
         onClick={() => togglePanel()}
       >
         <Orb size={52} status={conversation.latest?.status} />
-        <span className={styles.launcherLabel} aria-hidden="true">
-          <BorderBeam />
-          Ask YordanovLab AI
-        </span>
+        {!open && <span className={styles.mobileMark} aria-hidden="true">AI</span>}
+        {!invitation.visible && (
+          <span
+            className={styles.launcherPrompt}
+            aria-hidden="true"
+            hidden={open}
+            inert={open}
+          >
+            Ask <span className={styles.promptBrand}>YordanovLab&nbsp;</span>AI
+          </span>
+        )}
       </button>
       {panelMounted ? (
         <Suspense fallback={null}>

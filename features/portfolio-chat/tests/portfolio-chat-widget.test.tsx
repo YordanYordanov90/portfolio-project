@@ -32,6 +32,17 @@ describe("ChatWidget (simulated transport)", () => {
     vi.restoreAllMocks();
   });
 
+  it("opens from the AI prompt and hides it while open", async () => {
+    const user = userEvent.setup();
+    render(<ChatWidget {...baseProps} />);
+    const launcher = screen.getByRole("button", { name: "Ask YordanovLab AI" });
+    await user.click(within(launcher).getByText("Ask AI"));
+    expect(await screen.findByTestId("chat-panel")).toBeInTheDocument();
+    expect(within(launcher).getByText("Ask AI")).not.toBeVisible();
+    await user.keyboard("{Escape}");
+    expect(within(launcher).getByText("Ask AI")).toBeVisible();
+  });
+
   it("returns focus to the assistant card after keyboard dismissal", async () => {
     const user = userEvent.setup();
     render(<><OpenAssistantButton enabled /><ChatWidget {...baseProps} /></>);

@@ -47,6 +47,7 @@
 }
 
 .launcher {
+  isolation: isolate;
   position: relative;
   display: flex;
   align-items: center;
@@ -71,33 +72,123 @@
   outline-offset: 3px;
 }
 
+.launcherLabel,
+.launcherPrompt {
+  --beam-radius: 17px;
+  --bubble-edge: color-mix(in srgb, var(--signal) 32%, var(--line));
+  position: absolute;
+  right: calc(100% + 20px);
+  top: calc(50% - 24px);
+  transform: translateY(-50%);
+  transform-origin: right bottom;
+  padding: 10px 16px;
+  border-radius: var(--beam-radius);
+  background: color-mix(in srgb, var(--raised) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--bubble-edge);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  box-shadow: inset -10px 0 16px #ff783e0a, 0 6px 20px #0004;
+}
+
+.launcherLabel::after,
+.launcherPrompt::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  right: -3px;
+  width: 12px;
+  height: 12px;
+  border: solid var(--bubble-edge);
+  border-width: 1px 1px 0 0;
+  border-top-right-radius: 3px;
+  background: #2b2420;
+  transform: rotate(30deg) scaleX(1.35) rotate(45deg);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
 .launcherLabel {
   --beam-state: paused;
   --beam-length: 76px;
   --beam-duration: 2.8s;
-  --beam-radius: var(--chat-spacing-8);
-  position: absolute;
-  right: calc(100% + var(--chat-spacing-12));
-  top: 50%;
-  transform: translateY(-50%);
-  padding: var(--chat-spacing-8) var(--chat-spacing-12);
-  border-radius: var(--chat-spacing-8);
-  background: var(--raised);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  font-size: 13px;
-  line-height: calc(18 / 13);
-  white-space: nowrap;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 120ms ease;
 }
 
-.launcher[aria-expanded="false"]:hover .launcherLabel,
-.launcher[aria-expanded="false"]:focus-visible .launcherLabel {
-  opacity: 1;
-  --beam-state: running;
+.mobileMark {
+  position: absolute;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: .03em;
+}
+
+.launcherPrompt {
+  display: none;
+  opacity: 0;
+  scale: .8;
+  translate: 16px 8px;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .mobileMark { display: none; }
+
+  .launcherPrompt:not([hidden]) {
+    display: block;
+    opacity: 1;
+    scale: 1;
+    translate: 0;
+  }
+
+  /* Keep the whole gap clickable when moving between bubble and eclipse. */
+  .launcherPrompt::before {
+    content: "";
+    position: absolute;
+    inset: 0 -24px -12px 100%;
+  }
+
+  .promptBrand {
+    display: inline-block;
+    max-width: 0;
+    overflow: hidden;
+    vertical-align: bottom;
+    opacity: 0;
+  }
+
+  .launcher:is(:hover, :focus-visible) .promptBrand {
+    max-width: 9em;
+    opacity: 1;
+  }
+
+  .launcher:is(:hover, :focus-visible) .launcherPrompt {
+    --bubble-edge: var(--signal);
+  }
+
+  .launcher:is(:hover, :focus-visible) [data-orb-surface] {
+    filter: brightness(1.18);
+  }
+}
+
+@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .launcherPrompt {
+    transition: opacity 160ms ease, scale 200ms ease, translate 200ms ease,
+      display 200ms allow-discrete;
+  }
+
+  .promptBrand {
+    transition: max-width 250ms ease, opacity 200ms ease;
+  }
+
+  @starting-style {
+    .launcherPrompt:not([hidden]) {
+      opacity: 0;
+      scale: .8;
+      translate: 16px 8px;
+    }
+  }
 }
 
 .widget[data-hidden] .panel,
@@ -596,7 +687,7 @@
 .invitation {
   min-height: 44px;
   width: max-content;
-  max-width: calc(100vw - 96px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  max-width: calc(100vw - 104px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
   white-space: normal;
   overflow-wrap: anywhere;
   cursor: pointer;
@@ -622,8 +713,7 @@
   outline-offset: 3px;
 }
 
-.root:has(.invitation:focus) .launcherLabel:not(.invitation),
-.root:has(.launcher:hover, .launcher:focus-visible) .invitation[hidden],
+.invitation[hidden],
 .fullLabel {
   display: none;
   transition: none;

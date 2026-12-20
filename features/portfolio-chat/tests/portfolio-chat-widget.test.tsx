@@ -95,6 +95,7 @@ describe("ChatWidget (simulated transport)", () => {
     await user.click(launcher);
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
     expect(screen.getByRole("dialog")).not.toHaveAttribute("inert");
+    expect(screen.getByRole("textbox")).toHaveFocus();
     await user.click(launcher);
     await waitFor(() => expect(screen.queryByTestId("chat-panel")).toBeNull());
   });

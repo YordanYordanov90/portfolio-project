@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const MOBILE_MODAL_QUERY = "(max-width: 639px)";
 
@@ -14,6 +14,7 @@ function queryFocusable(container: HTMLElement): HTMLElement[] {
 }
 
 export function useMobileChatModal(active: boolean) {
+  const panelRef = useRef<HTMLDivElement>(null);
   const [mobileModal, setMobileModal] = useState(
     () => window.matchMedia(MOBILE_MODAL_QUERY).matches,
   );
@@ -48,7 +49,7 @@ export function useMobileChatModal(active: boolean) {
       if (event.key !== "Tab") {
         return;
       }
-      const panel = document.querySelector<HTMLElement>('[data-testid="chat-panel"]');
+      const panel = panelRef.current;
       if (!panel) {
         return;
       }
@@ -60,7 +61,10 @@ export function useMobileChatModal(active: boolean) {
       const last = focusables[focusables.length - 1];
       const current = document.activeElement;
 
-      if (event.shiftKey && current === first) {
+      if (!panel.contains(current)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && current === first) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && current === last) {
@@ -73,5 +77,30 @@ export function useMobileChatModal(active: boolean) {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [modalActive]);
 
-  return mobileModal;
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const panel = panelRef.current;
+    if (!modalActive || !viewport || !panel) return;
+
+    // Software keyboards can resize only the visual viewport. Leave pinch zoom alone.
+    function clearBounds() {
+      panel?.style.removeProperty("--chat-visible-height");
+      panel?.style.removeProperty("--chat-visible-top");
+    }
+    const sync = () => {
+      if (viewport.scale !== 1) return clearBounds();
+      panel.style.setProperty("--chat-visible-height", viewport.height + "px");
+      panel.style.setProperty("--chat-visible-top", viewport.offsetTop + "px");
+    };
+    sync();
+    viewport.addEventListener("resize", sync);
+    viewport.addEventListener("scroll", sync);
+    return () => {
+      viewport.removeEventListener("resize", sync);
+      viewport.removeEventListener("scroll", sync);
+      clearBounds();
+    };
+  }, [modalActive]);
+
+  return { mobileModal, panelRef };
 }

@@ -29,7 +29,7 @@
     system-ui,
     sans-serif;
   font-size: var(--chat-fontsize-15);
-  line-height: 21px;
+  line-height: 1.4;
 }
 
 .root {
@@ -86,7 +86,7 @@
   border: 1px solid var(--line);
   color: var(--ink);
   font-size: 13px;
-  line-height: 18px;
+  line-height: calc(18 / 13);
   white-space: nowrap;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   opacity: 0;
@@ -127,7 +127,8 @@
     height: min(
       540px,
       calc(
-        100dvh - 52px - var(--chat-spacing-24) - var(--chat-spacing-16) -
+        100dvh - 52px - max(var(--chat-spacing-24), env(safe-area-inset-bottom, 0px)) -
+          var(--chat-spacing-32) -
           env(safe-area-inset-top, 0px)
       )
     );
@@ -136,12 +137,12 @@
 
 .panelModal {
   position: fixed;
-  top: 0;
+  top: var(--chat-visible-top, 0px);
   left: 0;
   right: 0;
   bottom: 0;
   width: auto;
-  height: 100dvh;
+  height: var(--chat-visible-height, 100dvh);
   max-height: 100dvh;
   padding:
     env(safe-area-inset-top, 0px)
@@ -174,6 +175,7 @@
   display: flex;
   flex-direction: column;
   padding: 1px;
+  overflow: auto;
 }
 
 @media (min-width: 640px) {
@@ -190,6 +192,7 @@
 
 .header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--chat-spacing-8);
@@ -208,14 +211,21 @@
 }
 
 .headerTitle {
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   gap: var(--chat-spacing-8);
   min-width: 0;
 }
 
+.thread:focus-visible {
+  outline: 2px solid var(--chat-focus-ring);
+  outline-offset: -3px;
+}
+
 .thread {
   flex: 1;
+  min-height: 72px;
   overflow: auto;
   padding: var(--chat-spacing-12) var(--chat-spacing-16);
   display: flex;
@@ -236,7 +246,7 @@
   border-radius: var(--chat-spacing-12);
   background: var(--raised);
   font-size: var(--chat-fontsize-15);
-  line-height: 21px;
+  line-height: 1.4;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -251,14 +261,14 @@
 .pageContextLabel {
   margin: 0;
   font-size: 13px;
-  line-height: 18px;
+  line-height: calc(18 / 13);
   color: var(--muted);
 }
 
 .pageContextTitle {
   margin: var(--chat-spacing-4) 0 0;
   font-size: var(--chat-fontsize-15);
-  line-height: 21px;
+  line-height: 1.4;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
@@ -273,7 +283,7 @@
   margin: 0;
   max-width: 25ch;
   font-size: 20px;
-  line-height: 28px;
+  line-height: 1.4;
   font-weight: 600;
 }
 
@@ -299,7 +309,7 @@
   background: var(--raised);
   color: var(--ink);
   font: inherit;
-  line-height: 21px;
+  line-height: 1.4;
   text-align: left;
   cursor: pointer;
   overflow-wrap: anywhere;
@@ -324,7 +334,7 @@
   align-self: flex-start;
   max-width: 100%;
   font-size: var(--chat-fontsize-15);
-  line-height: 21px;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
@@ -393,7 +403,7 @@
 .status {
   margin: 0;
   font-size: 13px;
-  line-height: 18px;
+  line-height: calc(18 / 13);
   color: var(--muted);
 }
 
@@ -405,10 +415,13 @@
 }
 
 .sources a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   overflow-wrap: anywhere;
   color: var(--chat-link);
   font-size: 13px;
-  line-height: 18px;
+  line-height: calc(18 / 13);
 }
 
 .composer {
@@ -423,7 +436,7 @@
   text-align: center;
   margin: 0;
   font-size: 13px;
-  line-height: 18px;
+  line-height: calc(18 / 13);
   color: var(--muted);
 }
 
@@ -433,7 +446,7 @@
   gap: var(--chat-spacing-8);
   padding: 5px;
   border-radius: var(--chat-spacing-16);
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--raised), var(--ink) 42%);
   background: var(--raised);
 }
 
@@ -442,14 +455,25 @@
   min-width: 0;
   field-sizing: content;
   min-height: 44px;
-  max-height: 112px;
+  max-height: clamp(44px, calc(var(--chat-visible-height, 100dvh) - 300px), 112px);
   resize: none;
   background: transparent;
   padding: 11px 0 11px 10px;
   font: inherit;
   font-size: 16px;
-  line-height: 22px;
+  line-height: 1.375;
   outline: none;
+}
+
+@media (max-height: 480px) {
+  .header {
+    padding-block: var(--chat-spacing-4);
+  }
+
+  .composer {
+    gap: var(--chat-spacing-4);
+    padding-block: var(--chat-spacing-8);
+  }
 }
 
 .textarea:focus-visible {
@@ -480,6 +504,7 @@
 }
 
 .actions {
+  margin-left: auto;
   display: flex;
   gap: var(--chat-spacing-8);
   justify-content: flex-end;
@@ -494,7 +519,7 @@
   color: var(--ink);
   padding: var(--chat-spacing-8) var(--chat-spacing-12);
   font-size: 13px;
-  line-height: 18px;
+  line-height: calc(18 / 13);
   cursor: pointer;
 }
 

@@ -351,11 +351,13 @@ npm run start
 Use the production server for final checks. Repeat with chat off and on in a protected environment. Keep real provider use within the agreed allowance.
 
 - [ ] **320 px and 390 × 844 px** · Test touch and a real software keyboard. Send stays reachable, title wraps, safe areas are clear and background scroll returns after closing.
-- [ ] **639 px, 640 px and desktop** · Verify the modal boundary, short viewport clamping, keyboard navigation, focus restoration, forced colors and reduced motion. Check that long code and URLs stay inside the panel.
+- [x] **639 px, 640 px and desktop** · Verify the modal boundary, short viewport clamping, keyboard navigation, focus restoration, forced colors and reduced motion. Check that long code and URLs stay inside the panel.
 - [ ] **Screen reader** · Hear button labels, waiting status and a single completed answer. No announcement per token.
 - [ ] **Portfolio** · Test skip links, project navigation, a case study, unknown article recovery, the bottom-right contact area and direct email fallback without sending a real form. Compare closed-page screenshots with step 1.
 - [ ] **Production boundaries** · No mock commands, fixture text, provider key, full knowledge bundle in chat client code or conversation storage. Verify no pre-send model call. Repeat the failure and budget tests against the deployed configuration before enabling public traffic.
-- [ ] **Evidence** · Record browser, viewport, screenshots, command outcomes, failed cases and unresolved decisions. Separate simulated results from real-provider results. Treat unchecked safeguards as release blockers.
+- [x] **Evidence** · Record browser, viewport, screenshots, command outcomes, failed cases and unresolved decisions. Separate simulated results from real-provider results. Treat unchecked safeguards as release blockers.
+
+**Step 14 review** · [Results and captures](step-14/README.md) cover the seven design QA fixes, production builds with chat on and off, and isolated Upstash checks. No Step 1 screenshots were available. Physical devices, native zoom, spoken screen-reader output, fresh citation evaluation and protected deployment verification remain open. Keep chat disabled.
 
 ### 15. Document rollout and rollback
 

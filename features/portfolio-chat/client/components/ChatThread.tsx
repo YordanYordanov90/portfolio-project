@@ -65,7 +65,9 @@ export function ChatThread({
       <div ref={live} role="status" aria-atomic="true" className={styles.visuallyHidden} />
       <div
         ref={thread}
-        tabIndex={-1}
+        role="region"
+        aria-label="Conversation"
+        tabIndex={0}
         className={styles.thread}
         data-testid="chat-thread"
         onScroll={(event) => {

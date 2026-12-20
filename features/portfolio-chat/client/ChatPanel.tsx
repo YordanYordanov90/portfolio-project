@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { ChatComposer } from "./components/ChatComposer";
 import { ChatHeader } from "./components/ChatHeader";
@@ -36,7 +36,12 @@ function PanelContents({
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const present = useIsPresent();
   const reduced = useReducedMotion();
-  const mobileModal = useMobileChatModal(present);
+  const { mobileModal, panelRef } = useMobileChatModal(present);
+  // An interrupted exit reuses the textarea, so mount-only autofocus misses reopens.
+  useLayoutEffect(() => {
+    if (present) inputRef.current?.focus({ preventScroll: true });
+  }, [present]);
+
   const closed = { opacity: 0, scale: reduced ? 1 : 0.78, y: reduced ? 0 : 32 };
 
   const {
@@ -55,11 +60,14 @@ function PanelContents({
     if (isStreaming || !draft.trim()) {
       return;
     }
+    // Send is replaced by Stop while the request is active.
+    inputRef.current?.focus({ preventScroll: true });
     void send(draft, "composer");
   };
 
   return (
     <div
+      ref={panelRef}
       className={`${styles.panel} ${mobileModal ? styles.panelModal : ""}`}
       role="dialog"
       inert={!present}

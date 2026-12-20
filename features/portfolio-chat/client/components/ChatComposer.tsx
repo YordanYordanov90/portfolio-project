@@ -13,6 +13,16 @@ type ChatComposerProps = {
   onStop: () => void;
 };
 
+// A response can finish while the visitor has tabbed to Stop.
+function restoreStopFocus(button: HTMLButtonElement | null) {
+  if (!button) return;
+  return () => {
+    if (document.activeElement === button) {
+      button.form?.querySelector("textarea")?.focus({ preventScroll: true });
+    }
+  };
+}
+
 export function ChatComposer({
   inputRef,
   simulated,
@@ -38,7 +48,6 @@ export function ChatComposer({
         <textarea
           ref={inputRef}
           rows={1}
-          autoFocus
           id="portfolio-chat-input"
           className={styles.textarea}
           aria-invalid={tooLong || undefined}
@@ -58,6 +67,7 @@ export function ChatComposer({
         {isStreaming ? (
           <button
             key="stop"
+            ref={restoreStopFocus}
             type="button"
             aria-label="Stop"
             className={styles.submitAction}

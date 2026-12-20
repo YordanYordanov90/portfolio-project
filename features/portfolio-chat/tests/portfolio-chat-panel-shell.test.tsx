@@ -45,6 +45,7 @@ describe("ChatPanel responsive shell", () => {
 
   afterEach(() => {
     cleanup();
+    vi.unstubAllGlobals();
     if (vi.isMockFunction(window.matchMedia)) {
       vi.mocked(window.matchMedia).mockRestore();
     }
@@ -78,6 +79,30 @@ describe("ChatPanel responsive shell", () => {
     expect(document.body.style.overflow).toBe("");
   });
 
+  it("tracks the visible keyboard area without overriding pinch zoom", async () => {
+    mockViewport(390);
+    const viewport = Object.assign(new EventTarget(), { height: 844, offsetTop: 0, scale: 1 });
+    vi.stubGlobal("visualViewport", viewport);
+    const user = userEvent.setup();
+    render(<ChatWidget {...baseProps} />);
+    await user.click(screen.getByRole("button", { name: "Ask YordanovLab AI" }));
+    const panel = await screen.findByTestId("chat-panel");
+    viewport.height = 365;
+    viewport.dispatchEvent(new Event("resize"));
+    viewport.offsetTop = 42;
+    viewport.dispatchEvent(new Event("scroll"));
+    expect(panel.style.getPropertyValue("--chat-visible-height")).toBe("365px");
+    expect(panel.style.getPropertyValue("--chat-visible-top")).toBe("42px");
+    viewport.scale = 2;
+    viewport.dispatchEvent(new Event("resize"));
+    expect(panel.style.getPropertyValue("--chat-visible-height")).toBe("");
+    expect(panel.style.getPropertyValue("--chat-visible-top")).toBe("");
+    await user.keyboard("{Escape}");
+    viewport.scale = 1;
+    viewport.dispatchEvent(new Event("resize"));
+    expect(panel.style.getPropertyValue("--chat-visible-height")).toBe("");
+  });
+
   it("traps Tab focus inside the mobile panel", async () => {
     mockViewport(360);
     const user = userEvent.setup();
@@ -95,11 +120,39 @@ describe("ChatPanel responsive shell", () => {
     const minimize = screen.getByRole("button", { name: "Minimize" });
     await user.click(textarea);
     await user.tab({ shift: true });
+    expect(screen.getByRole("region", { name: "Conversation" })).toHaveFocus();
+    await user.tab({ shift: true });
     expect(minimize).toHaveFocus();
     await user.tab({ shift: true });
     expect(screen.getByRole("button", { name: "New chat" })).toHaveFocus();
     await user.tab({ shift: true });
     expect(textarea).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "New chat" })).toHaveFocus();
+  });
+
+  it.each(["success", "failure"])("keeps keyboard focus inside the modal after Send on %s", async outcome => {
+    mockViewport(390);
+    const user = userEvent.setup();
+    const pending = Promise.withResolvers<void>();
+    render(<ChatWidget {...baseProps} sendMessage={() => pending.promise} />);
+    await user.click(screen.getByRole("button", { name: "Ask YordanovLab AI" }));
+    const field = await screen.findByRole("textbox");
+    await user.type(field, "Hello");
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Send" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(field).toHaveFocus();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Stop" })).toBeVisible());
+    if (outcome === "success") {
+      await user.tab();
+      expect(screen.getByRole("button", { name: "Stop" })).toHaveFocus();
+      pending.resolve();
+    } else {
+      pending.reject(new Error("offline"));
+    }
+    await screen.findByRole("button", { name: "Send" });
+    expect(field).toHaveFocus();
     await user.tab();
     expect(screen.getByRole("button", { name: "New chat" })).toHaveFocus();
   });

@@ -105,8 +105,8 @@
   --beam-state: paused;
 }
 
-.widget[data-hidden] [data-orb-surface] {
-  animation-play-state: paused;
+.widget[data-hidden] {
+  --orb-play-state: paused;
 }
 
 .panel {
@@ -671,27 +671,4 @@
   content: "";
   position: absolute;
   inset: -9px 0;
-}
-
-@keyframes waiting {
-  to { transform: translateY(-2px) rotate(25deg); }
-}
-
-@keyframes pulse {
-  50% { transform: scale(1.09); }
-}
-
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .waitingOrb {
-    animation: waiting 850ms ease-in-out infinite alternate;
-  }
-
-  .pulseOrb {
-    animation: pulse 900ms ease-in-out 2;
-  }
-
-  .widget[data-hidden] .waitingOrb,
-  .widget[data-hidden] .pulseOrb {
-    animation-play-state: paused;
-  }
 }

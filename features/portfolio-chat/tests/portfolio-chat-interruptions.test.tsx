@@ -86,7 +86,7 @@ it("announces transitions without tokens and follows only near the bottom", asyn
   const user = userEvent.setup();
   render(<ChatWidget page={home} endpoint="/api/chat" sendMessage={sendMessage} simulated />);
   await user.click(screen.getByRole("button", { name: "Ask YordanovLab AI" }));
-  await user.click(await screen.findByText("Which projects use AI?"));
+  await user.click(await screen.findByText("Which AI projects has Yordan shipped?"));
   const status = screen.getByRole("status");
   expect(status).toHaveTextContent("Thinking…");
   const thread = screen.getByTestId("chat-thread");

@@ -10,50 +10,48 @@ import { articleTitles } from "@/lib/portfolio-chat/knowledge";
 import { portfolioChatEnabled } from "@/lib/portfolio-chat/enabled";
 import { SiteChrome } from "@/components/site-chrome";
 import { SOCIAL_LINKS } from "@/lib/constants";
+import { SITE_ORIGIN } from "@/lib/site-origin";
 
 export const viewport: Viewport = {
   themeColor: "#11100f",
 };
 
-const BASE_URL = "https://yordanov.vercel.app";
-
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "@id": `${BASE_URL}/#person`,
+  "@id": `${SITE_ORIGIN}/#person`,
   name: "Yordan Yordanov",
-  url: BASE_URL,
-  jobTitle: "Full-Stack Developer",
+  url: SITE_ORIGIN,
+  jobTitle: "Full-Stack & AI Engineer",
   sameAs: Object.values(SOCIAL_LINKS),
 };
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": `${BASE_URL}/#website`,
-  name: "Yordan Yordanov — Full-Stack Developer",
-  url: BASE_URL,
-  publisher: { "@id": `${BASE_URL}/#person` },
+  "@id": `${SITE_ORIGIN}/#website`,
+  name: "Yordan Yordanov — Full-Stack & AI Engineer",
+  url: SITE_ORIGIN,
+  publisher: { "@id": `${SITE_ORIGIN}/#person` },
   inLanguage: "en",
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
-  alternates: {
-    canonical: BASE_URL,
+  metadataBase: new URL(SITE_ORIGIN),
+  title: {
+    default: "Yordan Yordanov — Full-Stack & AI Engineer",
+    template: "%s",
   },
-  title: "Yordan Yordanov — Full-Stack Developer",
   description:
-    "Full-stack developer building secure, AI-powered web apps with Next.js, React, and TypeScript.",
+    "Explore the AI assistants, web apps and developer tools I build, how I test them and the engineering decisions behind them.",
   icons: {
     icon: "/icon.png",
     apple: "/icon.png",
   },
   openGraph: {
-    title: "Yordan Yordanov — Full-Stack Developer",
+    title: "Yordan Yordanov — Full-Stack & AI Engineer",
     description:
-      "Full-stack developer building secure, AI-powered web apps with Next.js, React, and TypeScript.",
-    url: BASE_URL,
+      "Explore the AI assistants, web apps and developer tools I build, how I test them and the engineering decisions behind them.",
     siteName: "Yordan Yordanov",
     type: "website",
     images: [
@@ -61,15 +59,15 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Yordan Yordanov — Full-Stack Developer",
+        alt: "Yordan Yordanov — Full-Stack & AI Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yordan Yordanov — Full-Stack Developer",
+    title: "Yordan Yordanov — Full-Stack & AI Engineer",
     description:
-      "Full-stack developer building secure, AI-powered web apps with Next.js, React, and TypeScript.",
+      "Explore the AI assistants, web apps and developer tools I build, how I test them and the engineering decisions behind them.",
     creator: "@yordanov_y_",
     images: ["/og.png"],
   },

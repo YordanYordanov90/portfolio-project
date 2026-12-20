@@ -29,7 +29,7 @@ export function outsidePortfolio(message: string) {
 }
 
 // A route or a client-supplied title alone never establishes the subject.
-const englishTopic = /\b(?:yordan(?:ov|ovlab)?|portfolio|projects?|case stud(?:y|ies)|experience|skills?|background|education|services?|stack|technologies|work|clients?|contact|hire|hiring|availability|resume|résumé|cv|qa|articles?|posts?|blog|writing|career|expertise|qualifications|built|developer|employer|job|location|based|tools)\b/iu;
+const englishTopic = /\b(?:yordan(?:ov|ovlab)?|portfolio|projects?|case stud(?:y|ies)|experience|skills?|background|education|services?|stack|technologies|work|clients?|contact|hire|hiring|availability|resume|résumé|cv|qa|articles?|posts?|blog|writing|career|expertise|qualifications|built|developer|employer|job|location|based|tools|learning|python|fastapi|pydantic)\b/iu;
 const bulgarianTopic = /йордан|портфолио|проект|опит|умени|услуг|технологи|статия|статии|блог|работ|контакт|публикаци|образовани|разработчик/iu;
 const followUp = /\b(?:it|this|that|them|these|those|he|his|him|more|why|summari[sz]e|main idea|try first|where should i start)\b|накратко|повече|обясни|обобщи|той|него|това|защо/iu;
 

@@ -58,7 +58,7 @@
   border-top: 1px solid var(--color-rule);
   margin: var(--space-lg) calc(-1 * var(--space-inset)) 0;
 }
-.page a {
+.page a, .page button.action {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -69,7 +69,7 @@
 .page nav a { flex: 1; height: 56px; }
 .page nav a + a { border-left: 1px solid var(--color-rule); }
 .page svg { width: 21px; height: 21px; stroke-width: 1.8; flex: none; }
-.page a:focus-visible {
+.page a:focus-visible, .page button.action:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
@@ -130,6 +130,23 @@
   font-weight: 600;
   box-shadow: var(--shadow-key), inset 0 -2px 0 var(--color-shadow);
 }
+.featuredActions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.featuredActions button.action {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+}
+.stackGroupLabel {
+  margin: var(--space-sm) 0 var(--space-xs);
+  font: 600 var(--text-sm)/1.3 var(--font-display);
+  color: var(--color-ink);
+}
 .page .row { justify-content: start; gap: var(--space-sm); padding-block: 16px; }
 .row:last-child { padding-bottom: 0; }
 .row + .row { border-top: 1px solid var(--color-rule); }
@@ -150,7 +167,7 @@
 }
 .page a:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) {
-  .page a, .page a:hover svg { transition: none; transform: none; }
+  .page a, .page button.action, .page a:hover svg, .page button.action:hover svg { transition: none; transform: none; }
 }
 
 /* The site's global reduced-motion rule supplies a duration for every element. */

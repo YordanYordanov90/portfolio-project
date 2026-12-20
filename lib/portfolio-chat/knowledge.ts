@@ -2,14 +2,14 @@ import "server-only";
 
 import articles from "@/articles/articles.json";
 import { buildKnowledgeSnapshot, type KnowledgeInput } from "@/features/portfolio-chat/server/knowledge";
-import { PROJECTS, TECH_STACK } from "@/lib/constants";
+import { LEARNING_STACK, PROJECTS, TECH_STACK } from "@/lib/constants";
 import { ABOUT, SERVICES } from "@/lib/profile";
 import { SITE_ORIGIN } from "@/lib/site-origin";
 
 type PublishedContent = {
-  about: { bio: string; location: string; process: string };
+  about: { intro: string; appliedAi: string; learning: string; process: string };
   services: readonly { title: string; description: string }[];
-  projects: readonly { title: string; summary: string }[];
+  projects: readonly { id: string; title: string; summary: string }[];
   stack: readonly string[];
   articles: readonly {
     id: string;
@@ -20,9 +20,9 @@ type PublishedContent = {
 };
 
 export function buildPortfolioKnowledge({ about, services, projects, stack, articles }: PublishedContent) {
-  const records: KnowledgeInput[] = projects.map(({ title, summary }) => ({
+  const records: KnowledgeInput[] = projects.map(({ id, title, summary }) => ({
     kind: "project",
-    id: "project:" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+    id: "project:" + id,
     title,
     text: summary,
     url: SITE_ORIGIN + "/#projects",
@@ -32,7 +32,7 @@ export function buildPortfolioKnowledge({ about, services, projects, stack, arti
     kind: "about",
     id: "about",
     title: "About Yordan",
-    text: [about.bio, about.location, about.process].join("\n"),
+    text: [about.intro, about.appliedAi, about.learning, about.process].join("\n\n"),
     url: SITE_ORIGIN + "/#about",
   }, {
     kind: "services",
@@ -44,7 +44,7 @@ export function buildPortfolioKnowledge({ about, services, projects, stack, arti
     kind: "stack",
     id: "stack",
     title: "Tech stack",
-    text: stack.join(", "),
+    text: `${stack.join(", ")}\n\nCurrently learning: ${LEARNING_STACK.join(", ")}`,
     url: SITE_ORIGIN + "/#stack",
   }, {
     kind: "blog-index",

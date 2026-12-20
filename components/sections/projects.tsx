@@ -84,8 +84,9 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
 }
 
 export function Projects() {
-  const featuredProjects = PROJECTS.filter((project) => project.featured);
-  const supportingProjects = PROJECTS.filter((project) => !project.featured);
+  const featuredIds = new Set(["ghosty-ai", "architectural-guardrails", "gobot-packs"]);
+  const featuredProjects = PROJECTS.filter((project) => featuredIds.has(project.id));
+  const supportingProjects = PROJECTS.filter((project) => !featuredIds.has(project.id));
 
   return (
     <SectionWrapper id="projects" className="projects-section">

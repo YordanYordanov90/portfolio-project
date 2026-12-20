@@ -21,7 +21,7 @@ it("changes empty starters without fetching and excludes unknown routes", async 
   vi.stubGlobal("fetch", fetchChat);
   const { rerender } = render(host());
   await userEvent.click(await screen.findByRole("button", { name: "Ask YordanovLab AI" }));
-  await waitFor(() => expect(screen.getByText("What has Yordan built?")).toBeVisible());
+  await waitFor(() => expect(screen.getByText("How did Yordan build this assistant?")).toBeVisible());
   pathname = "/blog";
   rerender(host());
   expect(screen.getByText("Where should I start?")).toBeVisible();

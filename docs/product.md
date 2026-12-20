@@ -7,8 +7,8 @@ The portfolio helps prospective clients and hiring teams decide whether Yordan�
 | Visitor goal | What the site provides |
 | --- | --- |
 | Assess fit quickly | The homepage introduces Yordan, links to his résumé and professional profiles, and explains how his QA background informs his development work. |
-| Evaluate the work | Ghosty AI is the featured project. Selected work links to other projects and, where available, a separate case study. |
-| Explore services | Visitors can compare AI integrations, full-stack web apps, and website improvements, then jump directly to contact. |
+| Evaluate the work | Ghosty AI is the featured project. The portfolio assistant has its own card with Try and case-study actions. Selected work lists the remaining projects with case studies where published. |
+| Explore services | Visitors can compare AI assistants, full-stack products, developer workflows, and website improvements, then jump directly to contact. |
 | Read technical writing | The homepage highlights the three newest articles. The blog lists all posts newest first. Each article links back to the index and portfolio. |
 | Discuss a project | Visitors can send a message through the form or use the visible email address directly. |
 

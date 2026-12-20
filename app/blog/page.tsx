@@ -6,19 +6,23 @@ import { formatArticleDate } from "./format";
 import s from "./reading.module.css";
 
 export const metadata: Metadata = {
-  title: "Blog — Yordan Yordanov",
-  description: "Writing about AI, Security, and Full-Stack Development.",
+  title: "AI & Full-Stack Engineering Blog — Yordan Yordanov",
+  description:
+    "Articles on building AI assistants, integrating language models, testing software and developing full-stack applications.",
   alternates: { canonical: "/blog" },
   openGraph: {
-    title: "Blog — Yordan Yordanov",
-    description: "Writing about AI, Security, and Full-Stack Development.",
+    title: "AI & Full-Stack Engineering Blog — Yordan Yordanov",
+    description:
+      "Articles on building AI assistants, integrating language models, testing software and developing full-stack applications.",
     url: "/blog",
     type: "website",
+    images: ["/og.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blog — Yordan Yordanov",
-    description: "Writing about AI, Security, and Full-Stack Development.",
+    title: "AI & Full-Stack Engineering Blog — Yordan Yordanov",
+    description:
+      "Articles on building AI assistants, integrating language models, testing software and developing full-stack applications.",
     images: ["/og.png"],
   },
 };
@@ -45,7 +49,7 @@ export default function BlogPage() {
             <h2 className={s.postTitle}>
               <Link href={`/blog/${post.id}`}>{post.title} <ArrowUpRight aria-hidden="true" /></Link>
             </h2>
-            <p className={s.intro}>{getExcerpt(post.content[0].body)}</p>
+            <p className={s.intro}>{getExcerpt("description" in post && post.description ? post.description : post.content[0].body)}</p>
           </article>
         ))}
       </section>

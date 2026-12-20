@@ -12,9 +12,9 @@ const STARTERS: Record<PageContext["kind"], ChatStarters> = {
   home: {
     intro: HOME_INTRO,
     suggestions: [
-      "What has Yordan built?",
-      "Which projects use AI?",
-      "What services does Yordan offer?",
+      "How did Yordan build this assistant?",
+      "Which AI projects has Yordan shipped?",
+      "How does Yordan test AI features?",
     ],
   },
   blog: {

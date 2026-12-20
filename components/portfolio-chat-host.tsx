@@ -47,6 +47,7 @@ type HostProps = { endpoint?: string; articles?: readonly ArticleTitle[] };
 export function PortfolioChatHost({ endpoint, articles = [] }: HostProps) {
   const pathname = usePathname();
   const [workVisible, setWorkVisible] = useState(false);
+  const [featuredActionVisible, setFeaturedActionVisible] = useState(false);
   const [suppressed, setSuppressed] = useState(false);
 
   useEffect(() => {
@@ -57,6 +58,17 @@ export function PortfolioChatHost({ endpoint, articles = [] }: HostProps) {
       setWorkVisible(entries[entries.length - 1].isIntersecting);
     });
     observer.observe(work);
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const action = document.querySelector("#featured-primary-action");
+    if (!action || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver((entries) => {
+      setFeaturedActionVisible(entries[entries.length - 1].isIntersecting);
+    }, { threshold: 0.6 });
+    observer.observe(action);
     return () => observer.disconnect();
   }, [pathname]);
 
@@ -79,7 +91,7 @@ export function PortfolioChatHost({ endpoint, articles = [] }: HostProps) {
   const invitations = {
     initial,
     contextual: workVisible ? contextual : undefined,
-    suppressed,
+    suppressed: suppressed || featuredActionVisible,
   };
   if (endpoint) {
     const page = pageFor(pathname, articles);

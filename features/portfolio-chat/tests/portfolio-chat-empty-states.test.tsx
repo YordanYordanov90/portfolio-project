@@ -30,10 +30,10 @@ describe("Chat empty states and page context", () => {
 
     expect(screen.getByText(HOME_INTRO)).toBeInTheDocument();
     await user.click(
-      screen.getByRole("button", { name: "Which projects use AI?" }),
+      screen.getByRole("button", { name: "Which AI projects has Yordan shipped?" }),
     );
     await waitFor(() => expect(sendMessage).toHaveBeenCalledTimes(1));
-    expect(sendMessage.mock.calls[0][0].message).toBe("Which projects use AI?");
+    expect(sendMessage.mock.calls[0][0].message).toBe("Which AI projects has Yordan shipped?");
     expect(screen.queryByTestId("chat-suggestions")).not.toBeInTheDocument();
   });
 });

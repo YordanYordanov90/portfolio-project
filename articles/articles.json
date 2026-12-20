@@ -11,6 +11,7 @@
       "Next.js",
       "TypeScript"
     ],
+    "description": "How I built a page-aware portfolio assistant with streaming answers, published sources, usage limits and keyboard-accessible chat.",
     "content": [
       {
         "section": "brief",
@@ -139,7 +140,7 @@
       {
         "section": "release",
         "heading": "What I still want to check",
-        "body": "You can visit the portfolio today. I’m keeping the assistant switched off publicly while I check it on real phones, listen to the answers with a screen reader and review whether the sources support what the model says. I also need to verify the usage limits after deployment. The browser screenshots here come from local production builds with simulated replies. The question I started with, whether visitors can find the right project faster, still needs testing with real people.",
+        "body": "You can visit the portfolio today. I previously kept the assistant switched off publicly while I finished the safeguards above. As of 20 December 2026 it is live on www.yordanovlab.com when chat is enabled in production, and I am still checking it on real phones, with a screen reader and in answer-quality reviews. The browser screenshots in this article come from local production builds with simulated replies. The question I started with, whether visitors can find the right project faster, still needs testing with real people.",
         "links": [
           {
             "label": "Live portfolio",
@@ -164,6 +165,7 @@
       "React",
       "Testing"
     ],
+    "description": "How I found and fixed keyboard focus, scroll reachability and mobile header issues in the portfolio chat through structured QA regressions.",
     "content": [
       {
         "section": "reproduction",
@@ -235,6 +237,7 @@
     "category": "Development",
     "author": "Yordan Yordanov",
     "tags": ["AI Agents", "Spec-Driven Development", "TypeScript", "Architecture", "Guardrails"],
+    "description": "Why I built AI Spec Blueprint to define product scope, architecture and guardrails before an agent writes implementation code.",
     "content": [
       {
         "section": "intro",
@@ -291,6 +294,7 @@
     "category": "Development",
     "author": "Yordan Yordanov",
     "tags": ["AI Skills", "Workflow", "Next.js", "Frontend Design"],
+    "description": "Three AI-assisted skills I use to challenge ideas before specs, review implementation, and polish the user experience.",
     "content": [
       {
         "section": "intro",
@@ -339,6 +343,7 @@
     "category": "Development",
     "author": "Yordan Yordanov",
     "tags": ["AI", "Fintech", "Data", "Next.js", "Knowledge Graphs"],
+    "description": "How Finerel maps overnight financial news into company relationships and a confidence-scored daily briefing.",
     "content": [
       {
         "section": "intro",
@@ -384,6 +389,7 @@
     "category": "Development",
     "author": "Yordan Yordanov",
     "tags": ["Next.js", "AI", "Full-Stack", "Security"],
+    "description": "Why I reach for Next.js when building AI-powered apps, and how I balance speed with validation and security.",
     "content": [
       {
         "section": "intro",
@@ -419,6 +425,7 @@
     "category": "Development",
     "author": "Yordan Yordanov",
     "tags": ["Next.js", "AI", "Real-Time", "Liveblocks", "System Design"],
+    "description": "How Ghosty AI combines a live canvas, collaborative editing and streaming AI for system design sessions.",
     "content": [
       {
         "section": "what_it_does",
@@ -464,6 +471,7 @@
     "category": "Development",
     "author": "Yordan Yordanov",
     "tags": ["Next.js", "AI", "Trading", "xAI", "Agents"],
+    "description": "How PineForge streams Pine Script generation, validation and strategy tooling for TradingView workflows.",
     "content": [
       {
         "section": "how_it_works",
@@ -519,6 +527,7 @@
     "category": "Development",
     "author": "Yordan Yordanov",
     "tags": ["Spec-Driven Development", "AI", "Workflow", "Process"],
+    "description": "The spec-driven workflow I use so AI-assisted builds stay aligned with reviewed product and architecture decisions.",
     "content": [
       {
         "section": "intro",

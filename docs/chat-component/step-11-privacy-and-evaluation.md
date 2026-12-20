@@ -39,6 +39,11 @@ Automated checks compared topic, refusal, language and link signals with the [St
 
 ## Post-evaluation changes
 
-The server now drops all citations when the article is unavailable. For other answers the provider must supply a selected ID, an exact answer phrase and an exact excerpt from the record. A project claim must name the project. Refusals should emit an empty array. These checks reject unrelated IDs and invented excerpts but cannot prove semantic support. Offline regressions cover both flagged cases. The original evaluation predates this format and has not been repeated.
+The server now drops all citations when the article is unavailable. For other answers the provider must supply a selected ID, an exact answer phrase and an exact excerpt from the record. A project claim must name the project. Each accepted paragraph now carries its own supporting record. The server handles missing evidence and scope refusals without publishing model text. These checks reject unselected IDs and invented excerpts but cannot prove semantic support. Offline regressions cover both flagged cases. The original evaluation predates this format and has not been repeated.
 
 The same conservative input estimate now applies to production admission. Provider-reported input and output counts remain separate from the reservation. Production has no local exact Luna tokenizer. The shared Redis checks passed independently with a synthetic generator.
+
+
+## Portfolio scope retest
+
+On a protected preview, try the [route regression cases](../../features/portfolio-chat/tests/portfolio-chat-route.test.ts) with synthetic data. Requests to explain a visitor snippet, accept code from outside the portfolio or generate an arrow function should produce a short redirect, no source links and no provider usage. Try again on an article and after a legitimate portfolio answer. Verify that asking how Ghosty AI works, summarizing the current article and asking for a shorter Bulgarian explanation still produce supported answers. Check claims against each linked record. Use a fresh authorized allowance for any model calls and retain no conversation text.

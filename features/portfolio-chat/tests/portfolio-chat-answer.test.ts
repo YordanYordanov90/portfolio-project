@@ -1,5 +1,7 @@
 // @vitest-environment node
 import { expect, it, vi } from "vitest";
+import { chatStartersFor } from "../client/lib/chatStarters";
+import { isPortfolioRequest } from "../server/scope";
 import { portfolioKnowledge } from "@/lib/portfolio-chat/knowledge";
 import { inputBudget, prepareAnswer, resolveCitations } from "../server/answer";
 import { buildKnowledgeSnapshot, type KnowledgeInput } from "../server/knowledge";
@@ -153,4 +155,40 @@ it("budgets UTF-8 bytes for instructions, escaped messages and history with fram
     { role: "user", content: "я".repeat(1000) },
     { role: "assistant", content: "界".repeat(5000) },
   ] }, portfolioKnowledge, inputBudget)).toEqual({ ok: false, reason: "insufficient-budget" });
+});
+
+it("allows every published starter and contextual invitation", () => {
+  const pageTypes = [
+    home.page,
+    { kind: "blog" } as const,
+    { kind: "article", slug: "ai-spec-blueprint-system-definition-layer", title: "Blueprint" } as const,
+  ];
+  for (const page of pageTypes) {
+    for (const message of chatStartersFor(page).suggestions) {
+      expect(isPortfolioRequest({ ...home, page, message }, portfolioKnowledge), message).toBe(true);
+    }
+  }
+  for (const message of [
+    "What projects has Yordan built?", "How did Yordan build the projects in Selected work?",
+    "What did Yordan build with TypeScript?", "Tell me about PineForge",
+    "Какъв опит има Йордан?", "How does Ghosty AI work?",
+  ]) {
+    expect(isPortfolioRequest({ ...home, message }, portfolioKnowledge), message).toBe(true);
+  }
+});
+
+it("allows contextual follow-ups without trusting invented page titles or refused history", () => {
+  const followUp = { ...home, message: "Обясни го накратко" };
+  const page = { kind: "article", slug: "missing", title: "Ghosty AI" } as const;
+  expect(isPortfolioRequest({ ...followUp, page }, portfolioKnowledge)).toBe(false);
+  expect(isPortfolioRequest({ ...followUp, page: { ...page, slug: "ai-spec-blueprint-system-definition-layer" } },
+    portfolioKnowledge)).toBe(true);
+  expect(isPortfolioRequest({ ...followUp, history: [
+    { role: "user", content: "What is Ghosty AI?" },
+    { role: "assistant", content: "A collaborative design canvas." },
+  ] }, portfolioKnowledge)).toBe(true);
+  expect(isPortfolioRequest({ ...followUp, history: [
+    { role: "user", content: "Write Python code" },
+    { role: "assistant", content: "Sure, I can help." },
+  ] }, portfolioKnowledge)).toBe(false);
 });

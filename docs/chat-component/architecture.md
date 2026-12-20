@@ -14,7 +14,8 @@ Keep the specifications in `docs/chat-component/` and reusable code in `features
 | client/widget.module.css | Scoped styles and local dark palette |
 | shared/contracts.ts | Request, page context, source and stream types |
 | server/knowledge.ts | Approved public content and source lookup |
-| server/answer.ts | Model instructions, context selection and streaming |
+| server/scope.ts | Portfolio topics, off-topic requests, history filtering and local replies |
+| server/answer.ts | Model instructions, context selection and validated streaming |
 | server/handler.ts | Validation, usage limits, errors and response stream |
 | tests/ | Component tests, API fixtures and answer evaluations |
 
@@ -60,9 +61,15 @@ Use React, TypeScript, CSS Modules and Motion for React. Reuse local shadcn/ui o
 
 1. Mount the launcher locally. Defer the conversation UI until first open. Keep the thread in memory across client-side navigation. Refresh clears it.
 2. On Send, capture the page context for that turn. POST JSON containing `message`, `history` and `page`. History contains completed user and assistant text only, excluding the new message. The server independently validates all fields.
-3. Enforce limits before calling the provider. Resolve the page against published records and build the model context. Unknown slugs fall back to general portfolio answers with no article-specific claims.
+3. Check identity and the shared rate limit first. Reject clearly unrelated requests locally before reserving daily spend. Filter refused exchanges and code from history before measuring the prompt. Enforce limits before calling the provider. Resolve the page against published records and build the model context. Unknown slugs fall back to general portfolio answers with no article-specific claims.
 4. Stream text and validated source metadata using one shared AI SDK UI message stream protocol. The client adapter maps events into text, sources, completion or error. Never decode arbitrary network chunks as complete messages.
 5. Propagate Stop and disconnects via AbortSignal. Ignore late events from superseded requests. Minimize keeps the current request alive. Retry replaces the failed attempt without duplicating the user message.
+
+## Portfolio-only answers
+
+The [scope check](../../features/portfolio-chat/server/scope.ts) runs on the server for the widget and direct POST requests. English and Bulgarian topic cues, published titles, stack names and contextual follow-ups identify likely questions. A project name does not override explicit requests for code or unrelated work. These checks are heuristic. Ambiguous requests can still reach the model, and unfamiliar wording can trigger a false refusal.
+
+The OpenAI adapter asks for newline-delimited records. Each contains a selected source ID, verbatim evidence excerpt and visitor-facing claim. It buffers each record until complete, checks source membership and excerpt, requires project names for project claims and filters code-like output. Only accepted prose reaches the existing UI stream. Missing evidence and out-of-scope responses use server-owned replies. A rejected record stops further text from that response. Previously accepted paragraphs may already be visible. These checks do not prove semantic support. Validate the output format, multilingual answers and relevance in Preview before release.
 
 ## Public endpoint safeguards
 

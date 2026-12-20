@@ -5,6 +5,7 @@ import { requestErrors } from "../shared/contracts";
 import { chatLimits } from "../shared/limits";
 import { prepareAnswer, resolveCitations, type AnswerInput, type Budget, type GenerationOptions } from "./answer";
 import type { KnowledgeSnapshot } from "./knowledge";
+import { isPortfolioRequest, portfolioReply } from "./scope";
 import { parseRequest } from "./parseRequest";
 import { reservationUnits, type Admission, type Pricing, type UsageStore } from "./usage";
 
@@ -112,6 +113,21 @@ export function createChatHandler(options: HandlerOptions) {
       const limited = rejection(await waitFor(options.usage.checkRate(identity, signal), signal));
       if (limited) return limited;
 
+      if (!isPortfolioRequest(parsed.data, options.snapshot)) {
+        const delta = portfolioReply(parsed.data.message);
+        const stream = new ReadableStream<UIMessageChunk>({
+          start(writer) {
+            writer.enqueue({ type: "text-start", id: "answer" });
+            writer.enqueue({ type: "text-delta", id: "answer", delta });
+            writer.enqueue({ type: "text-end", id: "answer" });
+            writer.enqueue({ type: "finish", finishReason: "stop" });
+            writer.close();
+          },
+        });
+        finish(200);
+        return createUIMessageStreamResponse({ stream });
+      }
+
       const answer = prepareAnswer(parsed.data, options.snapshot, options.budget);
       if (!answer.ok) return fail(answer.reason === "insufficient-budget" ? 413 : 503);
 
@@ -122,6 +138,7 @@ export function createChatHandler(options: HandlerOptions) {
 
       signal.throwIfAborted();
       const generation = options.generate(answer.input, {
+        selected: answer.selected, question: parsed.data.message,
         signal, maxOutputTokens: chatLimits.outputTokens, maxRetries: 0,
       });
       activeGeneration = generation;

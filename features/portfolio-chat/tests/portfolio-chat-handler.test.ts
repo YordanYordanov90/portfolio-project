@@ -14,7 +14,7 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-const body = { message: "private question", page: { kind: "home" }, history: [] };
+const body = { message: "private question about Yordan", page: { kind: "home" }, history: [] };
 const url = "https://example.org/chat";
 const request = (signal?: AbortSignal, text = JSON.stringify(body)) =>
   new Request(url, { method: "POST", body: text, signal });
@@ -333,7 +333,7 @@ function providerFixture(providerFetch: typeof fetch) {
 }
 
 function simulatedStream(reason: string) {
-  const events = ["Answer", ' here§[{"id":"ab', 'out","claim":"Answer here","quote":"Public bio"}]', ""].map(content => {
+  const events = ['{"id":"ab', 'out","claim":"Answer', ' here","quote":"Public bio"}\n', ""].map(content => {
     const delta = { content };
     const choices = [{ index: 0, delta, finish_reason: content ? null : reason }];
     return "data: " + JSON.stringify({ choices }) + "\n\n";

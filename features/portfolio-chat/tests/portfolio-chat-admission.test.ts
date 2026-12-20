@@ -14,7 +14,7 @@ afterEach(() => {
 
 const request = (ip = "192.0.2.1") => new Request("https://example.org/chat", {
   method: "POST", headers: { "x-forwarded-for": ip },
-  body: JSON.stringify({ message: "Hello", history: [], page: { kind: "home" } }),
+  body: JSON.stringify({ message: "What has Yordan built?", history: [], page: { kind: "home" } }),
 });
 const signal = new AbortController().signal;
 

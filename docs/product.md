@@ -12,6 +12,10 @@ The portfolio helps prospective clients and hiring teams decide whether Yordanâ€
 | Read technical writing | The homepage highlights the three newest articles. The blog lists all posts newest first. Each article links back to the index and portfolio. |
 | Discuss a project | Visitors can send a message through the form or use the visible email address directly. |
 
+## Portfolio assistant
+
+When enabled, chat helps visitors understand Yordanâ€™s published projects, experience, services and writing. It can describe how a project works or summarize a published article. It should decline unrelated work, including generating code or reviewing visitor snippets, even if a visitor mentions Yordan or an earlier reply offered help. Redirect visitors to a portfolio question without inviting them to paste private material.
+
 ## Experience to preserve
 
 - Keep the homepage easy to scan in a single dark column on mobile and desktop. Section links should take visitors directly to the relevant content.

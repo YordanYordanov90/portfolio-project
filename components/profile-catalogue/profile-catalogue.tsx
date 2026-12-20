@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import articles from "@/articles/articles.json";
+import { ABOUT, SERVICES } from "@/lib/profile";
 import { CONTACT_EMAIL, PROFILE_IMAGE, PROJECTS, RESUME_PATH, SOCIAL_LINKS, TECH_STACK } from "@/lib/constants";
 import { GalaxyBackdrop } from "./galaxy-backdrop";
 import s from "./catalogue.module.css";
@@ -18,13 +19,7 @@ const contacts = [
   { label: "Email Yordan", href: `mailto:${CONTACT_EMAIL}`, Icon: Mail },
 ];
 
-const projectIcons = [Network, Bot, ShieldCheck, Workflow, Boxes, ChartNoAxesCombined, PenLine];
-
-const services = [
-  { title: "AI integrations", description: "Build grounded AI features with clear behavior and useful safeguards." },
-  { title: "Full-stack web apps", description: "Develop the interface, data layer, and user accounts together." },
-  { title: "Website improvements", description: "Find and fix the friction that makes a website harder to use." },
-];
+const projectIcons = [Network, Bot, ShieldCheck, Workflow, Boxes, ChartNoAxesCombined, PenLine, Sparkles];
 
 function CanvasPreview() {
   return (
@@ -137,7 +132,7 @@ export function ProfileCatalogue() {
           <p className={s.label}>/ services</p>
           <h2 id="services-title">What I can help you build</h2>
           <div className={s.entries}>
-            {services.map(service => (
+            {SERVICES.map(service => (
               <div key={service.title}><h3>{service.title}</h3><p>{service.description}</p></div>
             ))}
           </div>
@@ -147,12 +142,12 @@ export function ProfileCatalogue() {
         <section id="about" className={s.card} aria-labelledby="about-title">
           <p className={s.label}>/ about</p>
           <h2 id="about-title">Hi, I’m Yordan</h2>
-          <p>I build full-stack web apps and AI products. My background in manual and automation QA taught me to look for how things fail and to build defensively.</p>
-          <p>Plovdiv, Bulgaria</p>
+          <p>{ABOUT.bio}</p>
+          <p>{ABOUT.location}</p>
           <div className={s.entries}>
             <div id="process">
               <h3>How I work</h3>
-              <p>I start with clear product context, put important rules in shared code, and check how the experience behaves before it ships.</p>
+              <p>{ABOUT.process}</p>
             </div>
             <div id="stack">
               <h3>The tools I use</h3>

@@ -1,0 +1,37 @@
+@keyframes trace {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .beam {
+    position: absolute;
+    inset: -1px;
+    overflow: clip;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    mask: linear-gradient(black, black) content-box, linear-gradient(black, black);
+    mask-composite: exclude;
+  }
+
+  .beam::after {
+    content: "";
+    position: absolute;
+    width: var(--beam-length, 180px);
+    aspect-ratio: 1;
+    offset-path: inset(0 round var(--beam-radius, var(--chat-radius-20)));
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--signal) 41%,
+      #ffe2bd 50%,
+      var(--signal) 53%,
+      transparent 72%
+    );
+    animation: trace var(--beam-duration, 7s) linear infinite;
+    animation-delay: var(--beam-delay, 0s);
+    animation-play-state: var(--beam-state, running);
+  }
+}

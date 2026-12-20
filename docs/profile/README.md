@@ -1,14 +1,12 @@
 <!-- Hallmark · studied: yes · DNA-source: url · P5 H4 E4 S5 R5 V4 -->
 # Profile catalogue
 
-Run `npm run dev` and open the [homepage](http://localhost:3000). The catalogue uses a fixed dark palette. The [profile preview](http://localhost:3000/demo/profile) remains available for comparison.
+Run `npm run dev` and open the [homepage](http://localhost:3000). The catalogue uses a fixed dark palette.
 
 | Full-page captures | Dark |
 | --- | --- |
 | Homepage desktop, 1440px | [Desktop](home-desktop-dark.png) |
 | Homepage mobile, 375px | [Mobile](home-mobile-dark.png) |
-| Profile preview desktop | [Desktop](desktop-dark.png) |
-| Profile preview mobile | [Mobile](mobile-dark.png) |
 
 ## What carries over
 

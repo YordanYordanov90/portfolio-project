@@ -1,5 +1,234 @@
 [
   {
+    "id": "ai-portfolio-assistant",
+    "title": "AI Portfolio Assistant",
+    "date": "2026-12-20",
+    "category": "Case study",
+    "author": "Yordan Yordanov",
+    "tags": [
+      "Design engineering",
+      "Paper",
+      "Next.js",
+      "TypeScript"
+    ],
+    "content": [
+      {
+        "section": "brief",
+        "heading": "Why I built an assistant for my portfolio",
+        "body": "“Which of your projects use AI, and what does the AI actually do?” That’s a fair question if you’re considering hiring me. Take Ghosty AI. The project card tells you it’s a shared canvas for system design. What you might want to know is how a team uses AI to refine a diagram while they’re working together. I wanted you to be able to ask that follow-up right where you’re reading, then open the project and see for yourself.",
+        "figures": [
+          {
+            "src": "/articles/assistant/narrow.png",
+            "width": 320,
+            "height": 568,
+            "alt": "Three starter questions inside the mobile assistant.",
+            "caption": "Local production build · Home at 320 px"
+          }
+        ]
+      },
+      {
+        "section": "role",
+        "heading": "One website was enough to start",
+        "body": "The first plan included a version of the assistant that other people could embed on their sites. I put that idea aside. I had one place to try it, this Next.js portfolio, and a useful question to answer first. Could the assistant help someone find a relevant example of my work faster than browsing the site? I chose the design references and worked with Codex to turn them into editable mockups in Paper, the design tool I used for this project. Then I asked to see the assistant on my actual homepage."
+      },
+      {
+        "section": "interaction",
+        "heading": "Where would you put a chat button?",
+        "body": "On my homepage, Ghosty AI is the first project you see. I wanted to keep it that way. I tucked a small orange orb into the bottom corner and used CSS gradients to recreate the soft glow I liked in two React Bits demos. On desktop, you can open the chat and still see the project beside it. Opening the panel costs nothing in model calls. The first request goes out when you send a question.",
+        "links": [
+          {
+            "label": "Orb",
+            "href": "https://reactbits.dev/backgrounds/orb"
+          },
+          {
+            "label": "Plasma",
+            "href": "https://reactbits.dev/backgrounds/plasma"
+          },
+          {
+            "label": "Floating assistant",
+            "href": "https://www.assistant-ui.com/examples/modal"
+          }
+        ]
+      },
+      {
+        "section": "tokens",
+        "heading": "Keeping Paper and the code in sync",
+        "body": "One thing I wanted to avoid was having to reopen Paper to figure out which shade of orange I’d used. I asked Codex to save the design values alongside the code as JSON and CSS. Each color has a job. The chat sits on shell (#191715), your message gets a slightly lighter background called raised (#282522), and signal (#FF783E) draws your eye to Send. A test compares all 13 design tokens with the widget’s stylesheet so I can catch accidental changes.",
+        "figures": [
+          {
+            "src": "/articles/assistant/paper-foundations.png",
+            "width": 506,
+            "height": 429,
+            "alt": "Paper palette, Avenir Next type scale, orb sizes, action states and spacing.",
+            "caption": "Original Paper foundations · The widget stylesheet keeps the portfolio’s dark palette."
+          }
+        ]
+      },
+      {
+        "section": "desktop",
+        "heading": "What changed once I could use it",
+        "body": "The desktop panel stayed close to the drawing at 380 × 540 pixels. The biggest change was down by the text box. The 36-pixel Send button looked fine in Paper, but I wanted a larger target for a thumb. I made it 44 pixels and gave the privacy notice a second line. It seemed worth giving up a little space for messages so you could see exactly what goes to OpenAI, including recent chat history.",
+        "figures": [
+          {
+            "src": "/articles/assistant/paper-desktop.png",
+            "width": 506,
+            "height": 429,
+            "alt": "Original Paper starter questions and Ghosty AI answer.",
+            "caption": "Paper · Home and answer states"
+          },
+          {
+            "src": "/articles/assistant/desktop.png",
+            "width": 1440,
+            "height": 940,
+            "alt": "Desktop panel beside the homepage with the expanded privacy notice.",
+            "caption": "Implementation · Desktop at 1440 px"
+          }
+        ]
+      },
+      {
+        "section": "mobile",
+        "heading": "What does “this article” mean?",
+        "body": "Imagine you’ve just opened one of my longer posts on your phone. You tap “Summarize this article” and the chat fills the screen. The page you were reading is now hidden. That’s why the assistant shows the article title above the conversation. You can check what it’s summarizing without closing the chat. I explored a light version in Paper and kept the dark theme for this site.",
+        "figures": [
+          {
+            "src": "/articles/assistant/paper-mobile.png",
+            "width": 506,
+            "height": 583,
+            "alt": "Paper examples of waiting and connection failure on an article.",
+            "caption": "Paper · Waiting and retry"
+          },
+          {
+            "src": "/articles/assistant/article.png",
+            "width": 390,
+            "height": 844,
+            "alt": "Implemented mobile assistant with the current article and contextual suggestions.",
+            "caption": "Implementation · Article context at 390 px"
+          }
+        ]
+      },
+      {
+        "section": "recovery",
+        "heading": "If the connection drops halfway through",
+        "body": "My background is in manual and automated QA, so I wanted to see what happened when a reply stopped halfway through. Would I have to type the whole question again? The chat keeps the question in place, and Retry gives the answer another go without adding a duplicate message. If you’ve reached a usage limit, it tells you when to try again. While you’re waiting for a reply, you can stop it yourself.",
+        "figures": [
+          {
+            "src": "/articles/assistant/retry.png",
+            "width": 390,
+            "height": 844,
+            "alt": "A failed request keeps the question Can you help? above a Retry button.",
+            "caption": "Earlier QA capture · Simulated connection failure"
+          }
+        ]
+      },
+      {
+        "section": "architecture",
+        "heading": "How an answer gets its source link",
+        "body": "For a question about Ghosty AI, the assistant starts with the same project description you see on this site. A Next.js route checks usage limits, picks relevant published material and sends it to OpenAI through the Vercel AI SDK. I chose to make the server wait for a complete statement and a supporting quote before showing that part of the answer. It checks that the quote appears in the source and supplies the link itself. You wait a little longer for the first words, and you get a way to check the answer. That last part matters because a model can quote me accurately and still misunderstand what I meant."
+      },
+      {
+        "section": "verification",
+        "heading": "The bug I couldn’t see in Paper",
+        "body": "I asked Codex to test the working chat against the design and show me the findings before changing any code. One detail surprised me. When a long answer included a source link, a keyboard user could tab to it and scroll the conversation. Take that link away and the beginning of the answer could be out of reach. The fix was to make the conversation itself focusable. That was one of seven issues the review uncovered. All seven passed their local retests.",
+        "links": [
+          {
+            "label": "Read the keyboard debugging story",
+            "href": "/blog/chat-keyboard-qa"
+          }
+        ]
+      },
+      {
+        "section": "release",
+        "heading": "What I still want to check",
+        "body": "You can visit the portfolio today. I’m keeping the assistant switched off publicly while I check it on real phones, listen to the answers with a screen reader and review whether the sources support what the model says. I also need to verify the usage limits after deployment. The browser screenshots here come from local production builds with simulated replies. The question I started with, whether visitors can find the right project faster, still needs testing with real people.",
+        "links": [
+          {
+            "label": "Live portfolio",
+            "href": "/"
+          },
+          {
+            "label": "GitHub repository",
+            "href": "https://github.com/YordanYordanov90/portfolio-project"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chat-keyboard-qa",
+    "title": "The chat looked right. Then I pressed Tab.",
+    "date": "2026-12-20",
+    "category": "Engineering",
+    "author": "Yordan Yordanov",
+    "tags": [
+      "Accessibility",
+      "React",
+      "Testing"
+    ],
+    "content": [
+      {
+        "section": "reproduction",
+        "heading": "Four keys into the wrong page",
+        "body": "Open the mobile assistant, type a question, Tab to Send and press Enter. Press Tab again. During my first design QA run, focus eventually reached the GitHub link behind a full-screen dialog. The screenshot looked exactly as I expected. The keyboard was somewhere else."
+      },
+      {
+        "section": "focus",
+        "heading": "Send and Stop looked like one button",
+        "body": "React replaced the focused Send button with a Stop button. The browser lost its focus target. The modal handler knew how to wrap from the last control to the first, but focus had already left both. The fix returns focus to the composer on submission. If a reader tabs to Stop while waiting, the composer also takes focus when Stop disappears."
+      },
+      {
+        "section": "thread",
+        "heading": "A link was hiding another bug",
+        "body": "A cited answer gave the browser a link to focus inside the scrollable thread. Removing the citation exposed the failure. In a 645 px reading area, the first 460 px of a long reply were unreachable with Page Up. The thread now has an accessible name and a tab stop of its own. In a fresh test, Shift+Tab reached the conversation and Page Up moved its scroll position from 431 px to zero.",
+        "figures": [
+          {
+            "src": "/articles/assistant/scroll.png",
+            "width": 390,
+            "height": 844,
+            "alt": "Focused mobile conversation showing numbered test content and Jump to latest.",
+            "caption": "Retest · Synthetic steps make it easy to see which lines moved."
+          }
+        ]
+      },
+      {
+        "section": "motion",
+        "heading": "The second open was different",
+        "body": "Escape followed immediately by Enter reproduced a third issue three times in a row. The exit animation kept the textarea mounted, so autofocus never ran again. The panel now focuses the input when it becomes active. That distinction matters when an animation can reverse before the DOM node disappears."
+      },
+      {
+        "section": "resize",
+        "heading": "What a screenshot could catch",
+        "body": "At 320 px, doubling the text size pushed the title into the controls. Giving the actions their own row left room for the title to wrap. Both images use simulated text enlargement. Native zoom and a physical keyboard still need separate checks.",
+        "figures": [
+          {
+            "src": "/articles/assistant/before.png",
+            "width": 320,
+            "height": 568,
+            "alt": "Enlarged title collides with the New chat icon.",
+            "caption": "Before · 320 px, simulated 200% text"
+          },
+          {
+            "src": "/articles/assistant/enlarged.png",
+            "width": 320,
+            "height": 568,
+            "alt": "Header actions wrap below the enlarged title.",
+            "caption": "Retest · Same width and text stress"
+          }
+        ]
+      },
+      {
+        "section": "regression",
+        "heading": "What I now ask for in a design review",
+        "body": "I split the AI-assisted workflow into design and verification. I ask for the failing sequence and observed focus target before accepting a proposed fix. The regression checks cover keyboard submission, a reply without links and reopening during exit. The local browser retest also covered the source target, the short composer and the desktop gutter. All seven original cases passed. Automated scans still cannot tell me what a screen reader actually says.",
+        "links": [
+          {
+            "label": "Explore the AI Portfolio Assistant case study",
+            "href": "/blog/ai-portfolio-assistant"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ai-spec-blueprint-system-definition-layer",
     "title": "AI Spec Blueprint — Building the Architecture Before the Agent Writes Code",
     "date": "2026-08-22",

@@ -5,6 +5,9 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 import "../tokens.css";
 import "./new-ui.css";
+import { PortfolioChatHost } from "@/components/portfolio-chat-host";
+import { articleTitles } from "@/lib/portfolio-chat/knowledge";
+import { portfolioChatEnabled } from "@/lib/portfolio-chat/enabled";
 import { SiteChrome } from "@/components/site-chrome";
 import { SOCIAL_LINKS } from "@/lib/constants";
 
@@ -83,6 +86,7 @@ export default function RootLayout({
         className="antialiased min-h-screen bg-background text-foreground"
       >
         <SiteChrome>{children}</SiteChrome>
+        {portfolioChatEnabled() ? <PortfolioChatHost endpoint="/api/chat" articles={articleTitles} /> : null}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

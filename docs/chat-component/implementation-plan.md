@@ -1,6 +1,6 @@
 # YordanovLab AI chat implementation plan
 
-**Status** · 18 December 2026. Steps 1–9 implemented. The development widget uses simulated answers. No public chat endpoint exists yet.
+**Status** · 20 December 2026. Steps 1–9 and local Steps 10A and 10A.1 implemented. The development widget uses simulated answers. No public chat endpoint exists yet.
 
 Build Phase 1 directly on the existing homepage (`/`) on the chat branch. Do not create a separate chat page. You should be able to open it, ask a question, stop the answer and retry a failed request without an OpenAI key. Review that experience before connecting the backend or extending chat to the blog.
 
@@ -269,10 +269,10 @@ All 92 tests, lint, TypeScript and the production build passed. Tests measured s
 
 ### 10. Protect the handler before connecting a paid provider
 
-- [ ] In `server/handler.ts` implement the path from bounded body read to validation, shared rate check, evidence selection, atomic budget reservation and only then generation. Test with a counting fake provider. Keep all limits on the server even when the browser applies them too.
+- [x] In `server/handler.ts` implement the path from bounded body read to validation, shared rate check, evidence selection, atomic budget reservation and only then generation. Test with a counting fake provider. Keep all limits on the server even when the browser applies them too.
 - [ ] Use the agreed trusted identity and shared infrastructure across instances. Reserve the conservative maximum cost of input plus 500 output tokens in one atomic check-and-increment. Include possible provider retries in the reservation or disable them. Never rely on a process-local map or browser storage.
-- [ ] Refuse requests if shared checks fail. Retain the reservation when final usage is uncertain. If reconciling actual costs, make settlement idempotent so duplicate completion events cannot return credit twice. Apply a 30-second timeout and propagate Stop, disconnect and timeout through the abort signal.
-- [ ] Log only request ID, status, latency and token counts. Keep raw prompts, responses, secrets and provider error details out of logs and public errors.
+- [x] Refuse requests if shared checks fail. Retain the reservation when final usage is uncertain. If reconciling actual costs, make settlement idempotent so duplicate completion events cannot return credit twice. Apply a 30-second timeout and propagate Stop, disconnect and timeout through the abort signal.
+- [x] Log only request ID, status, latency and token counts. Keep raw prompts, responses, secrets and provider error details out of logs and public errors.
 
 | Simulated condition | Server result | What to verify |
 | --- | --- | --- |
@@ -283,6 +283,12 @@ All 92 tests, lint, TypeScript and the production build passed. Tests measured s
 | Failure after first text | Safe stream error | Partial response marked incomplete, Retry available |
 
 **Check** · Give two handler instances one shared remaining reservation and send concurrent requests. Exactly one reaches the fake provider. Simulate reset, storage outage, timeout, cancellation and repeated settlement. Repeat concurrency against the selected shared service before release.
+
+**Step 10A review** · The [local handler](../../features/portfolio-chat/server/handler.ts) and [usage interface](../../features/portfolio-chat/server/usage.ts) use injected identity, storage, pricing and generation. All 115 chat tests passed including 23 [handler tests](../../features/portfolio-chat/tests/portfolio-chat-handler.test.ts). Lint, TypeScript and the production build passed. Two local handlers sharing one fake reservation yielded one generation and one 429. Tests also exercised the Step 8 client, storage outages, stalled reads, cancellation and stream failures. Full reservations stay charged until reset, so there is no settlement operation to repeat.
+
+**Step 10A.1 review** · The widget displays corrective guidance for 400 and 413 without offering to resend the unchanged request. The handler requests generator cleanup on early termination and isolates asynchronous logger failures. Regression coverage includes partial uploads, invalid admission results and pricing that distinguishes maximum from measured input. All 126 tests, lint, TypeScript and the production build passed. Verify upstream cancellation with the provider adapter in Step 11.
+
+**Step 10B pending** · Implement and verify shared Redis admission, trusted request identity, reset policy and production limits. Repeat the race and reset tests against Redis. See the [protected handler plan](step-10-protected-handler-plan.md). The public route remains disabled.
 
 ### 11. Connect the SDK behind the tested boundaries
 

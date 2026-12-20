@@ -1,4 +1,6 @@
 export const chatLimits = {
+  outputTokens: 500,
+  timeoutMs: 30_000,
   question: 1_000,
   historyMessages: 6,
   historyCharacters: 6_000,

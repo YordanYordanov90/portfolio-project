@@ -218,3 +218,27 @@ it("renders one completed answer from a fragmented SDK stream", async () => {
     cleanup();
   }
 });
+
+it.each([
+  [400, "Check your question and try again."],
+  [413, "Shorten your question or start a new chat."],
+] as const)("shows safe correction guidance for HTTP %i without replaying the rejected request", async (status, message) => {
+  const { createStreamSend } = await import("../client/lib/streamTransport");
+  const user = userEvent.setup();
+  const fetchSpy = vi.spyOn(globalThis, "fetch")
+    .mockResolvedValue(new Response("private response details", { status }));
+  try {
+    render(<ChatWidget {...baseProps} simulated={false} sendMessage={createStreamSend(baseProps.endpoint)} />);
+    await openPanel(user);
+    await user.type(await screen.findByRole("textbox"), "Question{Enter}");
+    const turn = await screen.findByRole("article", { name: "Conversation turn" });
+    expect(await within(turn).findByText(message)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Retry" })).not.toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent("private response details");
+    expect(screen.getByRole("textbox")).not.toHaveAttribute("readonly");
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  } finally {
+    fetchSpy.mockRestore();
+    cleanup();
+  }
+});

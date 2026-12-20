@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { ChatUsageLimit } from "../shared/contracts";
+import { ChatRequestError, ChatUsageLimit } from "../shared/contracts";
 import { chatLimits } from "../shared/limits";
 import { buildHistory } from "./lib/buildHistory";
 import { validateSources } from "./lib/validateSources";
@@ -93,12 +93,14 @@ export function useConversation({ page, sendMessage }: UseConversationOptions) {
     } catch (error) {
       if (!isCurrent()) return;
       const limited = error instanceof ChatUsageLimit;
+      const invalid = error instanceof ChatRequestError;
+      let errorMessage = "Unable to finish the answer. Check your connection and retry.";
+      if (limited) errorMessage = limitMessage(error);
+      if (invalid) errorMessage = error.message;
       patchTurn(turn.id, {
         status: "error",
-        errorMessage: limited
-          ? limitMessage(error)
-          : "Unable to finish the answer. Check your connection and retry.",
-        retryHistory: limited ? undefined : history,
+        errorMessage,
+        retryHistory: limited || invalid ? undefined : history,
       });
     } finally {
       if (isCurrent()) active.current = null;

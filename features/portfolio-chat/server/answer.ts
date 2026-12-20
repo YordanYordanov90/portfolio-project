@@ -13,8 +13,8 @@ const instructions = [
   "Cite only supplied IDs that support the claim. Never supply URLs, use tools or perform external actions.",
 ].join("\n");
 
-type AnswerInput = { system: string; messages: ChatHistoryMessage[] };
-type Budget = { maximum: number; measure: (input: AnswerInput) => number };
+export type AnswerInput = { system: string; messages: ChatHistoryMessage[] };
+export type Budget = { maximum: number; measure: (input: AnswerInput) => number };
 type Evidence = ChatSource & { text: string; excerpt?: boolean };
 
 function generalEvidence(request: ChatRequest, snapshot: KnowledgeSnapshot) {
@@ -51,7 +51,10 @@ export function prepareAnswer(request: ChatRequest, snapshot: KnowledgeSnapshot,
     });
     const input: AnswerInput = { system: instructions, messages: [...history, { role: "user", content }] };
     const size = budget.measure(input);
-    if (!Number.isSafeInteger(size) || size < 0 || !Number.isSafeInteger(budget.maximum)) break;
+    if (!Number.isSafeInteger(size) || size <= 0 ||
+        !Number.isSafeInteger(budget.maximum) || budget.maximum <= 0) {
+      return { ok: false, reason: "invalid-budget" } as const;
+    }
     if (size <= budget.maximum) return { ok: true, input, selected, size } as const;
 
     if (selected.length > 1) {

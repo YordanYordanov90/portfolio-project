@@ -87,6 +87,18 @@ export type ChatWidgetMountProps = ChatWidgetProps & {
   sendMessage: SendMessageFn;
   simulated?: boolean;
 };
+
+export const requestErrors = {
+  400: "Check your question and try again.",
+  413: "Shorten your question or start a new chat.",
+} as const;
+
+export class ChatRequestError extends Error {
+  constructor(readonly status: keyof typeof requestErrors) {
+    super(requestErrors[status]);
+  }
+}
+
 export class ChatUsageLimit extends Error {
   constructor(readonly retryAt: Date) {
     super("Usage limit reached");

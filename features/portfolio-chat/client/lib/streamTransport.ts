@@ -1,5 +1,5 @@
 import { DefaultChatTransport } from "ai";
-import { ChatUsageLimit, type ChatSource, type SendMessageFn } from "../../shared/contracts";
+import { ChatRequestError, ChatUsageLimit, type ChatSource, type SendMessageFn } from "../../shared/contracts";
 import { validateSources } from "./validateSources";
 
 export function createStreamSend(endpoint: string): SendMessageFn {
@@ -8,6 +8,9 @@ export function createStreamSend(endpoint: string): SendMessageFn {
     prepareSendMessagesRequest: ({ body }) => ({ body: body ?? {} }),
     async fetch(input, init) {
       const response = await fetch(input, init);
+      if (response.status === 400 || response.status === 413) {
+        throw new ChatRequestError(response.status);
+      }
       if (response.status === 429) {
         const retry = response.headers.get("retry-after");
         if (retry) {

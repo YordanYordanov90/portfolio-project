@@ -44,7 +44,7 @@ type ChatWidgetProps = {
 
 The homepage host owns invitation copy, form focus and the Selected work observer. It supplies contextual copy only while that section intersects the viewport. The widget owns visible time and dismissal in memory. Omit invitations for a manual launcher. Selecting a prompt fills an empty draft locally and leaves submission to the visitor.
 
-The shared layout mounts one gated host. Step 13 extends it to blog and article routes. A thin POST route at `app/api/chat/route.ts` delegates to the server handler. The same default-off switch protects POST. Rebuild and redeploy when it changes. Keep the shared layout server-rendered.
+The shared layout mounts one gated host on home, the blog and known article routes. The host matches exact paths against published IDs and titles, keeps homepage invitations on home and updates page context without remounting the widget. A thin POST route at `app/api/chat/route.ts` delegates to the server handler. The same default-off switch protects POST. Rebuild and redeploy when it changes. Keep the shared layout server-rendered.
 
 Use React, TypeScript, CSS Modules and Motion for React. Reuse local shadcn/ui or AI Elements primitives where helpful. Use the Vercel AI SDK with OpenAI on the server. Upstash Redis stores only expiring usage data. No conversation database, Python service, authentication, browser storage or background agent in V1.
 

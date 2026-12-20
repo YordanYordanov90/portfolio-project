@@ -1,5 +1,6 @@
 "use client";
 
+import type { PageContext } from "@/features/portfolio-chat/shared/contracts";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
@@ -32,12 +33,24 @@ const contextual = {
   draft: "How did Yordan build the projects in Selected work?",
 };
 
-export function PortfolioChatHost({ endpoint }: { endpoint?: string }) {
+type ArticleTitle = { id: string; title: string };
+
+function pageFor(pathname: string, articles: readonly ArticleTitle[]): PageContext | null {
+  if (pathname === "/") return { kind: "home" };
+  if (pathname === "/blog") return { kind: "blog" };
+  const article = articles.find(item => pathname === `/blog/${item.id}`);
+  return article ? { kind: "article", slug: article.id, title: article.title } : null;
+}
+
+type HostProps = { endpoint?: string; articles?: readonly ArticleTitle[] };
+
+export function PortfolioChatHost({ endpoint, articles = [] }: HostProps) {
   const pathname = usePathname();
   const [workVisible, setWorkVisible] = useState(false);
   const [suppressed, setSuppressed] = useState(false);
 
   useEffect(() => {
+    if (pathname !== "/") return;
     const work = document.querySelector('section[aria-labelledby="work-title"]');
     if (!work || !window.IntersectionObserver) return;
     const observer = new IntersectionObserver((entries) => {
@@ -69,8 +82,15 @@ export function PortfolioChatHost({ endpoint }: { endpoint?: string }) {
     suppressed,
   };
   if (endpoint) {
-    if (pathname !== "/") return null;
-    return <ChatRoot endpoint={endpoint} page={{ kind: "home" }} invitations={invitations} />;
+    const page = pageFor(pathname, articles);
+    if (!page) return null;
+    return (
+      <ChatRoot
+        endpoint={endpoint}
+        page={page}
+        invitations={page.kind === "home" ? invitations : undefined}
+      />
+    );
   }
   return DevChatRoot ? <DevChatRoot invitations={invitations} /> : null;
 }

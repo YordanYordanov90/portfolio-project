@@ -326,11 +326,13 @@ The [route tests](../../features/portfolio-chat/tests/portfolio-chat-route.test.
 ### 13. Mount one persistent widget
 
 - [x] Step 12 moved the homepage mount from `app/page.tsx` into the gated root layout and connected the real transport and public notice.
-- [ ] Extend `components/portfolio-chat-host.tsx` following [SiteChrome](../../components/site-chrome.tsx) for pathname access. Render it once alongside SiteChrome in the [server root layout](../../app/layout.tsx). Pass the small title list and endpoint `/api/chat`. Verify there is exactly one launcher on the homepage.
-- [ ] Map `/` to home, `/blog` to blog and a known [article ID](../../app/blog/%5Bid%5D/page.tsx) to article with its title. Exclude unknown articles and all other routes. Never key the widget by pathname. Keep routing out of the reusable client.
-- [ ] Update the page label and empty starters on navigation. Capture the page when Send is pressed. A response underway keeps its original context.
+- [x] Extend `components/portfolio-chat-host.tsx` following [SiteChrome](../../components/site-chrome.tsx) for pathname access. Render it once alongside SiteChrome in the [server root layout](../../app/layout.tsx). Pass the small title list and endpoint `/api/chat`. Verify there is exactly one launcher on the homepage.
+- [x] Map `/` to home, `/blog` to blog and a known [article ID](../../app/blog/%5Bid%5D/page.tsx) to article with its title. Exclude unknown articles and all other routes. Never key the widget by pathname. Keep routing out of the reusable client.
+- [x] Update the page label and empty starters on navigation. Capture the page when Send is pressed. A response underway keeps its original context.
 
 **Check** · Start on home, ask a question, minimize and use the site’s Blog link. Open AI Spec Blueprint and ask for a summary. Navigate to another post before it finishes. Inspect Network to confirm the first summary uses the original slug and the next question uses the new slug. Reopen to the same thread, then refresh to clear it. Loading, navigating and opening alone cause zero chat requests.
+
+**Step 13 review** · The [host](../../components/portfolio-chat-host.tsx) matches exact published paths using only article IDs and titles. A local Chromium run with intercepted responses verified one launcher, a minimized thread across home, blog and two articles, the correct slug for each send, four history messages on the third send, no requests without submission, refresh clearing the thread and no launcher on an unknown article. [Navigation tests](../../features/portfolio-chat/tests/portfolio-chat-navigation.test.tsx) also switch articles after a partial text chunk and verify completion without cancellation. The feature remains off by default.
 
 ## D. Release review
 

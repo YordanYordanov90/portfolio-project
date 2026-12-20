@@ -17,9 +17,9 @@ Tailwind CSS 4 and global styles support the site. CSS Modules scope the catalog
 
 ## Portfolio chat
 
-Only the exact server setting `PORTFOLIO_CHAT_ENABLED=true` enables the homepage launcher and POST handler. Disabled requests return 404 before external work. Rebuild and redeploy after changing the flag because the layout is statically rendered. Use identical build and runtime settings. Production also requires the server keys listed in [.env.example](../.env.example) and trusted Vercel ingress. See [chat safeguards](chat-component/step-10-protected-handler-plan.md).
+Only the exact server setting `PORTFOLIO_CHAT_ENABLED=true` enables the shared launcher and POST handler. Disabled requests return 404 before external work. Rebuild and redeploy after changing the flag because the layout is statically rendered. Use identical build and runtime settings. Production also requires the server keys listed in [.env.example](../.env.example) and trusted Vercel ingress. See [chat safeguards](chat-component/step-10-protected-handler-plan.md).
 
-The [server-only snapshot](../lib/portfolio-chat/knowledge.ts) uses the same [About and Services copy](../lib/profile.ts) as the homepage, published project summaries, technology names and article records. Only article IDs and titles are prepared for future route matching. The current launcher is homepage-only.
+The [server-only snapshot](../lib/portfolio-chat/knowledge.ts) uses the same [About and Services copy](../lib/profile.ts) as the homepage, published project summaries, technology names and article records. Only article IDs and titles go to the chat host. A single widget persists on client navigation between home, the blog and published articles. Each question captures its page on submission. Refreshing or leaving the supported routes clears the in-memory thread.
 
 ## Content ownership
 

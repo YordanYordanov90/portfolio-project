@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import articles from "@/articles/articles.json";
@@ -13,6 +14,8 @@ interface ArticleContent {
   heading: string;
   link?: string;
   body: string;
+  figures?: { src: string; width: number; height: number; alt: string; caption: string }[];
+  links?: { href: string; label: string }[];
 }
 
 interface Article {
@@ -117,6 +120,25 @@ export default async function ArticlePage({ params }: PageProps) {
                   ) : section.heading}
                 </h2>
                 <p>{section.body}</p>
+                {section.figures && (
+                  <div className={s.figures}>
+                    {section.figures.map(({ src, width, height, alt, caption }) => (
+                      <figure key={src}>
+                        <a href={src} aria-label={`View full size: ${alt}`}>
+                          <Image src={src} width={width} height={height} alt={alt} unoptimized />
+                        </a>
+                        <figcaption>{caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+                {section.links && (
+                  <div className={s.resources}>
+                    {section.links.map(({ href, label }) => (
+                      <Link key={href} href={href}>{label} <ArrowUpRight aria-hidden="true" size={16} /></Link>
+                    ))}
+                  </div>
+                )}
               </section>
             ))}
           </div>

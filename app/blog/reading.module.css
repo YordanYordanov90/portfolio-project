@@ -214,3 +214,51 @@
 .label, .nav a:last-child svg { color: var(--color-focus); }
 .contents ol { list-style: decimal; }
 .contents li::marker { color: var(--color-focus); }
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.figures figure {
+  margin: 0;
+  min-width: 0;
+  text-align: center;
+}
+.figures a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.figures img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 28rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 12px;
+}
+.figures figcaption {
+  margin-top: var(--space-xs);
+  color: var(--color-muted);
+  font-size: var(--text-detail);
+}
+.resources {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+.resources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--color-focus);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

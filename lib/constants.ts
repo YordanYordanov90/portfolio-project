@@ -129,4 +129,15 @@ export const PROJECTS = [
     link: "https://levercast-ai.vercel.app/",
     article: undefined,
   },
+  {
+    title: "AI Portfolio Assistant",
+    featured: false,
+    status: "Local production build",
+    summary: "A portfolio chat with source links and page-aware answers. Public access is gated.",
+    focus: "Conversational UI and accessibility",
+    image: "/articles/assistant/desktop.png",
+    imageAlt: "Portfolio homepage with the assistant open",
+    link: "https://github.com/YordanYordanov90/portfolio-project",
+    article: "/blog/ai-portfolio-assistant",
+  },
 ] as const;

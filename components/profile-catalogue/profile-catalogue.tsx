@@ -19,7 +19,7 @@ const contacts = [
   { label: "Email Yordan", href: `mailto:${CONTACT_EMAIL}`, Icon: Mail },
 ];
 
-const projectIcons = [Network, Bot, ShieldCheck, Workflow, Boxes, ChartNoAxesCombined, PenLine];
+const projectIcons = [Network, Bot, ShieldCheck, Workflow, Boxes, ChartNoAxesCombined, PenLine, Sparkles];
 
 function CanvasPreview() {
   return (

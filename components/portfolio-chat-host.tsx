@@ -1,7 +1,13 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+
+const ChatRoot = dynamic(
+  () => import("@/features/portfolio-chat/client/ChatRoot").then(module => module.ChatRoot),
+  { ssr: false },
+);
 
 const DevChatRoot =
   process.env.NODE_ENV === "development"
@@ -26,7 +32,8 @@ const contextual = {
   draft: "How did Yordan build the projects in Selected work?",
 };
 
-export function PortfolioChatHost() {
+export function PortfolioChatHost({ endpoint }: { endpoint?: string }) {
+  const pathname = usePathname();
   const [workVisible, setWorkVisible] = useState(false);
   const [suppressed, setSuppressed] = useState(false);
 
@@ -38,7 +45,7 @@ export function PortfolioChatHost() {
     });
     observer.observe(work);
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const syncFocus = () => {
@@ -56,13 +63,14 @@ export function PortfolioChatHost() {
     };
   }, []);
 
-  return DevChatRoot ? (
-    <DevChatRoot
-      invitations={{
-        initial,
-        contextual: workVisible ? contextual : undefined,
-        suppressed,
-      }}
-    />
-  ) : null;
+  const invitations = {
+    initial,
+    contextual: workVisible ? contextual : undefined,
+    suppressed,
+  };
+  if (endpoint) {
+    if (pathname !== "/") return null;
+    return <ChatRoot endpoint={endpoint} page={{ kind: "home" }} invitations={invitations} />;
+  }
+  return DevChatRoot ? <DevChatRoot invitations={invitations} /> : null;
 }

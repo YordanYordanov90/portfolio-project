@@ -82,7 +82,7 @@ export type SendMessageParams = ChatRequest & {
 
 export type SendMessageFn = (params: SendMessageParams) => Promise<void>;
 
-/** Dev and test wiring only — not part of the public host contract. */
+/** Internal transport wiring supplied by the live or simulated root. */
 export type ChatWidgetMountProps = ChatWidgetProps & {
   sendMessage: SendMessageFn;
   simulated?: boolean;

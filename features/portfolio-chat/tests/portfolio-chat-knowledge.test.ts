@@ -2,7 +2,8 @@
 import { expect, it, vi } from "vitest";
 import articles from "@/articles/articles.json";
 import { PROJECTS, TECH_STACK } from "@/lib/constants";
-import { buildPortfolioKnowledge, portfolioKnowledge } from "@/lib/portfolio-chat/knowledge";
+import { ABOUT, SERVICES } from "@/lib/profile";
+import { articleTitles, buildPortfolioKnowledge, portfolioKnowledge } from "@/lib/portfolio-chat/knowledge";
 import { buildKnowledgeSnapshot, type KnowledgeInput } from "../server/knowledge";
 
 vi.mock("server-only", () => ({}));
@@ -15,7 +16,7 @@ const article = {
   notes: "PRIVATE",
 };
 const project = { title: "Sample App", summary: "Public summary", secret: "PRIVATE" };
-const input = { projects: [project], stack: ["React"], articles: [article] };
+const input = { about: ABOUT, services: SERVICES, projects: [project], stack: ["React"], articles: [article] };
 
 it("resolves only trusted article metadata and rebuilds from changed content", () => {
   const snapshot = buildPortfolioKnowledge(input);
@@ -67,7 +68,7 @@ it("rejects duplicate IDs, project slug collisions and duplicate article slugs",
 });
 
 it("maps the published collection without inferring case studies", () => {
-  expect(portfolioKnowledge.records).toHaveLength(PROJECTS.length + articles.length + 2);
+  expect(portfolioKnowledge.records).toHaveLength(PROJECTS.length + articles.length + 4);
   expect(portfolioKnowledge.byId("project:ghosty-ai")).toMatchObject({
     title: "Ghosty AI", text: PROJECTS.find(p => p.title === "Ghosty AI")?.summary,
     url: "https://yordanov.vercel.app/#projects",
@@ -93,4 +94,16 @@ it("keeps paragraph breaks inside immutable sections and rejects missing content
   expect(Object.isFrozen(record.sections[0])).toBe(true);
   expect(() => buildKnowledgeSnapshot([{ ...post, sections: [] }])).toThrow();
   expect(() => buildKnowledgeSnapshot([{ ...post, sections: [{ heading: "Intro", body: " " }] }])).toThrow();
+});
+
+it("shares the published profile and exposes only article route metadata", () => {
+  expect(portfolioKnowledge.byId("about")).toMatchObject({
+    url: "https://yordanov.vercel.app/#about",
+    text: [ABOUT.bio, ABOUT.location, ABOUT.process].join("\n"),
+  });
+  expect(portfolioKnowledge.byId("services")).toMatchObject({
+    url: "https://yordanov.vercel.app/#services",
+    text: SERVICES.map(service => service.title + " — " + service.description).join("\n"),
+  });
+  expect(articleTitles).toEqual(articles.map(({ id, title }) => ({ id, title })));
 });

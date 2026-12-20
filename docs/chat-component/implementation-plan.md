@@ -217,7 +217,7 @@ Use `/slow` for a long answer, `/interrupt` for a partial answer, `/offline` for
 
 **Step 7 review** · The [builder](../../features/portfolio-chat/server/knowledge.ts) and [server-only adapter](../../lib/portfolio-chat/knowledge.ts) produced 17 records in tests. Project citations use `/#projects` and the stack uses `/#stack`. Verified Ghosty AI’s summary and all seven articles against locally built HTML. All 57 chat tests, lint, TypeScript and the production build passed.
 
-The snapshot is assembled when the adapter loads. Step 12 still needs to connect the adapter, validate the snapshot during publication and extract the inline About and Services copy. See the [implementation details](step-7-public-knowledge-plan.md).
+The snapshot is assembled when the adapter loads. Step 12 connected the adapter, added validation to the publication build and extracted the About and Services copy. See the [implementation details](step-7-public-knowledge-plan.md).
 
 ### 8. Define the request and response contract
 
@@ -311,15 +311,22 @@ All 92 tests, lint, TypeScript and the production build passed. Tests measured s
 
 ### 12. Wire the server route and published data
 
-- [ ] Finish the step 7 data extraction. Compare homepage copy and links before and after. Keep the full snapshot server-only. Derive a small article ID/title list for route matching without bundling article bodies in the widget.
-- [ ] Add `app/api/chat/route.ts` with a thin POST export delegating to the protected handler. Supply the production snapshot, limits and provider there. Keep mock commands out of this route.
-- [ ] Use a server-controlled enable switch, proposed as `PORTFOLIO_CHAT_ENABLED`, default off. Gate both the handler and the layout mount. Document whether changing it requires redeployment. Hiding the button alone leaves a callable endpoint.
+- [x] Finish the step 7 data extraction. Compare homepage copy and links before and after. Keep the full snapshot server-only. Derive a small article ID/title list for route matching without bundling article bodies in the widget.
+- [x] Add `app/api/chat/route.ts` with a thin POST export delegating to the protected handler. Supply the production snapshot, limits and provider there. Keep mock commands out of this route.
+- [x] Use a server-controlled enable switch, named `PORTFOLIO_CHAT_ENABLED`, default off. Gate both the handler and the layout mount. Document whether changing it requires redeployment. Hiding the button alone leaves a callable endpoint.
 
 **Check** · With chat disabled, POST directly to the route and confirm no provider work occurs. With chat enabled in a controlled environment, replay the step 8 example and step 10 failures through the actual route.
 
+**Step 12 review** · [POST](../../app/api/chat/route.ts) and the homepage launcher in the shared layout use the same [server switch](../../lib/portfolio-chat/enabled.ts). Only `PORTFOLIO_CHAT_ENABLED=true` enables chat. Rebuild and redeploy after changing it because the layout is static. Keep the same value at build and runtime. The default production build returned 404 with an empty body on a direct POST and supplied no launcher endpoint to the browser.
+
+The [snapshot](../../lib/portfolio-chat/knowledge.ts) contains 19 published records including the shared About and Services copy. The publication build runs snapshot tests before compilation. Homepage text, all 29 links and stable anchors matched the previous production HTML. Article IDs and titles are ready for Step 13. The full snapshot stays on the server.
+
+The [route tests](../../features/portfolio-chat/tests/portfolio-chat-route.test.ts) exercise the real POST export with simulated external services, including the Step 8 article, disabled requests, validation errors, missing configuration, both quotas, timeouts, outages and interrupted output. No paid calls or production Redis writes were made. Verify Vercel ingress and deployed settings before release.
+
 ### 13. Mount one persistent widget
 
-- [ ] Remove the Phase 1 mount from `app/page.tsx` and replace the mock transport and simulated notice with the real transport and public notice. Extend `components/portfolio-chat-host.tsx` following [SiteChrome](../../components/site-chrome.tsx) for pathname access. Render it once alongside SiteChrome in the [server root layout](../../app/layout.tsx). Pass the small title list and endpoint `/api/chat`. Verify there is exactly one launcher on the homepage.
+- [x] Step 12 moved the homepage mount from `app/page.tsx` into the gated root layout and connected the real transport and public notice.
+- [ ] Extend `components/portfolio-chat-host.tsx` following [SiteChrome](../../components/site-chrome.tsx) for pathname access. Render it once alongside SiteChrome in the [server root layout](../../app/layout.tsx). Pass the small title list and endpoint `/api/chat`. Verify there is exactly one launcher on the homepage.
 - [ ] Map `/` to home, `/blog` to blog and a known [article ID](../../app/blog/%5Bid%5D/page.tsx) to article with its title. Exclude unknown articles and all other routes. Never key the widget by pathname. Keep routing out of the reusable client.
 - [ ] Update the page label and empty starters on navigation. Capture the page when Send is pressed. A response underway keeps its original context.
 

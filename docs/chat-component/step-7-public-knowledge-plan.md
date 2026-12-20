@@ -46,4 +46,4 @@ Use a deterministic title slug for projects because they currently lack IDs. Rej
 - [x] Compare Ghosty AI and the AI Spec Blueprint article with their rendered pages. Ghosty AI has no case study field value. Confirm the blog index contains no article bodies.
 - [x] Run `npm run test:chat`, `npm run lint`, `npx tsc --noEmit` and `npm run build`. Exercise the real adapter in verification even before a route imports it. A Next.js build alone may skip unused modules.
 - [x] Record the results in the main plan.
-- [ ] In Step 12, include snapshot validation in the publication build and wire the validated data into the protected handler. Keep full records out of client props and public files.
+- [x] In Step 12, include snapshot validation in the publication build and wire the validated data into the protected handler. Keep full records out of client props and public files.

@@ -15,7 +15,11 @@ Local implementation of [Step 10](implementation-plan.md#10-protect-the-handler-
 
 ## 10B · Shared service and production decisions
 
-Connect Redis and agree on host-provided identity, rate count and window, daily amount, currency and reset timezone. Confirm model pricing and token measurement before paid generation. Keep conversation content out of the store. A fake shared counter only verifies how the handler uses the interface.
+Implemented in [admission.ts](../../features/portfolio-chat/server/admission.ts). Use the server-only Upstash REST URL and writable token plus an independent random `CHAT_IDENTITY_SECRET` (32 bytes encoded as hex) shared across instances. Keep these out of client variables. Use a database with eviction disabled so counters cannot disappear early. Verify the [Vercel forwarding boundary](https://vercel.com/docs/headers/request-headers) on deployment. Only trust a single valid IP supplied through Vercel ingress. Missing configuration or an ambiguous identity must stop generation.
+
+Redis stores an HMAC-keyed rolling window of request IDs and timestamps for 60 seconds and a global integer micro-USD counter until midnight UTC. Each Lua operation uses Redis time. The five-request window precedes preparation. A successful daily reservation consumes 1,050 of 1,000,000 micro-USD through reset, with no refund or provider retry. The owner's separate $1 monthly key limit can interrupt service earlier.
+
+The opt-in test uses random namespaces, a two-second window, six-second UTC-aligned periods and synthetic generation. Run with `CHAT_REDIS_TEST=1 node --env-file=.env node_modules/vitest/vitest.mjs run portfolio-chat-admission`. Production parameters are checked separately without writing production keys.
 
 ## Acceptance checks
 

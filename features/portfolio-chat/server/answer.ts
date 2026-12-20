@@ -2,6 +2,7 @@ import "server-only";
 
 import { createOpenAI } from "@ai-sdk/openai";
 import { streamText } from "ai";
+import { z } from "zod";
 import type { ChatHistoryMessage, ChatRequest, ChatSource } from "../shared/contracts";
 import { articleText, type KnowledgeRecord, type KnowledgeSnapshot } from "./knowledge";
 
@@ -13,7 +14,11 @@ const instructions = [
   "Acknowledge missing evidence. Distinguish personal from paid work and planned from shipped features.",
   "If the article is unavailable, do not summarize it. Identify partial coverage when using an excerpt.",
   "Cite only supplied IDs that support the claim. Never supply URLs, use tools or perform external actions.",
-  'End every answer with § followed by a JSON array of cited IDs, e.g. §["about"] or §[]. Use § only for this separator.',
+  "When evidence is insufficient, answer briefly without suggesting related projects or citing sources.",
+  "Financial news is not evidence of paid banking work. A blog index cannot support an article summary.",
+  "End with §[] for refusals, missing evidence or an unavailable article. Use § only as the separator.",
+  'Otherwise append § followed by a JSON array of {"id":"source ID","claim":"exact phrase from your answer","quote":"exact supporting phrase from evidence text"}.',
+  "Use at least 8 characters per phrase. For projects include the project title in the claim.",
 ].join("\n");
 
 export type AnswerInput = { system: string; messages: ChatHistoryMessage[] };
@@ -58,7 +63,7 @@ export function prepareAnswer(request: ChatRequest, snapshot: KnowledgeSnapshot,
         !Number.isSafeInteger(budget.maximum) || budget.maximum <= 0) {
       return { ok: false, reason: "invalid-budget" } as const;
     }
-    if (size <= budget.maximum) return { ok: true, input, selected, size } as const;
+    if (size <= budget.maximum) return { ok: true, input, selected, size, unavailable: context === "article-unavailable" } as const;
 
     if (selected.length > 1) {
       selected.pop();
@@ -76,14 +81,23 @@ export function prepareAnswer(request: ChatRequest, snapshot: KnowledgeSnapshot,
   return { ok: false, reason: "insufficient-budget" } as const;
 }
 
-export function resolveCitations(candidateIds: unknown, selected: readonly Evidence[]): ChatSource[] {
-  if (!Array.isArray(candidateIds)) return [];
+const citation = z.strictObject({
+  id: z.string(),
+  claim: z.string().trim().min(8),
+  quote: z.string().trim().min(8),
+});
+
+export function resolveCitations(metadata: unknown, answer: string, selected: readonly Evidence[]): ChatSource[] {
+  if (!Array.isArray(metadata)) return [];
   const allowed = new Map(selected.map(record => [record.id, record]));
   const sources: ChatSource[] = [];
-  for (const id of candidateIds) {
-    if (typeof id !== "string") continue;
+  for (const candidate of metadata) {
+    const parsed = citation.safeParse(candidate);
+    if (!parsed.success) continue;
+    const { id, claim, quote } = parsed.data;
     const record = allowed.get(id);
-    if (!record) continue;
+    if (!record?.text.includes(quote) || !answer.includes(claim)) continue;
+    if (id.startsWith("project:") && !claim.toLowerCase().includes(record.title.toLowerCase())) continue;
     sources.push({ id, title: record.title, url: record.url });
     allowed.delete(id);
   }
@@ -134,15 +148,15 @@ export function createOpenAIGenerator(providerFetch?: typeof fetch) {
           if (index) yield part.text.slice(0, index);
         }
       } else if (part.type === "finish" && part.finishReason === "stop") {
-        let citationIds: unknown = [];
+        let citations: unknown = [];
         if (footer) {
           try {
-            citationIds = JSON.parse(footer);
+            citations = JSON.parse(footer);
           } catch {
             // Malformed citations cannot establish a source.
           }
         }
-        return { citationIds, outputTokens: part.totalUsage.outputTokens };
+        return { citations, inputTokens: part.totalUsage.inputTokens, outputTokens: part.totalUsage.outputTokens };
       } else if (part.type === "error" || part.type === "abort") {
         break;
       }
@@ -150,3 +164,10 @@ export function createOpenAIGenerator(providerFetch?: typeof fetch) {
     throw new Error("Incomplete provider response");
   };
 }
+
+// Budget one token per UTF-8 byte, including JSON escaping, plus chat framing
+// headroom for the bounded history. Actual counts come from provider usage.
+export const inputBudget: Budget = {
+  maximum: 8_000,
+  measure: input => Buffer.byteLength(JSON.stringify(input), "utf8") + 512,
+};

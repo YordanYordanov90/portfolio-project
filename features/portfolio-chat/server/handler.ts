@@ -8,7 +8,7 @@ import type { KnowledgeSnapshot } from "./knowledge";
 import { parseRequest } from "./parseRequest";
 import { reservationUnits, type Admission, type Pricing, type UsageStore } from "./usage";
 
-type Generation = AsyncGenerator<string, { citationIds: unknown; outputTokens?: number }>;
+type Generation = AsyncGenerator<string, { citations: unknown; inputTokens?: number; outputTokens?: number }>;
 type LogEntry = {
   requestId: string;
   status: number | "stream-error" | "cancelled" | "timeout";
@@ -66,7 +66,7 @@ export function createChatHandler(options: HandlerOptions) {
 
     async function closeGeneration(generation: Generation) {
       controller.abort();
-      await generation.return({ citationIds: [] });
+      await generation.return({ citations: [] });
     }
 
     function finish(status: LogEntry["status"], outputTokens?: number) {
@@ -114,7 +114,7 @@ export function createChatHandler(options: HandlerOptions) {
 
       const answer = prepareAnswer(parsed.data, options.snapshot, options.budget);
       if (!answer.ok) return fail(answer.reason === "insufficient-budget" ? 413 : 503);
-      inputTokens = answer.size;
+
       const units = reservationUnits(options.budget.maximum, options.pricing);
       signal.throwIfAborted();
       const exhausted = rejection(await waitFor(options.usage.reserveDaily(units, signal), signal));
@@ -135,18 +135,22 @@ export function createChatHandler(options: HandlerOptions) {
       const stream = new ReadableStream<UIMessageChunk>({
         async start(writer) {
           const id = "answer";
+          let text = first;
           try {
             writer.enqueue({ type: "text-start", id });
             writer.enqueue({ type: "text-delta", id, delta: first });
             while (true) {
               const part = await waitFor(generation.next(), signal);
               if (!part.done) {
+                text += part.value;
                 writer.enqueue({ type: "text-delta", id, delta: part.value });
                 continue;
               }
-              const { citationIds, outputTokens } = part.value;
+              const { citations, outputTokens, inputTokens: actual } = part.value;
+              if (actual !== undefined && Number.isSafeInteger(actual) && actual >= 0) inputTokens = actual;
+              const sources = answer.unavailable ? [] : resolveCitations(citations, text, answer.selected);
               writer.enqueue({ type: "text-end", id });
-              for (const { id: sourceId, title, url } of resolveCitations(citationIds, answer.selected)) {
+              for (const { id: sourceId, title, url } of sources) {
                 writer.enqueue({ type: "source-url", sourceId, title, url });
               }
               writer.enqueue({ type: "finish", finishReason: "stop" });

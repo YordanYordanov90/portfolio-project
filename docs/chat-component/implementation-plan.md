@@ -33,7 +33,7 @@ Use the [product brief](../product.md) and [site architecture](../architecture.m
 | Homepage review | The desktop board asks “How does this assistant work?” Use “What services does Yordan offer?” in production unless an approved public explanation is published. Never feed internal docs to the model to answer it. |
 | Before choosing new packages | [package.json](../../package.json) already includes Motion, Lucide, Zod and TypeScript. Vitest, jsdom, React Testing Library and the core AI SDK are installed. Run `npm run test:chat`. Check compatibility and agree on additions before installation. Use native controls where adequate. |
 | Before real calls | Choose the OpenAI model, input token budget, pricing assumptions and a small authorized test allowance. Confirm the privacy notice and which published fields may be sent. Fake tests can proceed independently. |
-| Before any public endpoint | Agree on shared rate and spend infrastructure, trusted request identity, rate window and count, daily amount, currency and reset time. The site currently has no such service. Shared counters store usage only. Keep chat disabled if these decisions or controls are missing. |
+| Before any public endpoint | Agree on shared rate and spend infrastructure, trusted request identity, rate window and count, daily amount, currency and reset time. Step 10B verifies the shared Upstash adapter. Shared counters store usage only. Keep chat disabled if these decisions or controls are missing. |
 
 ## A. Homepage widget
 
@@ -270,7 +270,7 @@ All 92 tests, lint, TypeScript and the production build passed. Tests measured s
 ### 10. Protect the handler before connecting a paid provider
 
 - [x] In `server/handler.ts` implement the path from bounded body read to validation, shared rate check, evidence selection, atomic budget reservation and only then generation. Test with a counting fake provider. Keep all limits on the server even when the browser applies them too.
-- [ ] Use the agreed trusted identity and shared infrastructure across instances. Reserve the conservative maximum cost of input plus 500 output tokens in one atomic check-and-increment. Include possible provider retries in the reservation or disable them. Never rely on a process-local map or browser storage.
+- [x] Use the agreed trusted identity and shared infrastructure across instances. Reserve the conservative maximum cost of input plus 500 output tokens in one atomic check-and-increment. Include possible provider retries in the reservation or disable them. Never rely on a process-local map or browser storage.
 - [x] Refuse requests if shared checks fail. Retain the reservation when final usage is uncertain. If reconciling actual costs, make settlement idempotent so duplicate completion events cannot return credit twice. Apply a 30-second timeout and propagate Stop, disconnect and timeout through the abort signal.
 - [x] Log only request ID, status, latency and token counts. Keep raw prompts, responses, secrets and provider error details out of logs and public errors.
 
@@ -288,7 +288,11 @@ All 92 tests, lint, TypeScript and the production build passed. Tests measured s
 
 **Step 10A.1 review** · The widget displays corrective guidance for 400 and 413 without offering to resend the unchanged request. The handler requests generator cleanup on early termination and isolates asynchronous logger failures. Regression coverage includes partial uploads, invalid admission results and pricing that distinguishes maximum from measured input. All 126 tests, lint, TypeScript and the production build passed. Verify upstream cancellation with the provider adapter in Step 11.
 
-**Step 10B pending** · Implement and verify shared Redis admission, trusted request identity, reset policy and production limits. Repeat the race and reset tests against Redis. See the [protected handler plan](step-10-protected-handler-plan.md). The public route remains disabled.
+**Step 10B verified** · [Upstash admission](../../features/portfolio-chat/server/admission.ts) uses a keyed digest of the Vercel visitor IP, five requests per rolling minute and $1 in reservations per UTC day. Each request reserves $0.00105. The separate monthly key limit still applies. See the [protected handler plan](step-10-protected-handler-plan.md) for deployment settings.
+
+**Local verification** · 137 offline tests, lint, TypeScript and production build passed. The opt-in Redis check was skipped by default and run separately. The public route remains disabled.
+
+**Shared-service verification** · On isolated Upstash keys five of six concurrent requests passed. Two handlers racing for one reservation returned 200 and 429 with one synthetic generation. Rate and budget admission reopened after accelerated expiry. The deployed IP header remains to be verified during integration.
 
 ### 11. Connect the SDK behind the tested boundaries
 
@@ -301,7 +305,7 @@ All 92 tests, lint, TypeScript and the production build passed. Tests measured s
 
 **Step 11 offline review** · AI SDK 7.1.14 and @ai-sdk/openai 4.0.141 share the same provider dependencies. The server uses Chat Completions with storage disabled and zero retries. A § separator keeps the trailing JSON citation IDs out of streamed text. The handler resolves IDs against selected evidence. The existing Step 8 transport passed simulated streaming, outage, truncation and disconnect tests including a late response. All 130 tests, lint, TypeScript and production build passed. No provider or key markers were found in browser assets with chat unmounted. Repeat the scan after mounting.
 
-**Private evaluation** · Six GPT-6 Luna requests completed within the approved allowance. Four passed automated checks and two need citation review. See [privacy and evaluation results](step-11-privacy-and-evaluation.md). Claim-level review, production input measurement and Step 10B remain open before public access.
+**Private evaluation** · Six GPT-6 Luna requests completed within the approved allowance. Four passed automated checks and two need citation review. See [privacy and evaluation results](step-11-privacy-and-evaluation.md). A subsequent offline revision requires an exact claim and supporting excerpt per citation and suppresses sources on unavailable articles. Input admission now uses a conservative UTF-8 byte budget plus framing headroom. Verify semantic support and the new citation format in a separately authorized evaluation before public access.
 
 ## C. Portfolio integration
 

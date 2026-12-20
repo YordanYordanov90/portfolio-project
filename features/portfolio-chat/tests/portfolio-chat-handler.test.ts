@@ -29,7 +29,8 @@ function fixture(overrides: Partial<HandlerOptions> = {}) {
   const generate = vi.fn<NonNullable<HandlerOptions["generate"]>>(async function* () {
     yield "private answer";
     yield " continued";
-    return { citationIds: ["invented", "about", "about"], outputTokens: 3 };
+    const citation = { id: "about", claim: "private answer", quote: "Public bio" };
+    return { citations: [citation, citation], inputTokens: 721, outputTokens: 3 };
   });
   const checkRate = vi.fn<UsageStore["checkRate"]>(async () => allowed);
   const reserveDaily = vi.fn<UsageStore["reserveDaily"]>(async () => allowed);
@@ -64,7 +65,7 @@ it("reserves the rounded ceiling and streams only resolved sources to the Step 8
   expect(params.onTextDelta.mock.calls).toEqual([["private answer"], [" continued"]]);
   expect(params.onSources.mock.calls).toEqual([[[source]]]);
   expect(log.mock.calls).toEqual([[{
-    status: 200, requestId: expect.any(String), latencyMs: expect.any(Number), inputTokens: 800, outputTokens: 3,
+    status: 200, requestId: expect.any(String), latencyMs: expect.any(Number), inputTokens: 721, outputTokens: 3,
   }]]);
   expect(JSON.stringify(log.mock.calls)).not.toContain("private");
 });
@@ -273,7 +274,7 @@ it.each([false, true])("closes the generator on disconnect with partial output =
         f.generate.mock.calls[0][1].signal.addEventListener("abort", () => resolve(), { once: true });
       });
       yield "late text";
-      return { citationIds: [] };
+      return { citations: [] };
     } finally {
       cleaned();
     }
@@ -332,7 +333,7 @@ function providerFixture(providerFetch: typeof fetch) {
 }
 
 function simulatedStream(reason: string) {
-  const events = ["Answer", ' here§["ab', 'out","invented"]', ""].map(content => {
+  const events = ["Answer", ' here§[{"id":"ab', 'out","claim":"Answer here","quote":"Public bio"}]', ""].map(content => {
     const delta = { content };
     const choices = [{ index: 0, delta, finish_reason: content ? null : reason }];
     return "data: " + JSON.stringify({ choices }) + "\n\n";
@@ -397,4 +398,20 @@ it("propagates a disconnect to provider fetch and ignores a late answer", async 
 
 it("reserves Luna input and output in micro-USD without cache discounts", () => {
   expect(reservationUnits(8_000, chatModel.pricing)).toBe(1_050);
+});
+
+it("suppresses even a matching blog index citation for an unavailable article", async () => {
+  const { handle } = fixture({
+    snapshot: buildKnowledgeSnapshot([{ ...source, id: "blog-index", kind: "blog-index", text: "Public blog index" }]),
+    generate: async function* () {
+      const claim = "Public blog index";
+      yield claim;
+      return { citations: [{ id: "blog-index", claim, quote: claim }] };
+    },
+  });
+  const page = { kind: "article", title: "Unknown", slug: "missing" };
+  const response = await handle(request(undefined, JSON.stringify({ ...body, page })));
+  const stream = await response.text();
+  expect(stream).toContain('"finish"');
+  expect(stream).not.toContain("source-url");
 });

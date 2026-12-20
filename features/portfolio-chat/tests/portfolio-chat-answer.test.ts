@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it, vi } from "vitest";
 import { portfolioKnowledge } from "@/lib/portfolio-chat/knowledge";
-import { prepareAnswer, resolveCitations } from "../server/answer";
+import { inputBudget, prepareAnswer, resolveCitations } from "../server/answer";
 import { buildKnowledgeSnapshot, type KnowledgeInput } from "../server/knowledge";
 import type { ChatRequest } from "../shared/contracts";
 
@@ -46,7 +46,9 @@ it("retains the named project under pressure without inferring an article", () =
   const maximum = prepared(home, only, budget).size;
   const tight = prepared(home, portfolioKnowledge, { measure, maximum });
   expect(tight.selected).toEqual([full.selected[0]]);
-  expect(resolveCitations(["project:pineforge", "project:ghosty-ai"], tight.selected))
+  const claim = "Ghosty AI supports collaborative design";
+  const quote = "teams map system designs";
+  expect(resolveCitations(["project:pineforge", "project:ghosty-ai"].map(id => ({ id, claim, quote })), claim, tight.selected))
     .toEqual([{ id: "project:ghosty-ai", title: "Ghosty AI", url: full.selected[0].url }]);
   expect(prepareAnswer(home, portfolioKnowledge, { measure, maximum: maximum - 1 }).ok).toBe(false);
 });
@@ -115,17 +117,40 @@ it("keeps instructions separate from injected text and the citation map private"
   expect(result.input.system).toBe(prepared(home, portfolioKnowledge, budget).input.system);
   expect(result.input.system).not.toContain(attack);
   expect(JSON.stringify(result.input)).not.toContain(post.url);
-  expect(resolveCitations([attack, { id: post.id, url: attack }], result.selected)).toEqual([]);
+  expect(resolveCitations([attack, { id: post.id, url: attack }], attack, result.selected)).toEqual([]);
 });
 
 it("resolves only selected IDs in first-use order and exposes no evidence text", () => {
   const { selected } = prepared(home, buildKnowledgeSnapshot([profile, services]), budget);
-  expect(resolveCitations("about", selected)).toEqual([]);
-  expect(resolveCitations(["services", "invented", null, "about", "services"], selected)).toEqual([
+  const answer = "QA background and web apps";
+  const about = { id: "about", claim: "QA background", quote: "QA background" };
+  const apps = { id: "services", claim: "and web apps", quote: "Web apps" };
+  expect(resolveCitations("about", answer, selected)).toEqual([]);
+  expect(resolveCitations([apps, { ...apps, id: "invented" }, null, about, apps], answer, selected)).toEqual([
     { id: services.id, title: services.title, url: services.url },
     { id: profile.id, title: profile.title, url: profile.url },
   ]);
-  // A real source can still fail review for the claim that Yordan delivered banking projects.
-  expect(resolveCitations(["about"], selected)).toHaveLength(1);
-  expect(selected[0].text).toBe("QA background");
+  expect(resolveCitations([about], "Paid banking work", selected)).toEqual([]);
+  expect(resolveCitations([{ ...about, quote: "Paid banking" }], answer, selected)).toEqual([]);
+});
+
+it("rejects a related financial project as support for a banking refusal", () => {
+  const { selected } = prepared(home, portfolioKnowledge, inputBudget);
+  const claim = "I have no evidence of paid banking work";
+  const id = "project:finerel";
+  const quote = "overnight financial news";
+  expect(selected.find(source => source.id === id)?.text).toContain(quote);
+  expect(resolveCitations([id, { id, claim, quote }], claim, selected)).toEqual([]);
+  expect(resolveCitations([{ id, claim: "Finerel delivered paid banking work", quote: "paid banking work" }],
+    "Finerel delivered paid banking work", selected)).toEqual([]);
+});
+
+it("budgets UTF-8 bytes for instructions, escaped messages and history with framing headroom", () => {
+  const result = prepared({ ...home, message: 'Обясни "Ghosty AI" 👋' }, portfolioKnowledge, inputBudget);
+  expect(result.size).toBe(Buffer.byteLength(JSON.stringify(result.input)) + 512);
+  expect(inputBudget.maximum).toBe(8000);
+  expect(prepareAnswer({ ...home, history: [
+    { role: "user", content: "я".repeat(1000) },
+    { role: "assistant", content: "界".repeat(5000) },
+  ] }, portfolioKnowledge, inputBudget)).toEqual({ ok: false, reason: "insufficient-budget" });
 });

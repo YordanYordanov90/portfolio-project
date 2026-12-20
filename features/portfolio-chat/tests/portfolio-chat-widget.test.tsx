@@ -143,7 +143,7 @@ describe("ChatWidget (simulated transport)", () => {
     await submit(user, command);
     const thread = within(screen.getByTestId("chat-thread"));
     expect(await thread.findByText(guidance)).toBeVisible();
-    expect(screen.getByRole("status")).toHaveTextContent(guidance);
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(guidance));
     expect(screen.getByText(command)).toBeInTheDocument();
   });
 

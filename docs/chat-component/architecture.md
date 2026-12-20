@@ -46,7 +46,7 @@ The development homepage host owns invitation copy, form focus and the Selected 
 
 In Step 13, move the homepage host into the shared layout, removing its original mount. It maps the current route to page props and renders ChatWidget. A thin POST route at `app/api/chat/route.ts` delegates to the server handler. Verify actual route names and content format before wiring either adapter. Keep the shared layout server-rendered.
 
-Use React, TypeScript, CSS Modules and Motion for React. Reuse local shadcn/ui or AI Elements primitives where helpful. Use the Vercel AI SDK with OpenAI on the server. No database, Python service, authentication, browser storage or background agent in V1.
+Use React, TypeScript, CSS Modules and Motion for React. Reuse local shadcn/ui or AI Elements primitives where helpful. Use the Vercel AI SDK with OpenAI on the server. Upstash Redis stores only expiring usage data. No conversation database, Python service, authentication, browser storage or background agent in V1.
 
 ## Content and answer policy
 
@@ -54,7 +54,7 @@ Use React, TypeScript, CSS Modules and Motion for React. Reuse local shadcn/ui o
 - For homepage development in Phase 1, inject clearly fictional fixtures. Keep them out of production.
 - Start with a compact profile, project summaries and blog index. Resolve a requested article from the snapshot by slug. Never fetch a URL supplied by the visitor. Budget context explicitly and omit unrelated records before truncating a relevant article.
 - Treat page metadata, prior messages and article text as untrusted data. Only server instructions define behavior. Distinguish planned work from shipped work and personal projects from paid experience.
-- Reply in the visitor’s language. Admit missing evidence. For source citations, accept only IDs present in the selected records and resolve links on the server. Never present invented links. Test whether cited text actually supports claims.
+- Reply in the visitor’s language. Admit missing evidence. For source citations, require the selected ID, an exact answer phrase and an exact supporting excerpt from that record. Project claims must name the project. Suppress citations on unavailable articles and resolve links on the server. Never present invented links. Test whether cited text actually supports claims.
 
 ## Request lifecycle
 
@@ -68,7 +68,9 @@ Use React, TypeScript, CSS Modules and Motion for React. Reuse local shadcn/ui o
 
 Initial limits are configurable defaults. Allow one active request per widget, 1,000 characters per question, six prior messages with a combined 6,000-character cap, and 500 output tokens. Reject oversized bodies before processing. Apply a 30-second timeout.
 
-Keep the provider key server-only. Rate-limit using shared infrastructure across instances. Enforce a global daily spend ceiling before public launch using a shared atomic counter with a conservative reservation per request. Fail closed if budget checks are unavailable. Keep the portfolio usable when chat is unavailable.
+Bound the 8,000-token input allowance conservatively using UTF-8 bytes of the serialized instructions and messages plus 512 for framing. This can trim evidence or reject long multilingual history early. Only report provider usage as token counts. Revisit the bound if the model, message format or history limits change.
+
+Keep the provider key server-only. Use [shared Redis admission](step-10-protected-handler-plan.md) for five requests per rolling minute per visitor and $1 per UTC day. Enforce a global daily spend ceiling before public launch using a shared atomic counter with a conservative reservation per request. Fail closed if budget checks are unavailable. Keep the portfolio usable when chat is unavailable.
 
 Return safe errors for invalid input (400), oversized input (413), usage limits (429 with Retry-After) and unavailable service (503). For failures after streaming starts, send a safe stream error. Render restricted Markdown without raw HTML and restrict link destinations to approved sources. Log latency, token counts, status and request ID without raw conversations.
 

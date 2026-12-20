@@ -5,17 +5,36 @@ const fields = z.object({
   id: z.string().trim().min(1),
   title: z.string().trim().min(1),
   url: z.url({ protocol: /^https$/ }),
-  text: z.string().trim().min(1),
 });
 
+const sectionSchema = z.object({
+  heading: z.string().trim().min(1),
+  body: z.string().trim().min(1),
+}).readonly();
+
+export function articleText(sections: readonly z.infer<typeof sectionSchema>[]) {
+  return sections.flatMap(({ heading, body }) => [heading, body]).join("\n\n");
+}
+
 const recordSchema = z.discriminatedUnion("kind", [
-  fields.extend({ kind: z.enum(["about", "services", "stack", "project", "blog-index"]) }),
-  fields.extend({ kind: z.literal("article"), slug: articleSlugSchema }),
-]);
+  fields.extend({
+    kind: z.enum(["about", "services", "stack", "project", "blog-index"]),
+    text: z.string().trim().min(1),
+  }),
+  fields.extend({
+    kind: z.literal("article"),
+    slug: articleSlugSchema,
+    sections: z.array(sectionSchema).min(1).readonly(),
+  }),
+]).transform(record => record.kind === "article"
+  ? { ...record, text: articleText(record.sections) }
+  : record);
 
+export type KnowledgeInput = z.input<typeof recordSchema>;
 export type KnowledgeRecord = Readonly<ChatSource & z.infer<typeof recordSchema>>;
+export type KnowledgeSnapshot = ReturnType<typeof buildKnowledgeSnapshot>;
 
-export function buildKnowledgeSnapshot(input: readonly KnowledgeRecord[]) {
+export function buildKnowledgeSnapshot(input: readonly KnowledgeInput[]) {
   const ids = new Map<string, KnowledgeRecord>();
   const articles = new Map<string, KnowledgeRecord>();
 

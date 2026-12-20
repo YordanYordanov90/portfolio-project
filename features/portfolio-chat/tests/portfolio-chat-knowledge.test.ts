@@ -3,7 +3,7 @@ import { expect, it, vi } from "vitest";
 import articles from "@/articles/articles.json";
 import { PROJECTS, TECH_STACK } from "@/lib/constants";
 import { buildPortfolioKnowledge, portfolioKnowledge } from "@/lib/portfolio-chat/knowledge";
-import { buildKnowledgeSnapshot, type KnowledgeRecord } from "../server/knowledge";
+import { buildKnowledgeSnapshot, type KnowledgeInput } from "../server/knowledge";
 
 vi.mock("server-only", () => ({}));
 
@@ -23,6 +23,7 @@ it("resolves only trusted article metadata and rebuilds from changed content", (
   const record = snapshot.articleBySlug(page.slug);
   expect(record).toEqual({
     kind: "article", id: "article:sample-post", slug: article.id,
+    sections: [{ heading: "First", body: "Public body" }],
     title: article.title, text: "First\n\nPublic body",
     url: "https://yordanov.vercel.app/blog/sample-post",
   });
@@ -33,7 +34,7 @@ it("resolves only trusted article metadata and rebuilds from changed content", (
   expect(snapshot.byId("blog-index")?.text).toBe("Published title — Design");
   const changed = { ...article, content: [{ ...article.content[0], heading: "Updated" }] };
   expect(buildPortfolioKnowledge({ ...input, articles: [changed] }).articleBySlug(article.id))
-    .toEqual({ ...record, text: "Updated\n\nPublic body" });
+    .toEqual({ ...record, sections: [{ heading: "Updated", body: "Public body" }], text: "Updated\n\nPublic body" });
 });
 
 const about = {
@@ -61,7 +62,7 @@ it.each(["../post", "%2e%2e", "a/b", "post?query", ""])("rejects unsafe slug %s"
 it("rejects duplicate IDs, project slug collisions and duplicate article slugs", () => {
   expect(() => buildKnowledgeSnapshot([about, about])).toThrow(/id/i);
   expect(() => buildPortfolioKnowledge({ ...input, projects: [project, { ...project, title: "Sample-App" }] })).toThrow(/id/i);
-  const post: KnowledgeRecord = { ...about, kind: "article", slug: "post" };
+  const post: KnowledgeInput = { ...about, kind: "article", slug: "post", sections: article.content };
   expect(() => buildKnowledgeSnapshot([post, { ...post, id: "other" }])).toThrow(/slug/i);
 });
 
@@ -77,4 +78,19 @@ it("maps the published collection without inferring case studies", () => {
       post.content.flatMap(section => [section.heading, section.body]).join("\n\n"),
     );
   }
+});
+
+it("keeps paragraph breaks inside immutable sections and rejects missing content", () => {
+  const post = {
+    ...about, kind: "article" as const, slug: "sample",
+    sections: [{ heading: "Intro", body: "One\n\nTwo", private: "PRIVATE" }],
+  };
+  const record = buildKnowledgeSnapshot([post]).articleBySlug("sample");
+  if (record?.kind !== "article") throw new Error("Missing article");
+  expect(record.text).toBe("Intro\n\nOne\n\nTwo");
+  expect(record.sections).toEqual([{ heading: "Intro", body: "One\n\nTwo" }]);
+  expect(Object.isFrozen(record.sections)).toBe(true);
+  expect(Object.isFrozen(record.sections[0])).toBe(true);
+  expect(() => buildKnowledgeSnapshot([{ ...post, sections: [] }])).toThrow();
+  expect(() => buildKnowledgeSnapshot([{ ...post, sections: [{ heading: "Intro", body: " " }] }])).toThrow();
 });

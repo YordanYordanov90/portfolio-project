@@ -1,7 +1,7 @@
 import "server-only";
 
 import articles from "@/articles/articles.json";
-import { buildKnowledgeSnapshot, type KnowledgeRecord } from "@/features/portfolio-chat/server/knowledge";
+import { buildKnowledgeSnapshot, type KnowledgeInput } from "@/features/portfolio-chat/server/knowledge";
 import { PROJECTS, TECH_STACK } from "@/lib/constants";
 import { SITE_ORIGIN } from "@/lib/site-origin";
 
@@ -17,7 +17,7 @@ type PublishedContent = {
 };
 
 export function buildPortfolioKnowledge({ projects, stack, articles }: PublishedContent) {
-  const records: KnowledgeRecord[] = projects.map(({ title, summary }) => ({
+  const records: KnowledgeInput[] = projects.map(({ title, summary }) => ({
     kind: "project",
     id: "project:" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
     title,
@@ -45,7 +45,7 @@ export function buildPortfolioKnowledge({ projects, stack, articles }: Published
       id: "article:" + id,
       slug: id,
       title,
-      text: content.flatMap(section => [section.heading, section.body]).join("\n\n"),
+      sections: content.map(({ heading, body }) => ({ heading, body })),
       url: SITE_ORIGIN + "/blog/" + id,
     });
   }

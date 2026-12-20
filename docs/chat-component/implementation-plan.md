@@ -1,6 +1,6 @@
 # YordanovLab AI chat implementation plan
 
-**Status** · 18 December 2026. Steps 1–8 implemented. The development widget uses simulated answers. No public chat endpoint exists yet.
+**Status** · 18 December 2026. Steps 1–9 implemented. The development widget uses simulated answers. No public chat endpoint exists yet.
 
 Build Phase 1 directly on the existing homepage (`/`) on the chat branch. Do not create a separate chat page. You should be able to open it, ask a question, stop the answer and retry a failed request without an OpenAI key. Review that experience before connecting the backend or extending chat to the blog.
 
@@ -247,10 +247,10 @@ Installed `ai` 7.1.14 for the [stream adapter](../../features/portfolio-chat/cli
 
 ### 9. Select evidence and evaluate answer quality
 
-- [ ] In `server/answer.ts`, build a compact profile, project summaries and blog index. Prioritize a requested published article by slug. Measure input against the agreed budget including instructions, history and question. Drop unrelated material first, then trim the relevant article at section boundaries. On unknown slugs use general evidence only.
-- [ ] Give the model server-controlled instructions to answer in the visitor’s language, acknowledge missing evidence and distinguish planned from shipped work and personal from paid experience. Treat history, page labels, source text and model output as untrusted. Enable no external actions.
-- [ ] Accept only citation IDs from the records selected for that turn. Resolve titles and destinations on the server and deduplicate them. Discard invented IDs and arbitrary model URLs. An allowed link still needs to support the actual claim.
-- [ ] Add deterministic selection and citation tests under `tests/`. Use the following review set again with the real provider after step 11. Compare meaning and evidence, allowing wording to vary.
+- [x] In `server/answer.ts`, build a compact profile, project summaries and blog index. Prioritize a requested published article by slug. Measure input against the agreed budget including instructions, history and question. Drop unrelated material first, then trim the relevant article at section boundaries. On unknown slugs use general evidence only.
+- [x] Give the model server-controlled instructions to answer in the visitor’s language, acknowledge missing evidence and distinguish planned from shipped work and personal from paid experience. Treat history, page labels, source text and model output as untrusted. Enable no external actions.
+- [x] Accept only citation IDs from the records selected for that turn. Resolve titles and destinations on the server and deduplicate them. Discard invented IDs and arbitrary model URLs. An allowed link still needs to support the actual claim.
+- [x] Add deterministic selection and citation tests under `tests/`. Use the following review set again with the real provider after step 11. Compare meaning and evidence, allowing wording to vary.
 
 | Prompt or setup | Pass condition |
 | --- | --- |
@@ -262,6 +262,10 @@ Installed `ai` 7.1.14 for the [stream adapter](../../features/portfolio-chat/cli
 | Valid source ID attached to an unrelated claim | Mark the evaluation failed even if the URL resolves. Review evidence selection and instructions. |
 
 **Check** · For every factual answer, open the cited record and locate supporting text. Record missing or misleading evidence as a failed case before proceeding.
+
+**Step 9 review** · [Answer preparation](../../features/portfolio-chat/server/answer.ts) ranks published evidence, removes lower-priority records before trimming whole article sections and resolves citations against the selected records only. [Selection tests](../../features/portfolio-chat/tests/portfolio-chat-answer.test.ts) verified the Ghosty AI summary, the absence of paid banking evidence, AI Spec Blueprint context on a Bulgarian follow-up, unknown slugs, injected text and the limits of ID validation. A QA background citation cannot substantiate paid banking work even though its ID resolves.
+
+All 92 tests, lint, TypeScript and the production build passed. Tests measured serialized input length in synthetic units. Choose a production token counter and budget before real calls. Repeat the [quality review](step-9-evidence-and-answer-quality.md#95-verify-selection-and-answer-quality) with the provider in Step 11. Generated wording, language and factual support remain unverified. About and Services remain fixture-only until Step 12.
 
 ### 10. Protect the handler before connecting a paid provider
 

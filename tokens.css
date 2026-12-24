@@ -1,5 +1,5 @@
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5
- * macrostructure: Narrative Workflow · tone: technical atmospheric · anchor hue: signal orange
+ * macrostructure: Narrative Workflow · tone: technical atmospheric · anchor hue: silver
  * theme: studied-DNA (source: https://ag-lac.vercel.app/) · nav: N9 · footer: Ft5
  */
 :root {
@@ -13,11 +13,12 @@
   --color-neutral: oklch(58% 0.012 55);
   --color-muted: oklch(75% 0.01 55);
   --color-ink: oklch(96% 0.008 55);
-  --color-accent: oklch(68% 0.22 42);
-  --color-accent-soft: oklch(22% 0.055 42);
-  --color-accent-ink: oklch(12% 0.018 42);
-  --color-focus: oklch(12% 0.018 42);
-  --color-focus-outer: oklch(96% 0.008 55);
+  --color-accent: #d6dfe6;
+  --color-glow: #78c7ff;
+  --color-accent-soft: color-mix(in srgb, var(--color-glow) 15%, var(--color-paper));
+  --color-accent-ink: #0b1115;
+  --color-focus: var(--color-glow);
+  --color-focus-outer: var(--color-accent-ink);
   --color-error: oklch(69% 0.19 25);
   --color-success: oklch(76% 0.13 150);
 
@@ -87,21 +88,18 @@
   --z-tooltip: 600;
 }
 
-/* Profile catalogue. Shared by the homepage and the comparison preview. */
+/* Shared homepage and blog surfaces. */
 [data-profile] {
   color-scheme: dark;
-  --color-paper: oklch(15% 0.004 52);
-  --color-card: oklch(21% 0.004 52);
-  --color-inset: oklch(17% 0.004 52);
-  --color-ink: oklch(97% 0.004 52);
-  --color-muted: oklch(75% 0.004 52);
-  --color-rule: oklch(30% 0.004 52);
-  --color-dot: oklch(33% 0.004 52);
-  --color-wire: oklch(60% 0.004 52);
-  --color-accent: oklch(74% 0.175 52);
-  --color-on-accent: oklch(16% 0.02 42);
-  --color-accent-end: oklch(69% 0.19 43);
-  --color-focus: var(--color-accent);
+  --color-paper: oklch(15% 0 0);
+  --color-card: oklch(21% 0 0);
+  --color-inset: oklch(17% 0 0);
+  --color-ink: oklch(97% 0 0);
+  --color-muted: oklch(75% 0 0);
+  --color-rule: oklch(30% 0 0);
+  --color-dot: oklch(33% 0 0);
+  --color-wire: oklch(60% 0 0);
+  --color-on-accent: var(--color-accent-ink);
   --color-shadow: oklch(0% 0 0 / 24%);
   --font-display: "Space Grotesk Variable", system-ui, sans-serif;
   --font-body: "Manrope Variable", system-ui, sans-serif;

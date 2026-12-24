@@ -1,12 +1,12 @@
 :root {
-  --shell: #191715;
-  --raised: #282522;
-  --line: #423C37;
-  --ink: #F8F5F1;
-  --muted: #BCB6AF;
-  --signal: #FF783E;
+  --shell: #191919;
+  --raised: #262728;
+  --line: #3B4044;
+  --ink: #F5F7F9;
+  --muted: #B5BDC4;
+  --signal: #D6DFE6;
   --day: #FFFDFA;
-  --charcoal: #24211F;
+  --charcoal: #202326;
   --chat-fontsize-15: 15px;
   --chat-container-380: 380px;
   --chat-spacing-8: 8px;

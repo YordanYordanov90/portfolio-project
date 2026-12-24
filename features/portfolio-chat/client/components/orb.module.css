@@ -1,7 +1,7 @@
 .orb {
-  --accent: var(--signal, #ff783e);
-  --fire: color-mix(in srgb, var(--accent) 80%, #ff4000);
-  --ember: color-mix(in srgb, var(--accent) 22%, #6b0928);
+  --accent: var(--signal, #d6dfe6);
+  --glow: var(--chat-glow, #78c7ff);
+  --ember: color-mix(in srgb, var(--accent) 35%, #07131d);
   position: relative;
   display: block;
   flex: none;
@@ -25,16 +25,16 @@
 .halo {
   inset: -40%;
   background: radial-gradient(circle closest-side,
-    color-mix(in srgb, var(--accent) 24%, transparent) 48%, transparent);
+    color-mix(in srgb, var(--glow) 30%, transparent) 48%, transparent);
 }
 
 .surface {
   inset: 0;
   background: conic-gradient(
-    var(--accent), var(--ember) 15%, var(--accent) 28%, #fffbd8 34%,
-    var(--fire) 43%, var(--ember) 61%, var(--accent) 77%, #fff1c1 84%, var(--accent)
+    var(--accent), var(--ember) 15%, var(--accent) 28%, white 34%,
+    var(--glow) 43%, var(--ember) 61%, var(--accent) 77%, white 84%, var(--accent)
   );
-  box-shadow: 0 0 .08em var(--fire), inset 0 0 .02em white;
+  box-shadow: 0 0 .08em var(--glow), inset 0 0 .02em white;
 }
 
 .surface::before {
@@ -48,8 +48,8 @@
 .surface::after {
   content: "";
   inset: 3% 5% 6% 3%;
-  background: radial-gradient(circle at 35% 36%, #09090e 45%, #221019 68%, var(--ember) 88%);
-  box-shadow: .02em .015em .035em #fff6b8, inset -.018em -.015em .04em var(--fire);
+  background: radial-gradient(circle at 35% 36%, #090b0d 45%, #111b24 68%, var(--ember) 88%);
+  box-shadow: .02em .015em .035em var(--accent), inset -.018em -.015em .04em var(--glow);
 }
 
 @keyframes spin {
@@ -57,7 +57,7 @@
 }
 
 @keyframes glow {
-  50% { filter: brightness(1.35) drop-shadow(0 0 .085em var(--accent)); }
+  50% { filter: brightness(1.35) drop-shadow(0 0 .085em var(--glow)); }
 }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {

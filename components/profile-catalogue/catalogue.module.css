@@ -1,4 +1,4 @@
-/* Hallmark · macrostructure: Catalogue · tone: modern-minimal · anchor hue: orange
+/* Hallmark · macrostructure: Catalogue · tone: modern-minimal · anchor hue: silver
  * theme: studied-DNA (source: https://adrien-ninet.com/?ref=yt) · studied: yes · DNA-source: url
  * N6 profile masthead · Ft2 · original canvas diagram · rhythm: unknown
  * observed: Inter Tight + ui-monospace · #f5f5f5 · #f66e00
@@ -58,7 +58,7 @@
 .page .role {
   display: block;
   margin-top: 5px;
-  color: #ffa567;
+  color: var(--color-accent);
   font: 500 .9rem/1.5 var(--font-code);
 }
 .page header nav { margin-top: 21px; font-size: .875rem; }
@@ -66,7 +66,7 @@
 .card p { color: var(--color-muted); margin-top: var(--space-xs); }
 .page header p { max-width: 46ch; margin-inline: auto; text-wrap: balance; }
 .card .label {
-  color: #ffad76;
+  color: var(--color-accent);
   font: 500 var(--text-sm)/1.4 var(--font-code);
   margin: 0 0 var(--space-sm);
   letter-spacing: normal;
@@ -112,7 +112,7 @@
   position: absolute;
   width: 100%;
   height: 100%;
-  stroke: #e09966;
+  stroke: var(--color-accent);
   stroke-width: 1.4;
   fill: none;
 }
@@ -130,8 +130,8 @@
   box-shadow: var(--shadow-key), inset 0 0 0 1px var(--color-rule);
 }
 .canvas span:nth-of-type(-n+2) { grid-row: 1 / 3; }
-.canvas span svg { color: #ff9a54; width: 1.25em; height: 1.25em; }
-.canvas span:nth-of-type(2) { box-shadow: var(--shadow-key), 0 0 0 2px var(--color-accent-end); }
+.canvas span svg { color: var(--color-accent); width: 1.25em; height: 1.25em; }
+.canvas span:nth-of-type(2) { box-shadow: var(--shadow-key), 0 0 0 2px var(--color-accent); }
 .canvas i {
   position: absolute;
   left: 54%;
@@ -159,7 +159,9 @@
   color: #fafafa;
   font: 650 1rem/1.3 var(--font-body);
   letter-spacing: -0.015em;
-  box-shadow: 0 7px 17px #0007;
+  --button-glow: 0 0 21px color-mix(in srgb, var(--color-glow) 25%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-glow) 48%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-glow) 9%, transparent), 0 7px 17px #0007;
   cursor: pointer;
 }
 .page :is(.action, :global(.btn-primary))::after {
@@ -178,7 +180,7 @@
     z-index: -1;
     width: 110px;
     height: 7px;
-    background: radial-gradient(ellipse closest-side, white, #ffb369 14%, var(--color-accent) 45%, transparent);
+    background: radial-gradient(ellipse closest-side, white, var(--color-glow) 42%, transparent);
     offset-path: inset(0 round 16px);
     offset-distance: 33%;
   }
@@ -187,13 +189,15 @@
   from { offset-distance: 33%; }
   to { offset-distance: 133%; }
 }
+.page .action:focus-visible svg { color: var(--color-glow); }
 .page :is(.action, :global(.btn-primary)):focus-visible {
-  box-shadow: 0 0 18px #ff852322, 0 7px 17px #0007;
+  box-shadow: var(--button-glow);
 }
 @media (hover: hover) and (pointer: fine) {
+  .page .action:hover svg { color: var(--color-glow); }
   .page :is(.action, :global(.btn-primary)):not(:disabled):hover {
     opacity: 1;
-    box-shadow: 0 0 18px #ff852322, 0 7px 17px #0007;
+    box-shadow: var(--button-glow);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -289,7 +293,7 @@
   justify-content: start;
   width: fit-content;
   max-width: 100%;
-  color: var(--color-focus);
+  color: var(--color-accent);
   font-size: var(--text-detail);
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -335,7 +339,7 @@
 .contactForm :global(.btn-primary) { width: 100%; }
 .contactForm :global(.btn-primary):disabled { opacity: 0.65; }
 .contactForm :global(.text-muted-foreground), .contactForm :global(.text-primary) { color: var(--color-muted); }
-.contactForm :global(.link-subtle) { display: inline; color: var(--color-focus); }
+.contactForm :global(.link-subtle) { display: inline; color: var(--color-accent); }
 .contactForm :is(input, textarea, button, a):focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;

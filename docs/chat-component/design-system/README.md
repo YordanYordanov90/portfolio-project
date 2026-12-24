@@ -2,7 +2,7 @@
 
 [Editable Paper file](https://app.paper.design/file/01MA1FH0XW9PBCTYAQT6XEK0Y3/Pa1) · [Four-page PDF](design-system.pdf) · [Widget behavior](../ui.md) · [Architecture](../architecture.md)
 
-This snapshot captures the portfolio design on 20 December 2026. Paper holds the editable layers. The PDF and PNGs use Paper MCP screenshots at 2×, capped at 1736 × 2000 for mobile. Use the measurements below for implementation. The PDF contains raster images without selectable text.
+The artwork in this snapshot captures the portfolio design on 20 December 2026. Paper holds the editable layers. The PDF and PNGs use Paper MCP screenshots at 2×, capped at 1736 × 2000 for mobile. Use the measurements below for implementation. The PDF contains raster images without selectable text.
 
 ## Artboards
 
@@ -15,9 +15,9 @@ This snapshot captures the portfolio design on 20 December 2026. Paper holds the
 
 ## Tokens
 
-[JSON](tokens.json) and [CSS](tokens.css) contain the same 13 Paper tokens. The JSON preserves each token’s name, type and value. The CSS uses Paper’s exported global `:root` selector. Scope these declarations to the widget in its CSS Module before using them in Next.js. The files are documentation and are not loaded by the application.
+[JSON](tokens.json) and [CSS](tokens.css) contain the same 13 widget tokens, updated for the silver palette. The historical artboards still show the original warm colors. The JSON preserves each token’s name, type and value. The CSS uses Paper’s exported global `:root` selector. Scope these declarations to the widget in its CSS Module before using them in Next.js. The files are documentation and are not loaded by the application.
 
-Use shell and raised for dark surfaces, line for dividers, ink and muted for text, and signal for the primary action. The portfolio widget is dark-only. The light artboard and day token remain in the original Paper snapshot for reference. Solar Eclipse uses a dark center and a warm rotating rim. Paper shows a static gradient and an editable speech bubble with a vector tail. The rim and tail colors are local styles.
+Use shell and raised for dark surfaces, line for dividers, ink and muted for text, and signal for the primary action. The portfolio widget is dark-only. The light artboard and day token remain in the original Paper snapshot for reference. Solar Eclipse uses a dark center and a rotating silver rim and ice-blue halo. Paper shows a static gradient and an editable speech bubble with a vector tail. The rim and tail colors are local styles.
 
 ## Layout and interaction
 

@@ -6,7 +6,7 @@ import s from "./catalogue.module.css";
 
 const Galaxy = dynamic(() => import("./galaxy/Galaxy"), { ssr: false });
 const motionQuery = "(prefers-reduced-motion: reduce)";
-const starColors = ["#ffffff", "#ffd3a6", "#b7bed7"];
+const starColors = ["#ffffff", "#d6dfe6", "#b7c5d0"];
 
 function subscribe(notify: () => void) {
   const media = window.matchMedia(motionQuery);

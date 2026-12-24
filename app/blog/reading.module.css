@@ -1,4 +1,4 @@
-/* Hallmark · macrostructure: Long Document · tone: modern-minimal · anchor hue: orange
+/* Hallmark · macrostructure: Long Document · tone: modern-minimal · anchor hue: silver
  * theme: studied-DNA (profile catalogue) · pre-emit critique: P5 H5 E4 S5 R5 V4 */
 .page {
   position: relative;
@@ -182,7 +182,7 @@
   font-size: clamp(1.0625rem, 2vw, 1.125rem);
   line-height: 1.75;
 }
-.backLink { color: var(--color-focus); }
+.backLink { color: var(--color-accent); }
 .related { margin-top: var(--space-sm); }
 .related a {
   display: flex;
@@ -211,9 +211,9 @@
   .prose section { padding-block: var(--space-lg); }
 }
 
-.label, .nav a:last-child svg { color: var(--color-focus); }
+.label, .nav a:last-child svg { color: var(--color-accent); }
 .contents ol { list-style: decimal; }
-.contents li::marker { color: var(--color-focus); }
+.contents li::marker { color: var(--color-accent); }
 
 .figures {
   display: grid;
@@ -258,7 +258,7 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  color: var(--color-focus);
+  color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 4px;
 }

@@ -1,13 +1,13 @@
 .widget {
   color-scheme: dark;
-  --shell: #191715;
-  --raised: #282522;
-  --line: #423c37;
-  --ink: #f8f5f1;
-  --muted: #bcb6af;
-  --signal: #ff783e;
+  --shell: #191919;
+  --raised: #262728;
+  --line: #3b4044;
+  --ink: #f5f7f9;
+  --muted: #b5bdc4;
+  --signal: #d6dfe6;
   --day: #fffdfa;
-  --charcoal: #24211f;
+  --charcoal: #202326;
   --chat-fontsize-15: 15px;
   --chat-container-380: 380px;
   --chat-spacing-4: 4px;
@@ -18,7 +18,8 @@
   --chat-spacing-32: 32px;
   --chat-radius-20: 20px;
 
-  --chat-link: #ff9a6a;
+  --chat-link: var(--signal);
+  --chat-glow: var(--color-glow, #78c7ff);
   --chat-focus-ring: var(--ink);
   --chat-on-signal: var(--charcoal);
 
@@ -90,7 +91,7 @@
   font-size: 14px;
   line-height: 20px;
   white-space: nowrap;
-  box-shadow: inset -10px 0 16px #ff783e0a, 0 6px 20px #0004;
+  box-shadow: inset -10px 0 16px color-mix(in srgb, var(--chat-glow) 4%, transparent), 0 6px 20px #0004;
 }
 
 .launcherLabel::after,
@@ -104,7 +105,7 @@
   border: solid var(--bubble-edge);
   border-width: 1px 1px 0 0;
   border-top-right-radius: 3px;
-  background: #2b2420;
+  background: var(--raised);
   transform: rotate(30deg) scaleX(1.35) rotate(45deg);
   clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
@@ -164,7 +165,7 @@
   }
 
   .launcher:is(:hover, :focus-visible) .launcherPrompt {
-    --bubble-edge: var(--signal);
+    --bubble-edge: var(--chat-glow);
   }
 
   .launcher:is(:hover, :focus-visible) [data-orb-surface] {
@@ -635,7 +636,7 @@
   .submitAction:enabled:hover {
     background-color: var(--signal);
     border-color: color-mix(in srgb, var(--signal), white 50%);
-    box-shadow: 0 2px 12px color-mix(in srgb, var(--signal) 30%, transparent);
+    box-shadow: 0 2px 12px color-mix(in srgb, var(--chat-glow) 24%, transparent);
   }
 }
 

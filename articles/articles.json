@@ -35,7 +35,7 @@
       {
         "section": "interaction",
         "heading": "Where would you put a chat button?",
-        "body": "On my homepage, Ghosty AI is the first project you see. I wanted to keep it that way. I tucked a small orange orb into the bottom corner and used CSS gradients to recreate the soft glow I liked in two React Bits demos. On desktop, you can open the chat and still see the project beside it. Opening the panel costs nothing in model calls. The first request goes out when you send a question.",
+        "body": "On my homepage, Ghosty AI is the first project you see. I wanted to keep it that way. I tucked a small silver orb with an ice-blue halo into the bottom corner and used CSS gradients to recreate the soft glow I liked in two React Bits demos. On desktop, you can open the chat and still see the project beside it. Opening the panel costs nothing in model calls. The first request goes out when you send a question.",
         "links": [
           {
             "label": "Orb",
@@ -54,14 +54,14 @@
       {
         "section": "tokens",
         "heading": "Keeping Paper and the code in sync",
-        "body": "One thing I wanted to avoid was having to reopen Paper to figure out which shade of orange I’d used. I asked Codex to save the design values alongside the code as JSON and CSS. Each color has a job. The chat sits on shell (#191715), your message gets a slightly lighter background called raised (#282522), and signal (#FF783E) draws your eye to Send. A test compares all 13 design tokens with the widget’s stylesheet so I can catch accidental changes.",
+        "body": "I wanted to be able to check the palette without reopening Paper. I asked Codex to save the design values alongside the code as JSON and CSS. Each color has a job. The chat sits on shell (#191919), your message gets a slightly lighter background called raised (#262728), and signal (#D6DFE6) draws your eye to Send. A test compares all 13 design tokens with the widget’s stylesheet so I can catch accidental changes.",
         "figures": [
           {
             "src": "/articles/assistant/paper-foundations.png",
             "width": 506,
             "height": 429,
-            "alt": "Paper palette, Avenir Next type scale, orb sizes, action states and spacing.",
-            "caption": "Original Paper foundations · The widget stylesheet keeps the portfolio’s dark palette."
+            "alt": "Silver chat palette, Avenir Next type scale, ice-blue orbs, action states and spacing.",
+            "caption": "Design study · Paper layout recreated with the current chat colors"
           }
         ]
       },
@@ -74,8 +74,8 @@
             "src": "/articles/assistant/paper-desktop.png",
             "width": 506,
             "height": 429,
-            "alt": "Original Paper starter questions and Ghosty AI answer.",
-            "caption": "Paper · Home and answer states"
+            "alt": "Desktop mockups with starter questions and a Ghosty AI answer.",
+            "caption": "Recreated Paper mockups · Home and answer states"
           },
           {
             "src": "/articles/assistant/desktop.png",
@@ -95,8 +95,8 @@
             "src": "/articles/assistant/paper-mobile.png",
             "width": 506,
             "height": 583,
-            "alt": "Paper examples of waiting and connection failure on an article.",
-            "caption": "Paper · Waiting and retry"
+            "alt": "Dark and light mobile mockups of waiting and connection failure on an article.",
+            "caption": "Recreated Paper mockups · Waiting and retry"
           },
           {
             "src": "/articles/assistant/article.png",
@@ -117,7 +117,7 @@
             "width": 390,
             "height": 844,
             "alt": "A failed request keeps the question Can you help? above a Retry button.",
-            "caption": "Earlier QA capture · Simulated connection failure"
+            "caption": "Local retest · Simulated connection failure"
           }
         ]
       },
@@ -206,7 +206,7 @@
             "width": 320,
             "height": 568,
             "alt": "Enlarged title collides with the New chat icon.",
-            "caption": "Before · 320 px, simulated 200% text"
+            "caption": "Earlier layout reproduced · 320 px, simulated 200% text"
           },
           {
             "src": "/articles/assistant/enlarged.png",

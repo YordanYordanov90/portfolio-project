@@ -9,8 +9,9 @@ This specification covers only the widget. See [architecture.md](architecture.md
 Use [React Bits Orb](https://reactbits.dev/backgrounds/orb) for the silhouette and [Plasma](https://reactbits.dev/backgrounds/plasma) for color blending. Recreate the effect with CSS. Both demos are visual references only.
 
 - Place a 52 × 52 px button 24 px from the bottom and right edges. On mobile use 16 px plus safe-area insets. Keep clear of the host’s existing controls.
-- Build Solar Eclipse with a dark radial center, rotating silver conic rim and low-opacity ice-blue halo. Derive the rim shades from the configured accent. Use a solid fallback for forced colors.
-- Give it the accessible name “Ask YordanovLab AI”. At 640 px and above, show “Ask AI” in a speech bubble with 17 px corners, 20 px to the left and 24 px above the orb centerline. Expand to the accessible name on hover or keyboard focus. Below 640 px show AI inside the orb instead. Hide the prompt and mark while open. Never open automatically or play audio.
+- Build Living Orb with a dark radial center, rotating silver conic rim and low-opacity ice-blue halo. Derive the rim shades from the configured accent. Use a solid fallback for forced colors.
+- Give it the accessible name “Ask YordanovLab AI”. At 640 px and above, show “Ask AI” in a speech bubble with 17 px corners, 20 px to the left and 24 px above the orb centerline. Expand to the accessible name on hover or keyboard focus. Below 640 px the face stays visible without a text overlay. Hide the prompt while open. Never open automatically or play audio.
+- The launcher’s eyes follow a fine pointer and smile on hover, focus or press. The face floats and blinks, and the orb springs back after a press. Both sizes show three dots while waiting and pulse while streaming. Keep the 24 px header gaze centered. Disable movement for reduced motion and forced colors.
 - Keep the launcher fixed while scrolling. Include the narrow gap between the bubble and orb in the hit area. Loading the page and opening the panel make no AI requests.
 
 ### Homepage invitations

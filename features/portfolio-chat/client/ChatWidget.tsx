@@ -105,6 +105,7 @@ export function ChatWidget({
         className={styles.launcher}
         aria-label="Ask YordanovLab AI"
         aria-expanded={open}
+        data-hovered={hovered && !open || undefined}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onFocus={(event) => setKeyboardFocus(event.currentTarget.matches(":focus-visible"))}
@@ -112,7 +113,6 @@ export function ChatWidget({
         onClick={() => togglePanel()}
       >
         <Orb size={52} status={conversation.latest?.status} />
-        {!open && <span className={styles.mobileMark} aria-hidden="true">AI</span>}
         {!invitation.visible && (
           <span
             className={styles.launcherPrompt}

@@ -4,12 +4,18 @@
  * observed: Inter Tight + ui-monospace · #f5f5f5 · #f66e00
  * pre-emit critique: P5 H4 E4 S5 R5 V4 */
 .page {
+  --page-max: 45rem;
+  --radius-card: 26px;
+  --color-paper: #080808;
+  --color-muted: #c3c3c3;
+  --glass-card-sheen: linear-gradient(135deg, #ffffff10, transparent 46%);
+  --color-rule: #ffffff21;
   color-scheme: dark;
   min-height: 100svh;
   background: var(--color-paper);
   color: var(--color-ink);
   font: 400 var(--text-body)/1.45 var(--font-body);
-  padding: clamp(24px, 5vw, 56px) var(--page-gutter) var(--space-lg);
+  padding: clamp(20px, 5vh, 60px) var(--page-gutter) var(--space-lg);
 }
 
 .stack {
@@ -34,21 +40,33 @@
 
 .page header { text-align: center; padding-bottom: 0; }
 .avatar {
+  box-shadow: 0 0 0 4px #181818, 0 0 0 5px #ffffff42, 0 0 46px #ffffff16;
   width: clamp(72px, 14vw, 88px);
   border-radius: 50%;
   margin: 4px auto var(--space-md);
-  box-shadow: 0 0 0 4px var(--color-card), 0 0 0 5px var(--color-rule);
 }
 
 .page h1, .page h2, .page strong {
   font: 600 var(--text-title)/1.2 var(--font-display);
   letter-spacing: -0.02em;
 }
-.page h1 { font-size: var(--text-name); }
+
+.page h1 {
+  font-size: clamp(1.7rem, 5vw, 2.45rem);
+  letter-spacing: -.05em;
+}
+.page .role {
+  display: block;
+  margin-top: 5px;
+  color: #ffa567;
+  font: 500 .9rem/1.5 var(--font-code);
+}
+.page header nav { margin-top: 21px; font-size: .875rem; }
+.page header nav svg { width: 17px; }
 .card p { color: var(--color-muted); margin-top: var(--space-xs); }
-.page header p { max-width: 33ch; margin-inline: auto; text-wrap: balance; }
+.page header p { max-width: 46ch; margin-inline: auto; text-wrap: balance; }
 .card .label {
-  color: var(--color-muted);
+  color: #ffad76;
   font: 500 var(--text-sm)/1.4 var(--font-code);
   margin: 0 0 var(--space-sm);
   letter-spacing: normal;
@@ -76,15 +94,17 @@
 .page nav a:focus-visible { outline-offset: -6px; border-radius: var(--radius-row); }
 
 .canvas {
+  height: clamp(170px, 32vw, 220px);
+  background:
+    radial-gradient(ellipse at center, #ffffff09, transparent 68%),
+    radial-gradient(#ffffff25 .85px, #101010 1px) center / 16px 16px;
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   justify-items: center;
   align-items: center;
   margin: var(--space-md) 0;
-  height: clamp(144px, 30vw, 176px);
   border-radius: var(--radius-row);
-  background: radial-gradient(var(--color-dot) 0.9px, var(--color-inset) 1px) center / 14px 14px;
   box-shadow: inset 0 0 0 1px var(--color-rule);
   font: 500 clamp(11px, 2.8vw, 14px)/1.2 var(--font-body);
 }
@@ -92,7 +112,7 @@
   position: absolute;
   width: 100%;
   height: 100%;
-  stroke: var(--color-wire);
+  stroke: #e09966;
   stroke-width: 1.4;
   fill: none;
 }
@@ -105,11 +125,12 @@
   min-width: 20%;
   padding: 10px 12px;
   border-radius: var(--radius-md);
-  background: var(--color-card);
+  background: #252525;
+  border: 1px solid #ffffff20;
   box-shadow: var(--shadow-key), inset 0 0 0 1px var(--color-rule);
 }
 .canvas span:nth-of-type(-n+2) { grid-row: 1 / 3; }
-.canvas span svg { width: 1.25em; height: 1.25em; }
+.canvas span svg { color: #ff9a54; width: 1.25em; height: 1.25em; }
 .canvas span:nth-of-type(2) { box-shadow: var(--shadow-key), 0 0 0 2px var(--color-accent-end); }
 .canvas i {
   position: absolute;
@@ -123,6 +144,8 @@
 }
 .canvas i svg { position: absolute; left: -16px; top: -19px; fill: var(--color-accent); stroke: var(--color-card); }
 .action {
+  flex: 1 1 220px;
+  padding-inline: 22px;
   height: 48px;
   background: linear-gradient(var(--color-accent),var(--color-accent-end));
   color: var(--color-on-accent);
@@ -132,13 +155,12 @@
 }
 .featuredActions {
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--space-sm);
+  flex-flow: row wrap;
+  align-items: center;
+  gap: var(--space-sm) 24px;
   margin-top: var(--space-md);
 }
 .featuredActions button.action {
-  width: 100%;
   border: none;
   cursor: pointer;
 }
@@ -192,7 +214,7 @@
 .page .skip:focus { transform: none; }
 .group, .projects, .entries { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
 .page .jumps {
-  margin: 0;
+  margin: -6px 0;
   padding: 0 var(--space-xs);
   justify-content: space-between;
   gap: var(--space-2xs);
@@ -286,7 +308,7 @@
 }
 
 /* The previous homepage applies large vertical padding to these anchor IDs. */
-.page :global(#projects), .page :global(#process), .page :global(#stack) { padding-block: 0; }
+.page :global(#projects) { padding-block: var(--space-inset); }
 .page :global(#process), .page :global(#stack) { padding-block: var(--space-md); }
 .page .action { color: var(--color-on-accent); }
 
@@ -318,6 +340,7 @@
 }
 
 .galaxyBackdrop {
+  filter: grayscale(1);
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -331,3 +354,31 @@
   background-position: 23px 41px, 91px 113px;
 }
 .stack { position: relative; z-index: 1; }
+
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 12%, #ffffff10, transparent 53%);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .page .card {
+    background-color: rgb(25 25 25 / 64%);
+    backdrop-filter: blur(22px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page .canvas i { animation: trace 8s ease-in-out infinite; }
+}
+@keyframes trace {
+  35% { transform: translate(-24px, 6px); }
+  70% { transform: translate(10px, -7px); }
+}
+@media (max-width: 580px) {
+  .page { --page-gutter: 12px; --space-inset: 16px; }
+  .page header nav a { flex-direction: column; font-size: .75rem; height: 66px; gap: 2px; }
+  .page .featuredActions { flex-direction: column; gap: 4px; align-items: stretch; }
+  .page .action { flex: none; }
+  .page .jumps a { font-size: .78rem; padding: 0; }
+}

@@ -3,7 +3,7 @@ import { LEARNING_STACK } from "@/lib/constants";
 export const IDENTITY = {
   name: "Yordan Yordanov",
   role: "Full-Stack & AI Engineer",
-  hero: "Full-stack & AI engineer building web apps, AI assistants and developer tools.",
+  hero: "I build web apps and AI tools with a QA engineer’s eye for edge cases.",
   contactPrompt:
     "Have an AI feature, web app or automation project in mind? Let's talk about what you're building.",
 } as const;

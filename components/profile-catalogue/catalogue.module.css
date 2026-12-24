@@ -143,15 +143,74 @@
   border-radius: 2px 10px 10px;
 }
 .canvas i svg { position: absolute; left: -16px; top: -19px; fill: var(--color-accent); stroke: var(--color-card); }
-.action {
-  flex: 1 1 220px;
+.action { flex: 1 1 220px; }
+.page .action svg { width: 19px; height: 19px; }
+
+/* The inner glass covers the moving light except along the silver rim. */
+.page :is(.action, :global(.btn-primary)) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 52px;
   padding-inline: 22px;
-  height: 48px;
-  background: linear-gradient(var(--color-accent),var(--color-accent-end));
-  color: var(--color-on-accent);
-  border-radius: var(--radius-control);
-  font-weight: 600;
-  box-shadow: var(--shadow-key), inset 0 -2px 0 var(--color-shadow);
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(165deg, #999, #464646 38%, #777);
+  color: #fafafa;
+  font: 650 1rem/1.3 var(--font-body);
+  letter-spacing: -0.015em;
+  box-shadow: 0 7px 17px #0007;
+  cursor: pointer;
+}
+.page :is(.action, :global(.btn-primary))::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1.5px;
+  border-radius: 15px;
+  background: linear-gradient(175deg, #383838, #191919 45%, #101010 85%, #202020);
+  box-shadow: inset 0 1px 1px #ffffff24;
+}
+@supports (offset-path: inset(0 round 16px)) {
+  .page :is(.action, :global(.btn-primary)):not(:disabled)::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 110px;
+    height: 7px;
+    background: radial-gradient(ellipse closest-side, white, #ffb369 14%, var(--color-accent) 45%, transparent);
+    offset-path: inset(0 round 16px);
+    offset-distance: 33%;
+  }
+}
+@keyframes orbit {
+  from { offset-distance: 33%; }
+  to { offset-distance: 133%; }
+}
+.page :is(.action, :global(.btn-primary)):focus-visible {
+  box-shadow: 0 0 18px #ff852322, 0 7px 17px #0007;
+}
+@media (hover: hover) and (pointer: fine) {
+  .page :is(.action, :global(.btn-primary)):not(:disabled):hover {
+    opacity: 1;
+    box-shadow: 0 0 18px #ff852322, 0 7px 17px #0007;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page :is(.action, :global(.btn-primary)):not(:disabled)::before {
+    animation: orbit 7s linear infinite;
+  }
+  .page :is(.action, :global(.btn-primary)):not(:disabled) {
+    transition: transform 180ms ease, box-shadow 200ms ease;
+  }
+  .page :is(.action, :global(.btn-primary)):not(:disabled):active {
+    transform: scale(.97);
+    filter: brightness(.85);
+  }
+  .page .action svg { transition: transform 180ms ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .page .action:hover svg { transform: translate(2px, -2px); }
+  }
 }
 .featuredActions {
   display: flex;
@@ -160,10 +219,7 @@
   gap: var(--space-sm) 24px;
   margin-top: var(--space-md);
 }
-.featuredActions button.action {
-  border: none;
-  cursor: pointer;
-}
+
 .stackGroupLabel {
   margin: var(--space-sm) 0 var(--space-xs);
   font: 600 var(--text-sm)/1.3 var(--font-display);
@@ -185,7 +241,6 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .page a:not(.action):hover, .row:hover strong { color: var(--color-focus); }
-  .action:hover svg { transform: translate(1px, -1px); }
 }
 .page a:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) {
@@ -277,19 +332,7 @@
 .contactForm :global(.contact-field)::placeholder { color: var(--color-muted); }
 .contactForm :global(.contact-field-help) { color: var(--color-muted); font-size: var(--text-sm); margin: 0; }
 .contactForm :global(.contact-field-help--error), .contactForm :global(.text-red-400) { color: var(--color-error); }
-.contactForm :global(.btn-primary) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  width: 100%;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: linear-gradient(var(--color-accent), var(--color-accent-end));
-  color: var(--color-on-accent);
-  font: 600 var(--text-body)/1.3 var(--font-body);
-  box-shadow: var(--shadow-key);
-}
+.contactForm :global(.btn-primary) { width: 100%; }
 .contactForm :global(.btn-primary):disabled { opacity: 0.65; }
 .contactForm :global(.text-muted-foreground), .contactForm :global(.text-primary) { color: var(--color-muted); }
 .contactForm :global(.link-subtle) { display: inline; color: var(--color-focus); }
@@ -310,7 +353,6 @@
 /* The previous homepage applies large vertical padding to these anchor IDs. */
 .page :global(#projects) { padding-block: var(--space-inset); }
 .page :global(#process), .page :global(#stack) { padding-block: var(--space-md); }
-.page .action { color: var(--color-on-accent); }
 
 .articleList { margin-top: var(--space-sm); }
 .page .articleLink {

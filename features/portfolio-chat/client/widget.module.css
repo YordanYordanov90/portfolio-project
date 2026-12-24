@@ -60,12 +60,6 @@
   border-radius: 50%;
   background: transparent;
   cursor: pointer;
-  transition: transform 150ms ease;
-}
-
-.launcher:hover,
-.launcher:focus-visible {
-  transform: scale(1.04);
 }
 
 .launcher:focus-visible {
@@ -118,14 +112,6 @@
   pointer-events: none;
 }
 
-.mobileMark {
-  position: absolute;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: .03em;
-}
-
 .launcherPrompt {
   display: none;
   opacity: 0;
@@ -135,8 +121,6 @@
 }
 
 @media (min-width: 640px) {
-  .mobileMark { display: none; }
-
   .launcherPrompt:not([hidden]) {
     display: block;
     opacity: 1;
@@ -653,15 +637,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .launcher {
-    transition: none;
-  }
-
-  .launcher:hover,
-  .launcher:focus-visible {
-    transform: none;
-  }
-
   .launcherLabel {
     transition: none;
   }
@@ -680,8 +655,13 @@
     transform: scale(0.97);
   }
 
-  .launcher:active {
-    transform: scale(0.94);
+  .launcher [data-orb-state] {
+    transition: scale 340ms cubic-bezier(.22, 1.65, .42, 1);
+  }
+
+  .launcher:active [data-orb-state] {
+    scale: .91;
+    transition-duration: 70ms;
   }
 }
 

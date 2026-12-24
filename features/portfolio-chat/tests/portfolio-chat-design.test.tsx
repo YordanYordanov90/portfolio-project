@@ -67,3 +67,14 @@ it("names the closed launcher independently of its decorative orb", () => {
   expect(launcher).toHaveAttribute("aria-expanded", "false");
   expect(launcher.firstElementChild).toHaveAttribute("aria-hidden", "true");
 });
+
+it.each([24, 52] as const)("shows thinking dots only while the %i px orb is waiting", (size) => {
+  const { container, rerender } = render(<Orb size={size} />);
+  expect(container.querySelector("[data-orb-eyes]")?.children).toHaveLength(2);
+  rerender(<Orb size={size} status="pending" />);
+  expect(container.querySelector("[data-orb-eyes]")).toBeNull();
+  expect(container.querySelector("[data-orb-dots]")?.children).toHaveLength(3);
+  rerender(<Orb size={size} status="streaming" />);
+  expect(container.querySelector("[data-orb-dots]")).toBeNull();
+  expect(container.querySelector("[data-orb-eyes]")?.children).toHaveLength(2);
+});

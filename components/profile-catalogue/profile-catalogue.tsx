@@ -26,8 +26,8 @@ import s from "./catalogue.module.css";
 const contacts = [
   { label: "GitHub", href: SOCIAL_LINKS.github, Icon: Github },
   { label: "LinkedIn", href: SOCIAL_LINKS.linkedin, Icon: Linkedin },
-  { label: "Résumé (PDF)", href: RESUME_PATH, Icon: FileText },
-  { label: "Email Yordan", href: `mailto:${CONTACT_EMAIL}`, Icon: Mail },
+  { label: "Résumé", description: "Résumé (PDF)", href: RESUME_PATH, Icon: FileText },
+  { label: "Email", description: "Email Yordan", href: `mailto:${CONTACT_EMAIL}`, Icon: Mail },
 ];
 
 const projectIcons: Record<string, typeof Network> = {
@@ -77,10 +77,14 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
         <header className={s.card}>
           <Image className={s.avatar} src={PROFILE_IMAGE} alt="" width={88} height={88} preload />
           <h1>{IDENTITY.name}</h1>
-          <p>{IDENTITY.role} — {IDENTITY.hero}</p>
+          <strong className={s.role}>{IDENTITY.role}</strong>
+          <p>{IDENTITY.hero}</p>
           <nav aria-label="Profiles and contact">
-            {contacts.map(({ href, label, Icon }) => (
-              <a key={href} href={href} aria-label={label} title={label}><Icon aria-hidden="true" /></a>
+            {contacts.map(({ href, label, description = label, Icon }) => (
+              <a key={href} href={href} aria-label={description} title={description}>
+                <Icon aria-hidden="true" />
+                <span>{label}</span>
+              </a>
             ))}
           </nav>
         </header>

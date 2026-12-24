@@ -1,4 +1,4 @@
-/* Hallmark · macrostructure: Marquee Hero · tone: technical glass · anchor hue: signal orange · studied: yes · DNA-source: url */
+/* Hallmark · macrostructure: Marquee Hero · tone: technical glass · anchor hue: silver · studied: yes · DNA-source: url */
 @import "tailwindcss";
 
 :root {
@@ -10,12 +10,8 @@
   --card-foreground: #f9fafb;
   --border: #343943;
   --border-strong: #5b6270;
-  --primary: #fc4c02;
-  --primary-foreground: #ffffff;
   --muted: #202228;
   --muted-foreground: #a8afbd;
-  --accent: #fc4c02;
-  --accent-foreground: #ffffff;
   --glass-surface: color-mix(in srgb, var(--background-raised) 72%, transparent);
   --glass-surface-strong: color-mix(in srgb, var(--background-raised) 88%, transparent);
   --glass-border: color-mix(in srgb, var(--foreground) 14%, transparent);

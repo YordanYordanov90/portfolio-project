@@ -16,7 +16,7 @@ const baseProps = {
 
 afterEach(cleanup);
 
-it("keeps all 13 Paper values scoped to the dark widget", () => {
+it("keeps all 13 widget values scoped to the dark widget", () => {
   const css = readFileSync("features/portfolio-chat/client/widget.module.css", "utf8");
   const block = css.match(/\.widget\s*\{([^}]+)\}/)?.[1];
   expect(block).toContain("color-scheme: dark");
@@ -26,6 +26,15 @@ it("keeps all 13 Paper values scoped to the dark widget", () => {
   for (const { name, value } of tokens) {
     expect(block?.toLowerCase()).toContain(`${name}: ${value.toLowerCase()};`);
   }
+});
+
+it("matches the portfolio accent and uses the shared glow for the orb", () => {
+  const palette = readFileSync("tokens.css", "utf8").toLowerCase();
+  const widget = readFileSync("features/portfolio-chat/client/widget.module.css", "utf8");
+  const signal = tokens.find(({ name }) => name === "--signal")?.value;
+  expect(palette).toContain(`--color-accent: ${String(signal).toLowerCase()};`);
+  expect(palette).toContain("--color-glow: #78c7ff;");
+  expect(widget).toContain("--chat-glow: var(--color-glow, #78c7ff)");
 });
 
 it.each([

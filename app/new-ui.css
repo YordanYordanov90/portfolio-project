@@ -1,8 +1,8 @@
 /* Hallmark · macrostructure: Narrative Workflow · H1 hero knobs: size=xl, alignment=centred, underlay=curved-line-field
- * genre: atmospheric · tone: technical austere · anchor hue: signal orange
+ * genre: atmospheric · tone: technical austere · anchor hue: silver
  * nav: N9 Edge-aligned minimal · footer: Ft5 Statement · enrichment: Tier A neutral line field
  * theme: studied-DNA (source: https://ag-lac.vercel.app/) · studied: yes · DNA-source: url + browser rhythm pass
- * source-fonts: Geist + Geist Mono · source-paper: near-black · retained-accent: signal orange
+ * source-fonts: Geist + Geist Mono · source-paper: near-black · retained-accent: silver
  * contrast: pass (40–41) · slop: pass (42–49) · mobile: pass (34, 49–57)
  */
 
@@ -330,7 +330,7 @@ h3 {
   color: var(--color-ink);
 }
 
-/* Hero · reference DNA with restrained orange */
+/* Hero · reference DNA with restrained silver */
 .hero-grid {
   position: relative;
   display: grid;

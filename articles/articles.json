@@ -35,7 +35,7 @@
       {
         "section": "interaction",
         "heading": "Where would you put a chat button?",
-        "body": "On my homepage, Ghosty AI is the first project you see. I wanted to keep it that way. I tucked a small silver orb with an ice-blue halo into the bottom corner and used CSS gradients to recreate the soft glow I liked in two React Bits demos. On desktop, you can open the chat and still see the project beside it. Opening the panel costs nothing in model calls. The first request goes out when you send a question.",
+        "body": "On my homepage, Ghosty AI is the first project you see. I wanted to keep it that way. I tucked the Living Orb into the bottom corner. Its eyes follow the pointer and smile on hover. I used CSS gradients to recreate the soft glow I liked in two React Bits demos. On desktop, you can open the chat and still see the project beside it. Opening the panel costs nothing in model calls. The first request goes out when you send a question.",
         "links": [
           {
             "label": "Orb",
@@ -58,10 +58,10 @@
         "figures": [
           {
             "src": "/articles/assistant/paper-foundations.png",
-            "width": 506,
-            "height": 429,
-            "alt": "Silver chat palette, Avenir Next type scale, ice-blue orbs, action states and spacing.",
-            "caption": "Design study · Paper layout recreated with the current chat colors"
+            "width": 1840,
+            "height": 1560,
+            "alt": "Silver chat palette, Avenir Next type scale, the Living Orb with bright eyes and an ice-blue halo, action states and spacing.",
+            "caption": "Paper · Living Orb, colors and type"
           }
         ]
       },
@@ -72,16 +72,16 @@
         "figures": [
           {
             "src": "/articles/assistant/paper-desktop.png",
-            "width": 506,
-            "height": 429,
+            "width": 1840,
+            "height": 1560,
             "alt": "Desktop mockups with starter questions and a Ghosty AI answer.",
-            "caption": "Recreated Paper mockups · Home and answer states"
+            "caption": "Paper · Home and answer states"
           },
           {
             "src": "/articles/assistant/desktop.png",
             "width": 1440,
             "height": 940,
-            "alt": "Desktop panel beside the homepage with the expanded privacy notice.",
+            "alt": "Desktop chat with the Living Orb’s eyes visible in the header and the launcher below the panel.",
             "caption": "Implementation · Desktop at 1440 px"
           }
         ]
@@ -93,10 +93,10 @@
         "figures": [
           {
             "src": "/articles/assistant/paper-mobile.png",
-            "width": 506,
-            "height": 583,
+            "width": 1736,
+            "height": 2000,
             "alt": "Dark and light mobile mockups of waiting and connection failure on an article.",
-            "caption": "Recreated Paper mockups · Waiting and retry"
+            "caption": "Paper · Waiting and retry"
           },
           {
             "src": "/articles/assistant/article.png",

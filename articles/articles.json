@@ -1,5 +1,47 @@
 [
   {
+    "id": "waveless-focus-timer",
+    "title": "Building Waveless for the moment you switch tabs",
+    "date": "2026-12-29",
+    "category": "Case study",
+    "author": "Yordan Yordanov",
+    "tags": [
+      "Web Audio API",
+      "WebGL2",
+      "React",
+      "TypeScript"
+    ],
+    "description": "How I built a browser-based ambient mixer that keeps track of a focus session while its particle animation takes a break.",
+    "content": [
+      {
+        "section": "session",
+        "heading": "A focus session starts in one tab",
+        "body": "You open Waveless, put on some light rain, set a 25-minute timer and switch to your editor. You might spend all of ten seconds looking at the app. I built Waveless around what happens in the other 24 minutes and 50 seconds."
+      },
+      {
+        "section": "timer",
+        "heading": "What should the timer say when you come back?",
+        "body": "Imagine leaving the tab with 18 minutes on the clock and coming back seven minutes later. You expect to see 11 minutes left. Browsers can slow down callbacks in background tabs, so a countdown that subtracts a second every time a callback runs can fall behind. In Waveless, I use each callback as a chance to check the time. The timer calculates how much time has elapsed from timestamps, so even a late update can show the right number."
+      },
+      {
+        "section": "audio",
+        "heading": "Fading out without losing the mix",
+        "body": "Say you’ve dialed the rain down until you can just hear it under a steady drone. When the session ends, I want both sounds to fade together and keep that balance for next time. I gave the session its own volume control in the Web Audio graph. The app can fade the whole mix by adjusting that one value while leaving the individual sliders alone."
+      },
+      {
+        "section": "visuals",
+        "heading": "When to stop drawing the wave",
+        "body": "The wave behind the timer is made of particles drawn with WebGL2. When the tab becomes hidden, I stop the rendering loop. When you return, I reset the animation’s frame timestamp so the wave doesn’t jump forward by seven minutes. That same gap in time matters to the countdown and means nothing to the wave."
+      },
+      {
+        "section": "try",
+        "heading": "Try Waveless",
+        "link": "https://www.waveless.dev/",
+        "body": "Choose Relax, open the mixer and adjust the rain and drone to taste. Start a session and switch to whatever you came here to work on. You can do it all in the browser without creating an account."
+      }
+    ]
+  },
+  {
     "id": "ai-portfolio-assistant",
     "title": "AI Portfolio Assistant",
     "date": "2026-12-20",

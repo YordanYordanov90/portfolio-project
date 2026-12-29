@@ -29,6 +29,7 @@ export const TECH_STACK = [
 
 /** Selected-work section order (excludes featured Ghosty and the assistant card). */
 export const CATALOGUE_WORK_ORDER = [
+  "waveless",
   "finerel",
   "pineforge",
   "ai-spec-blueprint",
@@ -81,6 +82,17 @@ export const PROJECTS = [
     imageAlt: "Portfolio homepage with the assistant open",
     link: "https://github.com/YordanYordanov90/portfolio-project",
     article: "/blog/ai-portfolio-assistant",
+  },
+  {
+    id: "waveless",
+    title: "Waveless",
+    status: "Live product",
+    summary: "Mix ambient sounds and set a focus timer right in your browser. No account needed.",
+    focus: "Web Audio and WebGL",
+    image: "/projects/waveless.jpg",
+    imageAlt: "Waveless logo above a wave of indigo particles",
+    link: "https://www.waveless.dev/",
+    article: "/blog/waveless-focus-timer",
   },
   {
     id: "finerel",

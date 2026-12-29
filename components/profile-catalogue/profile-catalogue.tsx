@@ -3,7 +3,7 @@ import Link from "next/link";
 import {
   ArrowUpRight, Bot, Boxes, ChartNoAxesCombined, Database, FileText,
   Github, Linkedin, Mail, MousePointer2, Network, PanelsTopLeft,
-  PenLine, Server, ShieldCheck, Sparkles, Workflow,
+  PenLine, Server, ShieldCheck, Sparkles, Waves, Workflow,
 } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import articles from "@/articles/articles.json";
@@ -31,6 +31,7 @@ const contacts = [
 ];
 
 const projectIcons: Record<string, typeof Network> = {
+  waveless: Waves,
   finerel: ChartNoAxesCombined,
   pineforge: PenLine,
   "ai-spec-blueprint": Boxes,

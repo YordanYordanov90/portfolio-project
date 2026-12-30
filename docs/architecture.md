@@ -13,7 +13,7 @@ The [portfolio](product.md) is a Next.js 16 App Router application using React 1
 | `/blog/[id]` | The [article page](../app/blog/%5Bid%5D/page.tsx) generates static parameters and metadata from article records. Unknown IDs call `notFound()`. |
 | `POST /api/chat` | [Chat route](../app/api/chat/route.ts) checks the server switch, then delegates to the protected handler with the published snapshot, Vercel identity, Upstash admission and OpenAI generation. |
 
-Tailwind CSS 4 and global styles support the site. CSS Modules scope the catalogue and blog styles. [GalaxyBackdrop](../components/profile-catalogue/galaxy-backdrop.tsx) loads the decorative animation only in the browser and skips it when reduced motion is requested.
+Tailwind CSS 4 and global styles support the site. CSS Modules scope the catalogue and blog styles. Both routes use open sections separated by thin rules. Shared colors and spacing are defined in the `[data-profile]` block of [tokens.css](../tokens.css). [GalaxyBackdrop](../components/profile-catalogue/galaxy-backdrop.tsx) renders floating dots behind both routes with a static fallback for reduced motion. Project previews use Next Image and existing project assets.
 
 ## Portfolio chat
 

@@ -37,14 +37,14 @@ export default function BlogPage() {
 
   return (
     <>
-      <header className={s.card}>
+      <header className={s.section}>
         <p className={s.label}>/ writing</p>
         <h1 className={s.title}>Blog</h1>
         <p className={s.intro}>Thoughts, technical deep dives, and ongoing research into modern software and security.</p>
       </header>
       <section className={s.postList} aria-label="Articles">
         {posts.map(post => (
-          <article className={s.card} key={post.id}>
+          <article className={s.section} key={post.id}>
             <p className={s.meta}><time dateTime={post.date}>{formatArticleDate(post.date)}</time> <span aria-hidden="true">·</span> {post.category}</p>
             <h2 className={s.postTitle}>
               <Link href={`/blog/${post.id}`}>{post.title} <ArrowUpRight aria-hidden="true" /></Link>

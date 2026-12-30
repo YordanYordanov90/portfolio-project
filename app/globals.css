@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #11100f;
+  --background: #080808;
   --background-raised: #18191d;
   --background-soft: #202228;
   --foreground: #f9fafb;

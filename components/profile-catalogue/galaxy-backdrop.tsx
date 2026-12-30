@@ -37,9 +37,9 @@ export function GalaxyBackdrop() {
           starSize={0.9}
           glowIntensity={0.25}
           twinkleIntensity={0.2}
-          starSpeed={0.3}
+          starSpeed={0.24}
           speed={0.55}
-          rotationSpeed={0.025}
+          rotationSpeed={0.02}
           dpr={1}
           intro={false}
           clickWarp={false}

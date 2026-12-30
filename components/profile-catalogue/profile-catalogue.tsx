@@ -1,10 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowUpRight, Bot, Boxes, ChartNoAxesCombined, Database, FileText,
-  Github, Linkedin, Mail, MousePointer2, Network, PanelsTopLeft,
-  PenLine, Server, ShieldCheck, Sparkles, Waves, Workflow,
-} from "lucide-react";
+import { ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import articles from "@/articles/articles.json";
 import { ABOUT, IDENTITY, SERVICES } from "@/lib/profile";
@@ -21,6 +17,7 @@ import {
 } from "@/lib/constants";
 import { GalaxyBackdrop } from "./galaxy-backdrop";
 import { OpenAssistantButton } from "./open-assistant-button";
+import { SectionNavigation } from "./section-navigation";
 import s from "./catalogue.module.css";
 
 const contacts = [
@@ -30,31 +27,27 @@ const contacts = [
   { label: "Email", description: "Email Yordan", href: `mailto:${CONTACT_EMAIL}`, Icon: Mail },
 ];
 
-const projectIcons: Record<string, typeof Network> = {
-  waveless: Waves,
-  finerel: ChartNoAxesCombined,
-  pineforge: PenLine,
-  "ai-spec-blueprint": Boxes,
-  "architectural-guardrails": ShieldCheck,
-  "gobot-packs": Workflow,
-  "website-audit-tool": PanelsTopLeft,
-  "levercast-ai": Sparkles,
-};
-
 const projectsById = Object.fromEntries(PROJECTS.map(project => [project.id, project]));
 
-function CanvasPreview() {
+function ProjectRow({ project, preview = false }: { project: PortfolioProject; preview?: boolean }) {
   return (
-    <div className={s.canvas} aria-hidden="true">
-      <svg viewBox="0 0 400 150" preserveAspectRatio="none">
-        <path d="M66 75H200 M200 75C278 75 228 36 334 36 M200 75C278 75 228 114 334 114" />
-      </svg>
-      <span><PanelsTopLeft />Web app</span>
-      <span><Server />API</span>
-      <span><Database />Data</span>
-      <span><Sparkles />AI</span>
-      <i><MousePointer2 />Yordan</i>
-    </div>
+    <article className={s.project}>
+      {preview && (
+        <Image className={s.thumbnail} src={project.image} alt="" width={500} height={300}
+          sizes="(min-width: 960px) 500px, (max-width: 580px) 90vw, 180px" />
+      )}
+      <div>
+        <a className={s.row} href={project.link}>
+          <span><strong>{project.title}</strong>{project.summary}</span>
+          <ArrowUpRight aria-hidden="true" />
+        </a>
+        {project.article && (
+          <Link className={s.caseLink} href={project.article}>
+            {project.title} case study <ArrowUpRight aria-hidden="true" />
+          </Link>
+        )}
+      </div>
+    </article>
   );
 }
 
@@ -75,42 +68,44 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
       <GalaxyBackdrop />
       <a href="#selected-work" className={s.skip}>Skip to selected work</a>
       <div className={s.stack}>
-        <header className={s.card}>
-          <Image className={s.avatar} src={PROFILE_IMAGE} alt="" width={88} height={88} preload />
+        <header id="profile-intro" className={s.section}>
+          <Image className={s.avatar} src={PROFILE_IMAGE} alt="" width={116} height={116} preload />
           <h1>{IDENTITY.name}</h1>
           <strong className={s.role}>{IDENTITY.role}</strong>
           <p>{IDENTITY.hero}</p>
-          <nav aria-label="Profiles and contact">
-            {contacts.map(({ href, label, description = label, Icon }) => (
-              <a key={href} href={href} aria-label={description} title={description}>
-                <Icon aria-hidden="true" />
-                <span>{label}</span>
-              </a>
-            ))}
-          </nav>
+          <div className={s.socialSlot}>
+            <nav aria-label="Profiles and contact">
+              {contacts.map(({ href, label, description = label, Icon }) => (
+                <a key={href} href={href} aria-label={description}>
+                  <Icon aria-hidden="true" />
+                  <span aria-hidden="true">{label}</span>
+                </a>
+              ))}
+            </nav>
+          </div>
         </header>
 
-        <nav className={s.jumps} aria-label="Portfolio sections">
-          <a href="#projects">Work</a>
-          <a href="#services">Services</a>
-          <a href="#about">About</a>
-          <Link href="/blog">Blog</Link>
-          <a href="#contact">Contact</a>
-        </nav>
+        <SectionNavigation />
 
         {ghosty && (
-          <section id="projects" className={s.card} aria-labelledby="featured-title">
-            <p className={s.label}>/ featured project</p>
+          <section id="projects" className={s.section} aria-labelledby="featured-title">
             <h2 id="featured-title">{ghosty.title}</h2>
             <p>{ghosty.summary}</p>
-            <CanvasPreview />
+            <figure className={s.preview}>
+              <Image src={ghosty.image} alt="Ghosty AI account creation screen" width={2422} height={1430}
+                sizes="(max-width: 720px) 94vw, 660px" />
+              <figcaption>
+                <strong>Edge case</strong> What if someone opens a shared URL without an invite?
+                Ghosty checks access on the server before it loads the canvas.
+              </figcaption>
+            </figure>
             <div className={s.featuredActions}>
               <a id="featured-primary-action" className={s.action} href={ghosty.link}>
                 Explore Ghosty AI <ArrowUpRight aria-hidden="true" />
               </a>
               {ghosty.article && (
                 <Link className={s.textLink} href={ghosty.article}>
-                  Read the case study <ArrowUpRight aria-hidden="true" />
+                  Ghosty AI case study <ArrowUpRight aria-hidden="true" />
                 </Link>
               )}
             </div>
@@ -118,15 +113,16 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
         )}
 
         {assistant && (
-          <section className={s.card} aria-labelledby="assistant-title">
-            <p className={s.label}>/ assistant</p>
+          <section className={s.section} aria-labelledby="assistant-title">
+            <Image className={s.assistantPreview} src={assistant.image} alt={assistant.imageAlt}
+              width={1440} height={940} sizes="540px" />
             <h2 id="assistant-title">{assistant.title}</h2>
             <p>{assistant.summary}</p>
             <div className={s.featuredActions}>
               <OpenAssistantButton enabled={chatEnabled} />
               {assistant.article && (
                 <Link className={s.textLink} href={assistant.article}>
-                  Read the case study <ArrowUpRight aria-hidden="true" />
+                  Assistant case study <ArrowUpRight aria-hidden="true" />
                 </Link>
               )}
               <a className={s.textLink} href={assistant.link}>
@@ -136,39 +132,22 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
           </section>
         )}
 
-        <section id="selected-work" className={s.card} aria-labelledby="work-title">
-          <h2 id="work-title" className={s.label}>/ selected work</h2>
-          <div className={s.projects}>
-            {selectedWork.map(project => {
-              const Icon = projectIcons[project.id] ?? Bot;
-              return (
-                <article key={project.id} className={s.project}>
-                  <a className={s.row} href={project.link}>
-                    <Icon aria-hidden="true" />
-                    <span><strong>{project.title}</strong>{project.summary}</span>
-                    <ArrowUpRight aria-hidden="true" />
-                  </a>
-                  {project.article && (
-                    <Link className={s.caseLink} href={project.article}>Read the case study <ArrowUpRight aria-hidden="true" /></Link>
-                  )}
-                  {project.story && (
-                    <details className={s.story}>
-                      <summary>Project details</summary>
-                      <dl>
-                        <div><dt>Challenge</dt><dd>{project.story.challenge}</dd></div>
-                        <div><dt>My role</dt><dd>{project.story.role}</dd></div>
-                        <div><dt>Outcome</dt><dd>{project.story.outcome}</dd></div>
-                      </dl>
-                    </details>
-                  )}
-                </article>
-              );
-            })}
-          </div>
+        <section id="selected-work" className={s.section} aria-labelledby="work-title">
+          <h2 id="work-title">Selected work</h2>
+          {selectedWork.slice(0, 3).map(project => (
+            <ProjectRow key={project.id} project={project} preview />
+          ))}
+          {selectedWork.length > 3 && (
+            <details className={s.more}>
+              <summary>More projects ({selectedWork.length - 3})</summary>
+              {selectedWork.slice(3).map(project => (
+                <ProjectRow key={project.id} project={project} />
+              ))}
+            </details>
+          )}
         </section>
 
-        <section id="services" className={s.card} aria-labelledby="services-title">
-          <p className={s.label}>/ services</p>
+        <section id="services" className={s.section} aria-labelledby="services-title">
           <h2 id="services-title">What I can help you build</h2>
           <div className={s.entries}>
             {SERVICES.map(service => (
@@ -178,12 +157,10 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
           <a className={s.textLink} href="#contact">Discuss a project <ArrowUpRight aria-hidden="true" /></a>
         </section>
 
-        <section id="about" className={s.card} aria-labelledby="about-title">
-          <p className={s.label}>/ about</p>
+        <section id="about" className={s.section} aria-labelledby="about-title">
           <h2 id="about-title">Hi, I’m Yordan</h2>
           <p>{ABOUT.intro}</p>
           <p>{ABOUT.appliedAi}</p>
-          <p>{ABOUT.learning}</p>
           <div className={s.entries}>
             <div id="process">
               <h3>How I work</h3>
@@ -209,8 +186,7 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
           </div>
         </section>
 
-        <section id="blog" className={s.card} aria-labelledby="blog-title">
-          <p className={s.label}>/ blog</p>
+        <section id="blog" className={s.section} aria-labelledby="blog-title">
           <h2 id="blog-title">Latest articles</h2>
           <div className={s.articleList}>
             {recentArticles.map(article => (
@@ -228,8 +204,7 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
           <Link className={s.textLink} href="/blog">View all articles <ArrowUpRight aria-hidden="true" /></Link>
         </section>
 
-        <section id="contact" className={s.card} aria-labelledby="contact-title">
-          <p className={s.label}>/ contact</p>
+        <section id="contact" className={s.section} aria-labelledby="contact-title">
           <h2 id="contact-title">Let’s talk about the work.</h2>
           <p>{IDENTITY.contactPrompt}</p>
           <a className={s.textLink} href={`mailto:${CONTACT_EMAIL}`}><Mail aria-hidden="true" />{CONTACT_EMAIL}</a>

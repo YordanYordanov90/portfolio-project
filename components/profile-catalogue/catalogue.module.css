@@ -43,7 +43,27 @@
   color: var(--color-muted);
   font: 500 .9rem/1.5 var(--font-code);
 }
-.page header nav { margin: var(--space-xs) 0 0 -12px; }
+.socialSlot {
+  margin: var(--space-xs) 0 0 -12px;
+  min-height: 44px;
+}
+.socialSlot a { position: relative; }
+.socialSlot span {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  visibility: hidden;
+  pointer-events: none;
+  padding: 5px 10px;
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  background: var(--color-card);
+  color: var(--color-ink);
+  font-size: .8125rem;
+  white-space: nowrap;
+}
+.socialSlot a:is(:hover, :focus-visible) span { visibility: visible; }
 .page header nav svg { width: 20px; }
 .section p { color: var(--color-muted); margin-top: var(--space-xs); }
 .page header p { max-width: 48ch; text-wrap: balance; }
@@ -167,6 +187,13 @@
 }
 .page .skip:focus { transform: none; }
 .page .jumps {
+  position: sticky;
+  top: max(12px, env(safe-area-inset-top));
+  z-index: 3;
+  justify-self: center;
+  align-self: start;
+  width: 100%;
+  max-width: var(--catalogue-max);
   margin: -6px 0;
   padding: 0 var(--space-xs);
   justify-content: space-between;
@@ -174,6 +201,42 @@
   border-top: 1px solid var(--color-rule);
   font-size: var(--text-detail);
   font-weight: 600;
+}
+.page .jumps[data-floating] {
+  max-width: 32rem;
+  border-radius: var(--radius-pill);
+  border-color: transparent;
+  background: rgb(18 18 18 / 88%);
+  box-shadow: inset 0 0 0 1px var(--action-rim), 0 6px 24px rgb(0 0 0 / 28%);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.page .jumps[data-floating] a {
+  border-radius: var(--radius-pill);
+  transition: var(--link-transition), background-color 200ms var(--ease-out);
+}
+.page .jumps a[aria-current="location"] {
+  color: var(--link-ink);
+  text-shadow: var(--link-glow);
+  background: color-mix(in srgb, var(--link-ink) 9%, transparent);
+  font-weight: 700;
+}
+.page .jumps[data-floating] a:is(:hover, :focus-visible) {
+  color: var(--link-ink);
+  background: var(--action-hover);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page .jumps {
+    transition: max-width 240ms var(--ease-out), border-radius 200ms var(--ease-out),
+      background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .page .jumps[data-floating] {
+    background: var(--color-card);
+    border-color: var(--color-muted);
+    backdrop-filter: none;
+  }
 }
 .page .jumps a { flex: 1; min-height: 48px; padding-inline: var(--space-xs); }
 
@@ -233,8 +296,12 @@
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
-.page :is([id="projects"], [id="services"], [id="about"], [id="process"], [id="stack"], [id="contact"]) {
-  scroll-margin-top: var(--space-md);
+.stack :is(section[id], [id="process"], [id="stack"], a, button, summary, input, textarea) {
+  scroll-margin-top: calc(80px + env(safe-area-inset-top));
+}
+/* Keep the intro offscreen when jumping to the first section. */
+.stack > section[id="projects"] {
+  scroll-margin-top: calc(56px + env(safe-area-inset-top));
 }
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::before, .page *::after { animation-duration: 0.01ms !important; }
@@ -265,7 +332,6 @@
   letter-spacing: -0.02em;
 }
 .page .articleList + .textLink { margin-top: var(--space-xs); }
-.page [id="blog"] { scroll-margin-top: var(--space-md); }
 @media (max-width: 440px) {
   .page .jumps { padding-inline: 0; gap: 0; }
   .page .jumps a { padding-inline: var(--space-2xs); }
@@ -387,4 +453,55 @@
   .articleList .articleLink:first-child { padding-top: 0; }
   .stack > [id="contact"] { grid-template-rows: auto auto auto 1fr; }
   .contactForm { grid-area: 1 / 2 / 5 / 3; margin: 0; padding: 0; border: 0; }
+}
+
+
+/* Preserve the intro height when the links leave normal flow. */
+@media (width > 1280px) and (min-height: 320px) {
+  .stack:has(> .jumps[data-floating]) .socialSlot nav {
+    position: fixed;
+    z-index: 3;
+    top: 50%;
+    left: clamp(26px, (100vw - var(--catalogue-max)) / 4 - 22px, 62px);
+    translate: 0 -50%;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+  .stack:has(> .jumps[data-floating]) .socialSlot span {
+    top: 50%;
+    left: calc(100% + 16px);
+    translate: 0 -50%;
+  }
+  .page .socialSlot a:is(:hover, :focus-visible) {
+    color: var(--link-ink);
+  }
+  .socialSlot a:is(:hover, :focus-visible) svg {
+    filter: drop-shadow(0 0 6px rgb(125 200 255 / 55%));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stack:has(> .jumps[data-floating]) .socialSlot nav {
+      animation: slideIn 300ms var(--ease-out);
+    }
+    .stack:has(> .jumps[data-floating]) .socialSlot a {
+      animation-name: slideIn;
+      animation-duration: 230ms;
+      animation-timing-function: var(--ease-out);
+      animation-fill-mode: backwards;
+    }
+    .socialSlot a:nth-child(2) { animation-delay: 40ms; }
+    .socialSlot a:nth-child(3) { animation-delay: 80ms; }
+    .socialSlot a:nth-child(4) { animation-delay: 120ms; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .stack:has(> .jumps[data-floating]) .socialSlot svg {
+      transition: translate 180ms var(--ease-out), filter 180ms var(--ease-out);
+    }
+    .stack:has(> .jumps[data-floating]) .socialSlot a:hover svg {
+      translate: 2px 0;
+    }
+  }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
 }

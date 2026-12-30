@@ -22,7 +22,7 @@ From 960px, the homepage expands to a maximum of 70rem. Ghosty AI and the assist
 
 ## Interaction checks
 
-- Follow Work, Services, Blog and Contact from the introduction. Check keyboard focus on the skip link and project links.
+- Follow Work, Services, Blog and Contact from the introduction. Scroll past the introduction and check that the same links stay pinned in a compact bar in both scroll directions. Check the ice-blue highlight as you pass Work (including the assistant and selected projects), Services and About, Latest articles and Contact. Blog opens the full index. On screens wider than 1280px and at least 320px tall, the four profile links also appear as standalone icons stacked in the left margin. Check the labels with hover and keyboard focus. Return to the top to restore both horizontal rows. Check keyboard focus on the skip link and project links.
 - Open the assistant from its section when enabled. On desktop and mobile, check that the floating launcher stays visible from the top of the page through the footer.
 - Expand More projects and check each project and its published case study.
 - After services and About, check the three newest articles, the blog index and a case study. Verify the direct email fallback without submitting the form.

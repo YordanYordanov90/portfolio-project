@@ -17,6 +17,7 @@ import {
 } from "@/lib/constants";
 import { GalaxyBackdrop } from "./galaxy-backdrop";
 import { OpenAssistantButton } from "./open-assistant-button";
+import { SectionNavigation } from "./section-navigation";
 import s from "./catalogue.module.css";
 
 const contacts = [
@@ -67,26 +68,24 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
       <GalaxyBackdrop />
       <a href="#selected-work" className={s.skip}>Skip to selected work</a>
       <div className={s.stack}>
-        <header className={s.section}>
+        <header id="profile-intro" className={s.section}>
           <Image className={s.avatar} src={PROFILE_IMAGE} alt="" width={116} height={116} preload />
           <h1>{IDENTITY.name}</h1>
           <strong className={s.role}>{IDENTITY.role}</strong>
           <p>{IDENTITY.hero}</p>
-          <nav aria-label="Profiles and contact">
-            {contacts.map(({ href, label, description = label, Icon }) => (
-              <a key={href} href={href} aria-label={description} title={description}>
-                <Icon aria-hidden="true" />
-              </a>
-            ))}
-          </nav>
+          <div className={s.socialSlot}>
+            <nav aria-label="Profiles and contact">
+              {contacts.map(({ href, label, description = label, Icon }) => (
+                <a key={href} href={href} aria-label={description}>
+                  <Icon aria-hidden="true" />
+                  <span aria-hidden="true">{label}</span>
+                </a>
+              ))}
+            </nav>
+          </div>
         </header>
 
-        <nav className={s.jumps} aria-label="Portfolio sections">
-          <a href="#projects">Work</a>
-          <a href="#services">Services</a>
-          <Link href="/blog">Blog</Link>
-          <a href="#contact">Contact</a>
-        </nav>
+        <SectionNavigation />
 
         {ghosty && (
           <section id="projects" className={s.section} aria-labelledby="featured-title">

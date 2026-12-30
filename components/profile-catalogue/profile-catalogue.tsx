@@ -32,7 +32,8 @@ function ProjectRow({ project, preview = false }: { project: PortfolioProject; p
   return (
     <article className={s.project}>
       {preview && (
-        <Image className={s.thumbnail} src={project.image} alt="" width={300} height={180} />
+        <Image className={s.thumbnail} src={project.image} alt="" width={500} height={300}
+          sizes="(min-width: 960px) 500px, (max-width: 580px) 90vw, 180px" />
       )}
       <div>
         <a className={s.row} href={project.link}>
@@ -67,7 +68,7 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
       <a href="#selected-work" className={s.skip}>Skip to selected work</a>
       <div className={s.stack}>
         <header className={s.section}>
-          <Image className={s.avatar} src={PROFILE_IMAGE} alt="" width={96} height={96} preload />
+          <Image className={s.avatar} src={PROFILE_IMAGE} alt="" width={116} height={116} preload />
           <h1>{IDENTITY.name}</h1>
           <strong className={s.role}>{IDENTITY.role}</strong>
           <p>{IDENTITY.hero}</p>
@@ -114,6 +115,8 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
 
         {assistant && (
           <section className={s.section} aria-labelledby="assistant-title">
+            <Image className={s.assistantPreview} src={assistant.image} alt={assistant.imageAlt}
+              width={1440} height={940} sizes="540px" />
             <h2 id="assistant-title">{assistant.title}</h2>
             <p>{assistant.summary}</p>
             <div className={s.featuredActions}>

@@ -157,6 +157,23 @@
   }
 }
 
+/* Keep the idle prompt inside the wide homepage's side gutter. */
+@media (960px <= width < 1500px) {
+  body:has([id="selected-work"]) .launcherPrompt {
+    top: auto;
+    bottom: calc(100% + 14px);
+    right: -12px;
+    transform: none;
+  }
+
+  body:has([id="selected-work"]) .launcherPrompt::before { inset: 100% 0 -16px; }
+  body:has([id="selected-work"]) .launcherPrompt::after {
+    right: 32px;
+    bottom: -6px;
+    transform: rotate(135deg);
+  }
+}
+
 @media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
   .launcherPrompt {
     transition: opacity 160ms ease, scale 200ms ease, translate 200ms ease,

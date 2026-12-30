@@ -14,9 +14,11 @@ These Chromium captures use reduced motion, which replaces the floating dots wit
 
 ## Visual decisions
 
-The narrow column and four profile links draw on [Adrien Ninet’s portfolio](https://adrien-ninet.com/). The left-aligned introduction pairs a portrait with four icon links above the section navigation. Primary buttons fit their labels and use a thin silver highlight that circles the edge every 11 seconds unless reduced motion is enabled. Its sign-up screenshot pairs with an access-control question drawn from the published case study. Keep the distinction between actual product screens and brand artwork when updating previews.
+The mobile column and four profile links draw on [Adrien Ninet’s portfolio](https://adrien-ninet.com/). The left-aligned introduction pairs a portrait with four icon links above the section navigation. Primary buttons fit their labels and use a thin silver highlight that circles the edge every 11 seconds unless reduced motion is enabled. The Ghosty AI sign-up screenshot pairs with an access-control question drawn from the published case study. Keep the distinction between actual product screens and brand artwork when updating previews.
 
-The shared [profile tokens](../../tokens.css) set a 45rem column, a black background, thin section dividers, silver buttons and ice-blue text links. Space Grotesk sets headings, Manrope handles body text and IBM Plex Mono marks the role and technical notes. The [catalogue](../../components/profile-catalogue/profile-catalogue.tsx) takes preview order and media from [project data](../../lib/constants.ts).
+The shared [profile tokens](../../tokens.css) set a 45rem reading column, a black background, thin section dividers, silver buttons and ice-blue text links. Space Grotesk sets headings, Manrope handles body text and IBM Plex Mono marks the role and technical notes. The [catalogue](../../components/profile-catalogue/profile-catalogue.tsx) takes preview order and media from [project data](../../lib/constants.ts).
+
+From 960px, the homepage expands to a maximum of 70rem. Ghosty AI and the assistant pair text with images on opposite sides. The first three project previews alternate sides. Services and About share a row, followed by split layouts for writing and contact. Below 960px the original single column remains, without the assistant screenshot. Blog pages keep their reading width.
 
 ## Interaction checks
 

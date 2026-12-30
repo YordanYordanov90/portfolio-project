@@ -13,7 +13,7 @@ import { SOCIAL_LINKS } from "@/lib/constants";
 import { SITE_ORIGIN } from "@/lib/site-origin";
 
 export const viewport: Viewport = {
-  themeColor: "#11100f",
+  themeColor: "#080808",
 };
 
 const personJsonLd = {

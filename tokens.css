@@ -1,9 +1,5 @@
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5
- * macrostructure: Narrative Workflow · tone: technical atmospheric · anchor hue: silver
- * theme: studied-DNA (source: https://ag-lac.vercel.app/) · nav: N9 · footer: Ft5
- */
 :root {
-  --color-paper: oklch(11% 0.012 55);
+  --color-paper: #080808;
   --color-paper-2: oklch(14% 0.014 55);
   --color-paper-3: oklch(18% 0.016 55);
   --color-elevated: oklch(21% 0.018 55);
@@ -91,16 +87,21 @@
 /* Shared homepage and blog surfaces. */
 [data-profile] {
   color-scheme: dark;
-  --color-paper: oklch(15% 0 0);
   --color-card: oklch(21% 0 0);
   --color-inset: oklch(17% 0 0);
   --color-ink: oklch(97% 0 0);
-  --color-muted: oklch(75% 0 0);
-  --color-rule: oklch(30% 0 0);
+  --color-muted: #c3c3c3;
+  --color-rule: #ffffff21;
   --color-dot: oklch(33% 0 0);
   --color-wire: oklch(60% 0 0);
-  --color-on-accent: var(--color-accent-ink);
-  --color-shadow: oklch(0% 0 0 / 24%);
+  --link-ink: #a8d8ff;
+  --link-hover: #d0ebff;
+  --link-glow: 0 0 12px rgb(125 200 255 / 48%);
+  --link-transition: color 200ms var(--ease-out), text-shadow 200ms var(--ease-out);
+  --action-fill: rgb(255 255 255 / 4%);
+  --action-hover: rgb(255 255 255 / 9%);
+  --action-rim: rgb(255 255 255 / 18%);
+  --action-light: rgb(225 239 255 / 68%);
   --font-display: "Space Grotesk Variable", system-ui, sans-serif;
   --font-body: "Manrope Variable", system-ui, sans-serif;
   --font-code: "IBM Plex Mono", ui-monospace, monospace;
@@ -108,45 +109,17 @@
   --text-title: 1.375rem;
   --text-body: 1.0625rem;
   --text-detail: 0.9375rem;
-  --radius-card: 1.75rem;
   --radius-row: 1.25rem;
   --radius-control: 0.875rem;
-  --page-max: 30rem;
+  --page-max: 45rem;
   --page-gutter: 1.25rem;
   --space-inset: 1.25rem;
-  --shadow-card: 0 1px 2px var(--color-shadow), 0 12px 40px -10px var(--color-shadow);
-  --shadow-key: 0 0 0 1px var(--color-shadow), 0 3px 4px var(--color-shadow);
-  --glass-card-fill: var(--color-card);
-  --glass-card-border: var(--color-rule);
-  --glass-card-sheen: none;
-  --glass-card-filter: none;
-  --glass-card-shadow: var(--shadow-card);
-}
-
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (background: color-mix(in srgb, white 50%, transparent)) {
-  [data-profile] {
-    --glass-card-fill: color-mix(in srgb, var(--color-card) 74%, transparent);
-    --glass-card-border: color-mix(in srgb, var(--color-ink) 15%, transparent);
-    --glass-card-sheen: linear-gradient(135deg, color-mix(in srgb, var(--color-ink) 7%, transparent), transparent 40%, transparent 76%, color-mix(in srgb, var(--color-accent) 3%, transparent));
-    --glass-card-filter: blur(18px) saturate(125%);
-    --glass-card-shadow: 0 12px 40px -10px var(--color-shadow), inset 0 1px 0 color-mix(in srgb, var(--color-ink) 10%, transparent);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  [data-profile] {
-    --glass-card-fill: var(--color-card);
-    --glass-card-border: var(--color-muted);
-    --glass-card-sheen: none;
-    --glass-card-filter: none;
-    --glass-card-shadow: var(--shadow-card);
-  }
 }
 
 @media (min-width: 720px) {
-  [data-profile] {
-    --radius-card: 2rem;
-    --space-inset: 1.75rem;
-    --page-max: 35rem;
-  }
+  [data-profile] { --space-inset: 1.75rem; }
+}
+
+@media (max-width: 580px) {
+  [data-profile] { --page-gutter: 12px; --space-inset: 16px; }
 }

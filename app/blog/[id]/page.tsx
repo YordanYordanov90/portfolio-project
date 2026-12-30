@@ -106,7 +106,7 @@ export default async function ArticlePage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }}
       />
       <article className={s.article}>
-        <header className={s.card}>
+        <header className={s.section}>
           <p className={s.label}>/ {article.category}</p>
           <h1 className={s.title}>{article.title}</h1>
           <p className={s.meta}>
@@ -118,7 +118,7 @@ export default async function ArticlePage({ params }: PageProps) {
           </ul>
         </header>
 
-        <div className={s.card}>
+        <div className={s.section}>
           <details className={s.contents}>
             <summary>On this page</summary>
             <nav aria-label="Article sections">
@@ -166,7 +166,7 @@ export default async function ArticlePage({ params }: PageProps) {
         </div>
       </article>
 
-      <section className={s.card} aria-labelledby="related-title">
+      <section className={s.section} aria-labelledby="related-title">
         <p className={s.label}>/ keep reading</p>
         <h2 id="related-title" className={s.postTitle}>More articles</h2>
         <div className={s.related}>

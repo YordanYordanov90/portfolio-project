@@ -154,7 +154,9 @@ export default async function ArticlePage({ params }: PageProps) {
                 )}
                 {section.links && (
                   <div className={s.resources}>
-                    {section.links.map(({ href, label }) => (
+                    {section.links.map(({ href, label }) => href.startsWith("/downloads/") ? (
+                      <a key={href} href={href} download>{label}</a>
+                    ) : (
                       <Link key={href} href={href}>{label} <ArrowUpRight aria-hidden="true" size={16} /></Link>
                     ))}
                   </div>

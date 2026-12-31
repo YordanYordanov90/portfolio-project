@@ -1,5 +1,87 @@
 [
   {
+    "id": "less-is-more",
+    "title": "Less Is More, a Codex skill for deciding what to keep",
+    "date": "2026-12-31",
+    "category": "Design",
+    "author": "Yordan Yordanov",
+    "tags": [
+      "Codex",
+      "UI design",
+      "UX",
+      "Agent skills"
+    ],
+    "description": "I simplified my portfolio until I had to ask where the Blog link went. Here’s the design review skill I built from that mistake, with a download and a first prompt.",
+    "content": [
+      {
+        "section": "missing-link",
+        "heading": "Where did the Blog link go?",
+        "body": "I asked Codex to simplify my portfolio. A design audit had suggested trimming the navigation, so we went from five links to three. The header looked cleaner. Then I wanted to open my own blog and had to ask where the button had gone. We’d saved a few pixels and added a search task. I put Blog back.",
+        "links": [
+          {
+            "href": "/downloads/less-is-more.zip",
+            "label": "Download Less Is More for Codex (ZIP)"
+          }
+        ]
+      },
+      {
+        "section": "skill",
+        "heading": "What the skill does",
+        "body": "Less Is More gives Codex a way to review an interface with you. It starts with the task someone came to do, identifies what already works and proposes a small change you can judge. You can ask for an opinion, compare temporary previews or have Codex implement a choice. The ZIP contains the instructions, launcher settings and seven decisions from my portfolio. There’s no executable code or theme to install."
+      },
+      {
+        "section": "cards",
+        "heading": "The part worth copying was already on the page",
+        "body": "Almost every section sat inside a glass card. Farther down the page, the project list used thin dividers and open space. I liked that part enough to ask what the entire site would look like that way. We tried it on the homepage and blog. The headings and spacing still made the groups clear. The cards stayed gone."
+      },
+      {
+        "section": "contrast",
+        "heading": "Sometimes I had to add something",
+        "body": "I liked the silver palette, but a case study link looked almost like body text until I hovered over it. Try discovering that on a phone. We gave text links a pale blue accent that’s visible at rest. The glow and little arrow movement are still there for people using a mouse. Now the link is recognizable before anyone interacts with it."
+      },
+      {
+        "section": "personality",
+        "heading": "I asked for the stars back",
+        "body": "The audit had a point about all the effects competing for attention. When we removed the floating dots, though, I missed them. We brought them back and slowed their drift and rotation by 20%. That distinction matters when you use this skill on your own work. Tell it which details make the product feel like yours and which ones you’re willing to question."
+      },
+      {
+        "section": "install",
+        "heading": "Install the skill in Codex",
+        "body": "Download and unzip the archive. Open SKILL.md to review the instructions. For one project, place the whole less-is-more folder inside .agents/skills/ at the project root. For personal use across projects, place it inside ~/.agents/skills/ in your home directory. Keep agents and references beside SKILL.md. Start a new Codex session and type $less-is-more to select the skill.",
+        "links": [
+          {
+            "href": "/downloads/less-is-more.zip",
+            "label": "Download the skill (ZIP)"
+          },
+          {
+            "href": "https://developers.openai.com/codex/skills/",
+            "label": "OpenAI’s guide to skills"
+          }
+        ]
+      },
+      {
+        "section": "try-it",
+        "heading": "Try one screen first",
+        "body": "Open a project in Codex and point it to a screen or attach a screenshot. Here’s a prompt to try. “Use $less-is-more to review my pricing page. A customer needs to compare plans and choose one. Keep the monthly and annual prices visible. Show me one place where I’m making the customer work too hard, what you’d change and what could get worse. No code changes yet.”"
+      },
+      {
+        "section": "test",
+        "heading": "What would make you undo the change?",
+        "body": "On a pricing page, hiding features behind a disclosure might shorten the page. If a buyer has to open three panels to compare the same feature, I’d put that row back. Ask Codex for a preview with the same plans, prices and screen width. Then try choosing a plan in each version. That’s the test I wish I’d run before removing the Blog link.",
+        "links": [
+          {
+            "href": "https://github.com/emilkowalski/skills/blob/main/skills/learn-taste/SKILL.md",
+            "label": "Emil Kowalski’s learn-taste skill"
+          },
+          {
+            "href": "https://www.vitsoe.com/eu/about/good-design",
+            "label": "Dieter Rams’ principles of good design"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "waveless-focus-timer",
     "title": "Building Waveless for the moment you switch tabs",
     "date": "2026-12-29",

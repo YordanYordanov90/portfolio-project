@@ -84,6 +84,7 @@ export type SendMessageFn = (params: SendMessageParams) => Promise<void>;
 
 /** Internal transport wiring supplied by the live or simulated root. */
 export type ChatWidgetMountProps = ChatWidgetProps & {
+  prepareSend?: () => void;
   sendMessage: SendMessageFn;
   simulated?: boolean;
 };

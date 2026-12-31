@@ -61,7 +61,7 @@ export function Footer() {
             architecture.
           </p>
 
-          <div className="contact-email-row" aria-label="Email address">
+          <div className="contact-email-row">
             <Mail className="h-4 w-4" aria-hidden="true" />
             <div className="contact-email-group">
               <input
@@ -88,7 +88,7 @@ export function Footer() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={label}
+                aria-label={`${label} (opens in a new tab)`}
                 className="social-link pressable focus-ring inline-flex h-10 w-10 items-center justify-center rounded-sm border border-border bg-card text-muted-foreground"
               >
                 <Icon className="h-4 w-4" />
@@ -126,6 +126,6 @@ function XIcon({ className }: { className?: string }) {
 
 const socialLinks = [
   { href: SOCIAL_LINKS.github, label: "GitHub", icon: Github },
-  { href: SOCIAL_LINKS.x, label: "X", icon: XIcon },
+  { href: SOCIAL_LINKS.x, label: "Yordan Yordanov on X", icon: XIcon },
   { href: SOCIAL_LINKS.linkedin, label: "LinkedIn", icon: Linkedin },
 ] as const;

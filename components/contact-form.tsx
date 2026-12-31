@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Loader2, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { z } from "zod";
@@ -56,6 +56,32 @@ export function ContactForm() {
     Partial<Record<"name" | "email" | "message", string>>
   >({});
 
+  const focusInvalidOnSubmit = useRef(false);
+
+  useEffect(() => {
+    if (!focusInvalidOnSubmit.current) return;
+    focusInvalidOnSubmit.current = false;
+    formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [fieldErrors]);
+
+  function handleChange(event: React.FormEvent<HTMLFormElement>) {
+    const field = event.target;
+    if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) return;
+    const { name, value } = field;
+    if (name !== "name" && name !== "email" && name !== "message") return;
+    if (!fieldErrors[name]) return;
+
+    const result = ContactSchema.shape[name].safeParse(value);
+    const error = result.error?.issues[0]?.message;
+    if (error === fieldErrors[name]) return;
+    const remaining = { ...fieldErrors, [name]: error };
+    setFieldErrors(remaining);
+    if (!Object.values(remaining).some(Boolean)) {
+      setStatus("idle");
+      setStatusMessage(null);
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
@@ -81,6 +107,7 @@ export function ContactForm() {
     });
 
     if (!parsed.success) {
+      focusInvalidOnSubmit.current = true;
       const flattened = parsed.error.flatten().fieldErrors;
       setStatus("error");
       setStatusMessage("Please fix the highlighted fields and try again.");
@@ -145,7 +172,7 @@ export function ContactForm() {
   }
 
   return (
-  <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+  <form ref={formRef} aria-label="Contact Yordan" onChange={handleChange} onSubmit={handleSubmit} className="space-y-4">
     {/* Honeypot spam protection (leave empty, bots usually fill it) */}
     <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" />
 
@@ -179,6 +206,7 @@ export function ContactForm() {
     <div className="flex flex-col gap-3 pt-1">
       <button
         type="submit"
+        aria-busy={status === "sending"}
         disabled={status === "sending" || status === "success"}
         className="btn-primary focus-ring relative w-full overflow-hidden disabled:pointer-events-none disabled:opacity-60"
       >
@@ -228,7 +256,7 @@ export function ContactForm() {
             Prefer email?{" "}
             <Link
               href={`mailto:${CONTACT_EMAIL}?subject=Portfolio%20Message`}
-              className="link-subtle underline underline-offset-4"
+              className="link-subtle py-1 underline underline-offset-4"
             >
               Send a direct message
             </Link>
@@ -318,7 +346,6 @@ function FloatingField({
             rows={4}
             placeholder={placeholder}
             aria-invalid={error ? true : undefined}
-            aria-required={required}
             aria-describedby={hintOrError ? describedById : undefined}
             className={`${base} ${border} resize-y min-h-[140px]`}
           />
@@ -331,7 +358,6 @@ function FloatingField({
             autoComplete={autoComplete}
             placeholder={placeholder}
             aria-invalid={error ? true : undefined}
-            aria-required={required}
             aria-describedby={hintOrError ? describedById : undefined}
             className={`${base} ${border}`}
           />

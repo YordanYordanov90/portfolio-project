@@ -2,7 +2,6 @@
   --color-paper: #080808;
   --color-paper-2: oklch(14% 0.014 55);
   --color-paper-3: oklch(18% 0.016 55);
-  --color-elevated: oklch(21% 0.018 55);
   --color-rule-soft: oklch(21% 0.014 55);
   --color-rule: oklch(29% 0.016 55);
   --color-rule-strong: oklch(42% 0.018 55);
@@ -11,12 +10,10 @@
   --color-ink: oklch(96% 0.008 55);
   --color-accent: #d6dfe6;
   --color-glow: #78c7ff;
-  --color-accent-soft: color-mix(in srgb, var(--color-glow) 15%, var(--color-paper));
   --color-accent-ink: #0b1115;
   --color-focus: var(--color-glow);
   --color-focus-outer: var(--color-accent-ink);
   --color-error: oklch(69% 0.19 25);
-  --color-success: oklch(76% 0.13 150);
 
   --font-display: "Avenir Next", "Segoe UI", sans-serif;
   --font-body: "Avenir Next", "Segoe UI", sans-serif;
@@ -25,16 +22,12 @@
   --text-xs: 0.6875rem;
   --text-sm: 0.8125rem;
   --text-base: 1rem;
-  --text-md: 1.25rem;
   --text-lg: 1.5625rem;
-  --text-xl: 1.953rem;
   --text-2xl: 2.441rem;
   --text-3xl: 3.052rem;
   --text-4xl: 3.815rem;
   --text-display-s: clamp(2.75rem, 7vw, 5.25rem);
-  --text-display: clamp(3rem, 8.2vw, 6rem);
 
-  --space-3xs: 0.125rem;
   --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
   --space-sm: 0.75rem;
@@ -43,14 +36,12 @@
   --space-xl: 2.5rem;
   --space-2xl: 4rem;
   --space-3xl: 6rem;
-  --space-4xl: 9rem;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms;
   --dur-short: 220ms;
-  --dur-long: 420ms;
 
   --rule-hair: 1px;
   --radius-sm: 0.375rem;
@@ -73,14 +64,10 @@
   --muted: var(--color-paper-3);
   --muted-foreground: var(--color-muted);
   --accent: var(--color-accent);
-  --accent-foreground: var(--color-accent-ink);
 
   --z-base: 1;
   --z-raised: 10;
-  --z-dropdown: 100;
   --z-sticky: 200;
-  --z-modal: 400;
-  --z-toast: 500;
   --z-tooltip: 600;
 }
 
@@ -105,7 +92,6 @@
   --font-display: "Space Grotesk Variable", system-ui, sans-serif;
   --font-body: "Manrope Variable", system-ui, sans-serif;
   --font-code: "IBM Plex Mono", ui-monospace, monospace;
-  --text-name: 1.75rem;
   --text-title: 1.375rem;
   --text-body: 1.0625rem;
   --text-detail: 0.9375rem;

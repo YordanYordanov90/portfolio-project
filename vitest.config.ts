@@ -7,7 +7,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./features/portfolio-chat/tests/setup.ts"],
-    include: ["features/portfolio-chat/tests/**/*.test.ts", "features/portfolio-chat/tests/**/*.test.tsx"],
+    include: ["components/**/*.test.tsx", "features/portfolio-chat/tests/**/*.test.ts", "features/portfolio-chat/tests/**/*.test.tsx"],
   },
   resolve: {
     alias: {

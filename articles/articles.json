@@ -20,6 +20,7 @@
         "figures": [
           {
             "src": "/articles/less-is-more/navigation-before.png",
+            "preview": "/articles/less-is-more/navigation-before.webp",
             "width": 320,
             "height": 262,
             "alt": "Profile card above Work, Services and Contact.",
@@ -27,6 +28,7 @@
           },
           {
             "src": "/articles/less-is-more/navigation-after.png",
+            "preview": "/articles/less-is-more/navigation-after.webp",
             "width": 375,
             "height": 268,
             "alt": "Open header with Blog between Services and Contact.",
@@ -52,6 +54,7 @@
         "figures": [
           {
             "src": "/articles/less-is-more/project-before.png",
+            "preview": "/articles/less-is-more/project-before.webp",
             "width": 375,
             "height": 425,
             "alt": "Ghosty AI inside a rounded card with a featured project label and a diagram of a web app, API and data.",
@@ -59,6 +62,7 @@
           },
           {
             "src": "/articles/less-is-more/project-after.png",
+            "preview": "/articles/less-is-more/project-after.webp",
             "width": 375,
             "height": 478,
             "alt": "Ghosty AI heading, account creation screen and a question about opening a shared URL without an invitation.",
@@ -73,6 +77,7 @@
         "figures": [
           {
             "src": "/articles/less-is-more/link-before.png",
+            "preview": "/articles/less-is-more/link-before.webp",
             "width": 234,
             "height": 116,
             "alt": "Silver Ghosty AI case study link below the Explore Ghosty AI button.",
@@ -80,6 +85,7 @@
           },
           {
             "src": "/articles/less-is-more/link-after.png",
+            "preview": "/articles/less-is-more/link-after.webp",
             "width": 234,
             "height": 116,
             "alt": "Pale blue Ghosty AI case study link below the same silver button.",
@@ -192,6 +198,7 @@
         "figures": [
           {
             "src": "/articles/assistant/narrow.png",
+            "preview": "/articles/assistant/narrow.webp",
             "width": 320,
             "height": 568,
             "alt": "Three starter questions inside the mobile assistant.",
@@ -230,6 +237,7 @@
         "figures": [
           {
             "src": "/articles/assistant/paper-foundations.png",
+            "preview": "/articles/assistant/paper-foundations.webp",
             "width": 1840,
             "height": 1560,
             "alt": "Silver chat palette, Avenir Next type scale, the Living Orb with bright eyes and an ice-blue halo, action states and spacing.",
@@ -244,6 +252,7 @@
         "figures": [
           {
             "src": "/articles/assistant/paper-desktop.png",
+            "preview": "/articles/assistant/paper-desktop.webp",
             "width": 1840,
             "height": 1560,
             "alt": "Desktop mockups with starter questions and a Ghosty AI answer.",
@@ -251,6 +260,7 @@
           },
           {
             "src": "/articles/assistant/desktop.png",
+            "preview": "/articles/assistant/desktop.webp",
             "width": 1440,
             "height": 940,
             "alt": "Desktop chat with the Living Orb’s eyes visible in the header and the launcher below the panel.",
@@ -265,6 +275,7 @@
         "figures": [
           {
             "src": "/articles/assistant/paper-mobile.png",
+            "preview": "/articles/assistant/paper-mobile.webp",
             "width": 1736,
             "height": 2000,
             "alt": "Dark and light mobile mockups of waiting and connection failure on an article.",
@@ -272,6 +283,7 @@
           },
           {
             "src": "/articles/assistant/article.png",
+            "preview": "/articles/assistant/article.webp",
             "width": 390,
             "height": 844,
             "alt": "Implemented mobile assistant with the current article and contextual suggestions.",
@@ -286,6 +298,7 @@
         "figures": [
           {
             "src": "/articles/assistant/retry.png",
+            "preview": "/articles/assistant/retry.webp",
             "width": 390,
             "height": 844,
             "alt": "A failed request keeps the question Can you help? above a Retry button.",
@@ -356,6 +369,7 @@
         "figures": [
           {
             "src": "/articles/assistant/scroll.png",
+            "preview": "/articles/assistant/scroll.webp",
             "width": 390,
             "height": 844,
             "alt": "Focused mobile conversation showing numbered test content and Jump to latest.",
@@ -375,6 +389,7 @@
         "figures": [
           {
             "src": "/articles/assistant/before.png",
+            "preview": "/articles/assistant/before.webp",
             "width": 320,
             "height": 568,
             "alt": "Enlarged title collides with the New chat icon.",
@@ -382,6 +397,7 @@
           },
           {
             "src": "/articles/assistant/enlarged.png",
+            "preview": "/articles/assistant/enlarged.webp",
             "width": 320,
             "height": 568,
             "alt": "Header actions wrap below the enlarged title.",

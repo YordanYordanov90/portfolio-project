@@ -1,11 +1,26 @@
 "use client";
 
 import { useMemo } from "react";
-import type { ChatWidgetProps } from "../shared/contracts";
+import type { ChatWidgetProps, SendMessageFn } from "../shared/contracts";
 import { ChatWidget } from "./ChatWidget";
-import { createStreamSend } from "./lib/streamTransport";
+
+const loadTransport = () => import("./lib/streamTransport");
+
+function prepareSend() {
+  // A failed preload can be retried through the normal send error handling.
+  void loadTransport().catch(() => {});
+}
 
 export function ChatRoot(props: ChatWidgetProps) {
-  const send = useMemo(() => createStreamSend(props.endpoint), [props.endpoint]);
-  return <ChatWidget {...props} sendMessage={send} />;
+  const { endpoint } = props;
+  const send = useMemo<SendMessageFn>(() => {
+    let transport: SendMessageFn | undefined;
+    return async (params) => {
+      const { createStreamSend } = await loadTransport();
+      params.signal.throwIfAborted();
+      transport ??= createStreamSend(endpoint);
+      return transport(params);
+    };
+  }, [endpoint]);
+  return <ChatWidget {...props} prepareSend={prepareSend} sendMessage={send} />;
 }

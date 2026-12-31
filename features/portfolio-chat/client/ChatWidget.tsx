@@ -35,6 +35,7 @@ function accentStyle(accent?: string): CSSProperties | undefined {
 
 export function ChatWidget({
   page,
+  prepareSend,
   sendMessage,
   invitations,
   simulated = false,
@@ -44,6 +45,10 @@ export function ChatWidget({
   const cardOpener = useRef<HTMLButtonElement | null>(null);
   const [open, setOpen] = useState(false);
   const [panelMounted, setPanelMounted] = useState(false);
+
+  useEffect(() => {
+    if (open) prepareSend?.();
+  }, [open, prepareSend]);
 
   const [hidden, setHidden] = useState(false);
   useEffect(() => {

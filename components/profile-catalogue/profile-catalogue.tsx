@@ -214,7 +214,7 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
 
         <footer>
           <Link href="/blog">Blog</Link>
-          <a href={SOCIAL_LINKS.x}>X</a>
+          <a href={SOCIAL_LINKS.x} className={s.xLink} aria-label="Yordan Yordanov on X">X</a>
           <a href="#main-content">Back to top</a>
           <span>© {new Date().getFullYear()} Yordan Yordanov</span>
         </footer>

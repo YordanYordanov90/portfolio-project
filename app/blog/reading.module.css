@@ -211,15 +211,15 @@
 .figures a {
   display: block;
   width: fit-content;
-  max-width: 100%;
+  /* Cap the image at 28rem tall, including its 1px border on each side. */
+  max-width: min(100%, (28rem - 2px) * var(--image-ratio) + 2px);
   margin-inline: auto;
 }
 .figures img {
   display: block;
-  width: auto;
-  max-width: 100%;
+  box-sizing: content-box;
+  max-width: calc(100% - 2px);
   height: auto;
-  max-height: 28rem;
   border: 1px solid var(--color-rule);
   border-radius: 12px;
 }

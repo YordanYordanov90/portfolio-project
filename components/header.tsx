@@ -131,6 +131,7 @@ export function Header() {
             className="header-menu-toggle focus-ring"
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {isMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -138,6 +139,7 @@ export function Header() {
       </div>
 
       <div
+        id="mobile-navigation"
         className="mobile-menu"
         data-open={isMenuOpen}
         aria-hidden={!isMenuOpen}
@@ -149,6 +151,7 @@ export function Header() {
               key={link.href}
               href={resolveHref(link)}
               onClick={closeMenu}
+              aria-current={isLinkActive(link) ? "location" : undefined}
               data-active={isLinkActive(link)}
               className="nav-link pressable focus-ring py-2 text-sm text-muted-foreground"
             >

@@ -171,6 +171,7 @@
 .row svg:last-child { margin-left: auto; }
 .page footer { display: flex; justify-content: center; gap: var(--space-lg); font-size: var(--text-detail); }
 .page footer svg { width: 16px; }
+.xLink { padding-inline: 12px; margin-inline: -12px; }
 .page { position: relative; z-index: 1; }
 .page :is(h1, h2, h3, strong, p) { min-width: 0; overflow-wrap: anywhere; }
 .page :is(h1, h2, h3, strong) { font-style: normal; }

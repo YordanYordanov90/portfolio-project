@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import articles from "@/articles/articles.json";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { formatArticleDate } from "../format";
 import s from "../reading.module.css";
 import { SITE_ORIGIN } from "@/lib/site-origin";
@@ -145,7 +146,11 @@ export default async function ArticlePage({ params }: PageProps) {
                   <div className={s.figures}>
                     {section.figures.map(({ src, preview, width, height, alt, caption }) => (
                       <figure key={src}>
-                        <a href={src} aria-label={`View full size: ${alt}`}>
+                        <a
+                          href={src}
+                          aria-label={`View full size: ${alt}`}
+                          style={{ "--image-ratio": width / height } as CSSProperties}
+                        >
                           <Image src={preview ?? src} width={width} height={height} alt={alt} unoptimized />
                         </a>
                         <figcaption>{caption}</figcaption>

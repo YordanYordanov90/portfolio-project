@@ -420,332 +420,332 @@
   },
   {
     "id": "ai-spec-blueprint-system-definition-layer",
-    "title": "AI Spec Blueprint — Building the Architecture Before the Agent Writes Code",
+    "title": "How I decide what goes into a spec with AI Spec Blueprint",
     "date": "2026-08-22",
     "category": "Development",
     "author": "Yordan Yordanov",
     "tags": ["AI Agents", "Spec-Driven Development", "TypeScript", "Architecture", "Guardrails"],
-    "description": "Why I built AI Spec Blueprint to define product scope, architecture and guardrails before an agent writes implementation code.",
+    "description": "How I keep open questions separate from approved decisions and generate project files for the next coding session.",
     "content": [
       {
         "section": "intro",
-        "heading": "Chat History Is Not Project Architecture",
-        "body": "AI coding agents can generate implementation quickly, but speed does not solve ambiguity. AI Spec Blueprint is the project I built to define the product, architecture, schemas, guardrails, and scope before the first line of code is written. It turns an early idea into reviewed decisions and durable repository context, so the coding agent works inside an architecture instead of inventing one as the conversation moves."
+        "heading": "Did I agree to that?",
+        "body": "Say I’m discussing a new app with a coding agent and we get to authentication. We talk about a couple of providers and move on. Later I open the spec and one of them is listed as the provider we’re going to use. At what point did I pick it?"
       },
       {
         "section": "problem",
-        "heading": "Why the Conversation Is Not Enough",
-        "body": "A chat can explain what a project should become, but the conversation is temporary and easy to reinterpret. Important choices get scattered across messages, unresolved questions look like decisions, and a new session can quietly drift away from the original architecture. I wanted a stronger boundary between product thinking and implementation: a place where assumptions are challenged, decisions are approved, and the result survives after the chat window is gone."
+        "heading": "What gets lost in a chat",
+        "body": "I can scroll back through the conversation and check. I’d rather be able to open the project and see that the decision is still open. That’s one of the reasons I built AI Spec Blueprint."
       },
       {
         "section": "workflow",
-        "heading": "From an Idea to Controlled Implementation",
-        "body": "The workflow has six stages. Describe captures the raw project idea. Discover uses a focused Grill Me process to expose missing decisions. Architect turns the answers into reviewed system choices. Guard converts those choices into enforceable rules. Generate produces durable repository context. Build is where the coding agent finally starts implementation. The order matters because each stage reduces ambiguity before it can become code."
+        "heading": "Where I start",
+        "body": "I describe what I want to build. Then I use the Grill Me questions to work out what’s missing. In the example above, I’d take a step back. What does someone need an account for in the first place?"
       },
       {
         "section": "human_review",
-        "heading": "Human Approval Stays in the Loop",
-        "body": "AI Spec Blueprint is designed around human review rather than automatic agreement. A decision can remain unresolved, an architecture can stay under review, and a guardrail can be marked incomplete instead of being presented as finished. That visible uncertainty is useful. It creates a checkpoint where I can correct the system definition before a coding agent turns a weak assumption into routes, schemas, dependencies, and migrations."
+        "heading": "What I’m ready to approve",
+        "body": "I might know that people need an account to save their work and still have no preference about the provider. Blueprint lets me leave that choice open while I review the rest of the architecture. I can also flag a rule that still needs work."
       },
       {
         "section": "blueprint_core",
-        "heading": "One Blueprint Core for the Web and CLI",
-        "body": "The web experience and CLI share the same Blueprint Core: schemas, guardrails, validation, and deterministic generators. I did not want the browser workflow to produce one interpretation while the command line produced another. Keeping the rules and generators in one core means both interfaces work from the same structured project definition and produce the same kind of repository context."
+        "heading": "Why the web app and CLI share the same code",
+        "body": "I wanted to be able to review a project in the browser and generate the files from the command line. It would be a pain to keep two sets of rules in sync. Both use Blueprint Core to validate the same project data and generate the files."
       },
       {
         "section": "guardrails",
-        "heading": "Guardrails That Explain What, Why, and How",
-        "body": "A useful guardrail needs more than a short instruction. It should say what must be true, why the rule exists, how serious it is, and where it is enforced. The project includes patterns such as keeping AI provider credentials and model calls on the server, or limiting implementation to one active feature. These rules are meant to guide actual work through repository context, tests, build boundaries, and review—not sit in a document that nobody consults."
+        "heading": "A rule I can check",
+        "body": "Take an app that calls an AI provider. “Keep the key safe” leaves quite a bit up to whoever implements it. I want the rule to say where the call happens, why the key stays on the server and which part of the code I should check during review."
       },
       {
         "section": "durable_context",
-        "heading": "Context That Survives the Conversation",
-        "body": "Once the decisions are approved, deterministic TypeScript renderers turn the structured blueprint into a stable Markdown package. The output includes AGENTS.md and context files for the project overview, architecture, schemas, code standards, UI context, AI workflow rules, and progress tracking. The package can be exported or generated from the CLI, then committed beside the code so future agents and future sessions read the same source of truth."
+        "heading": "What goes into the repository",
+        "body": "Once I’ve reviewed the decisions, TypeScript code turns them into Markdown. I can commit AGENTS.md alongside the product overview, architecture, schemas, coding conventions, UI notes and progress tracker. The next session can start by reading those files."
       },
       {
         "section": "learnings",
-        "heading": "What Building It Taught Me",
-        "body": "The main lesson was that better AI-assisted development is not only a prompting problem. It is a systems-design problem. The agent needs durable decisions, explicit boundaries, visible uncertainty, and context that can be validated and regenerated. Structured data is useful for review and tooling; Markdown is useful inside the repository. Treating both as views of the same blueprint made the workflow more reliable than trying to make one long prompt carry the entire project."
+        "heading": "Why I keep both formats",
+        "body": "When I’m reviewing decisions, I want to find every question I’ve left open. That’s easy to do with structured data. When I’m reviewing a pull request, I want to read the change to the architecture alongside the code. Markdown works well for that."
       },
       {
         "section": "conclusion",
-        "heading": "Try AI Spec Blueprint",
+        "heading": "Try leaving a question open",
         "link": "https://ai-spec-blueprint.vercel.app/",
-        "body": "AI Spec Blueprint is live and ready to explore. Start with an early project idea, work through the decisions, and inspect the context package before implementation begins. The goal is simple: build the environment around the coding agent first, so the code starts from an architecture that has already been questioned, reviewed, and made durable."
+        "body": "Give AI Spec Blueprint an idea you’re still working through. Leave one decision unresolved on purpose. Before you hand the files to a coding agent, check whether you can tell what you agreed to and what you still need to decide."
       }
     ]
   },
   {
     "id": "three-ai-skills-that-improve-my-workflow",
-    "title": "Before the Code, After the Build: Three AI Skills That Improve My Workflow",
+    "title": "When I use Grill Me, Next.js Developer and Frontend Design",
     "date": "2026-07-25",
     "category": "Development",
     "author": "Yordan Yordanov",
     "tags": ["AI Skills", "Workflow", "Next.js", "Frontend Design"],
-    "description": "Three AI-assisted skills I use to challenge ideas before specs, review implementation, and polish the user experience.",
+    "description": "Three points where I ask AI to question a decision, review the code or take another look at the interface.",
     "content": [
       {
         "section": "intro",
-        "heading": "A Skill for Each Stage",
-        "body": "I don't use AI skills as a replacement for knowing what I want to build. I use them to make the important parts of the process harder to skip. One skill challenges the idea before it becomes a specification, while two others help me inspect and polish the application after the main implementation is working. Together, they give my workflow a useful rhythm: question the plan, build from a clearer spec, then improve the engineering and the experience."
+        "heading": "What I ask for depends on where I am",
+        "body": "Before I write a spec, I’m happy for an AI agent to ask me a lot of questions. Halfway through a feature, if it asks me something it could have found by reading the repository, I want it to go and read the repository. That difference has a lot to do with when I use each skill."
       },
       {
         "section": "grill_me",
-        "heading": "Grill Me Before I Write the Spec",
+        "heading": "Grill Me before the spec",
         "link": "https://www.aihero.dev/skills-grill-me",
-        "body": "The first skill I reach for is grill-me. I use it before implementation and even before I generate my spec-driven Markdown files. Instead of accepting the first version of an idea, the skill interviews me one question at a time, recommends an answer, and keeps going until the important branches of the decision tree are resolved. That pressure is valuable because vague product decisions are cheap before the spec exists and expensive once they have turned into routes, schemas, and components."
+        "body": "I give grill-me the idea while it’s still easy to change. It asks one question at a time and recommends an answer. I like having a recommendation because I can usually explain why I disagree with a specific suggestion much faster than I can describe the whole feature from scratch."
       },
       {
         "section": "better_questions",
-        "heading": "Turning Assumptions Into Decisions",
-        "body": "What I like most about grill-me is that it creates productive friction. It asks who a feature is really for, what happens in edge cases, which tradeoffs I am willing to accept, and where the boundaries should be. If an answer already exists in the codebase, the agent should inspect the project instead of making me repeat it. By the time I create the project overview, architecture notes, or feature spec, I am no longer documenting a loose idea. I am writing down decisions that have already survived a serious round of questioning."
+        "heading": "Which questions are worth asking?",
+        "body": "Take a list of saved projects. “Which database are we using?” might already be answered in the architecture file. “If I leave a shared project, should I still see it in my list?” is a question I’d want to answer before anyone builds the page."
       },
       {
         "section": "nextjs_developer",
-        "heading": "Next.js Developer for the Engineering Pass",
+        "heading": "Next.js Developer once the feature works",
         "link": "https://www.skills.sh/jeffallan/claude-skills/nextjs-developer",
-        "body": "Once the feature is implemented, I use the Next.js Developer skill as a focused engineering review. It brings the App Router details back into view: Server Components by default, client boundaries kept close to the interactive leaves, explicit caching and revalidation, loading and error states, metadata, image optimization, and a clean production build. These are easy details to overlook when the feature itself is demanding all of my attention. The skill helps me turn code that works into a Next.js application that is structured, performant, and ready to deploy."
+        "body": "At this point I can open the page and see my projects. Now I’d ask Next.js Developer to look at the code. If all I need is a menu on each row, how much of the page did I make a Client Component to get that menu working? I’d also want to see what the page does while the list loads and if the request fails."
       },
       {
         "section": "frontend_design",
-        "heading": "Frontend Design for the Experience Pass",
+        "heading": "Frontend Design when I can use the screen",
         "link": "https://www.skills.sh/anthropics/skills/frontend-design",
-        "body": "The Frontend Design skill handles a different kind of polish. I use it when the application is functional but the interface still feels generic, inconsistent, or unfinished. It pushes the work toward a deliberate visual direction through typography, color, spacing, composition, motion, and small textural details. More importantly, it asks whether those choices belong to this product instead of copying the usual AI-generated gradients, layouts, and type treatments. The goal is not decoration. It is an interface with a clear identity where the visual decisions support what the user is trying to do."
+        "body": "With Frontend Design I’d look at that same list from the other side. Can I tell which projects I own and which ones someone shared with me? If I have to open the menu on every row to find out, I’d try putting that information next to the project name."
       },
       {
         "section": "polish_loop",
-        "heading": "Two Kinds of Polish",
-        "body": "I think of the final two skills as complementary review passes. Next.js Developer looks beneath the interface and asks whether the application uses the framework well. Frontend Design looks at the experience and asks whether the product feels intentional. I may move between them more than once: an engineering change can affect the interaction, and a design decision can reveal that a component boundary needs to change. Keeping the concerns distinct gives each review a sharper purpose without separating design from implementation."
+        "heading": "When I go back to the code",
+        "body": "Moving a label sounds like a small design change. Does the page already have the information it needs to show it? If the menu only fetches those details when I open it, I’m back to reviewing how the page loads its data."
       },
       {
         "section": "conclusion",
-        "heading": "Skills Work Best as Checkpoints",
-        "body": "The biggest lesson for me is that a skill becomes useful when it has a clear place in the workflow. Grill-me belongs before my spec-driven files because it helps me decide what those files should say. Next.js Developer and Frontend Design belong near the end because they help me see what the first implementation missed. None of them removes the need for judgment. They create checkpoints where the AI is asked to challenge, inspect, and refine the work instead of simply generating more of it."
+        "heading": "Where I’d stop",
+        "body": "I don’t need to run all three skills to move a label. If I’m still trying to decide what leaving a project means, though, I’d put the design review on hold and answer that first."
       }
     ]
   },
   {
     "id": "finerel-ai-relationship-intelligence",
-    "title": "Finerel — Turning Overnight Financial News Into a Relationship Map",
+    "title": "Why I built Finerel around company relationships",
     "date": "2026-07-25",
     "category": "Development",
     "author": "Yordan Yordanov",
     "tags": ["AI", "Fintech", "Data", "Next.js", "Knowledge Graphs"],
-    "description": "How Finerel maps overnight financial news into company relationships and a confidence-scored daily briefing.",
+    "description": "How I turned overnight news into a map of companies, with a source and a confidence score for each connection.",
     "content": [
       {
         "section": "intro",
-        "heading": "The Signal Hidden Between the Headlines",
-        "body": "Financial news rarely matters in isolation. A partnership announcement can change a supplier's outlook, an investment can reveal a strategic direction, and a new contract can connect companies that were previously just names on separate watchlists. Finerel is the project I built to make those relationships easier to see. It reads overnight financial news and turns it into a structured map of company connections, ready as a confidence-scored briefing before the market opens."
+        "heading": "Who else is in the story?",
+        "body": "Say you follow a company that makes batteries. Overnight, a car manufacturer announces a deal with one of its suppliers. The headline names the car manufacturer. The company you’re interested in gets a mention halfway down the article. How would you find it in the morning?"
       },
       {
         "section": "problem",
-        "heading": "Why a News Feed Is Not Enough",
-        "body": "A normal news feed gives you a stream of articles to read, but it leaves the hardest part to the reader: deciding which companies are connected and why that connection matters. I wanted Finerel to move one step closer to that decision. Instead of asking someone to remember every company, filter every headline, and manually connect the dots, the product extracts the relationships inside the stories and presents them as a research starting point."
+        "heading": "What I wanted to see",
+        "body": "I could ask AI to summarize each article, but I’d still have to go through the summaries looking for the same company. With Finerel I wanted to start with the company and see who it’s connected to."
       },
       {
         "section": "relationship_map",
-        "heading": "From Articles to Relationships",
-        "body": "The central idea is to treat a company relationship as a first-class piece of information. Finerel looks for signals such as partnerships, supply-chain links, and investments, then organizes them into a map rather than burying them in paragraphs. Each connection carries context and a confidence score, so the output is not pretending that every extracted relationship is equally certain. The map gives the reader both the shape of the network and a way to decide which connections deserve a closer look."
+        "heading": "What does the line mean?",
+        "body": "Take that battery company. Supplying parts to a manufacturer and receiving an investment from the same manufacturer would give you the same two names on a map. The part I care about is what happened between them. So I keep the type of relationship with each connection."
       },
       {
         "section": "daily_briefing",
-        "heading": "A Briefing Built for the Morning",
-        "body": "Timing is part of the product. The point is not to create another archive of everything that happened yesterday; it is to give the reader a focused briefing before the trading day begins. The daily flow turns a noisy overnight information window into a smaller set of relationships worth investigating. That constraint shaped the experience around relevance, confidence, and quick scanning instead of endless scrolling."
+        "heading": "Why overnight news?",
+        "body": "I wanted something I could scan before the market opens. That gave me a useful place to stop. The morning briefing covers the connections Finerel picked up overnight. I can choose which stories deserve a closer read."
       },
       {
         "section": "architecture",
-        "heading": "Building the Intelligence Layer",
-        "body": "Finerel combines a Next.js application with an AI processing pipeline and structured data models for companies, sources, and relationship types. The important design decision was to keep the AI output structured from the start. A free-form summary can sound convincing while remaining difficult to query or compare. A typed relationship record can be scored, displayed on a graph, traced back to its source, and used in the next briefing. That structure makes the product more useful than a chatbot sitting on top of a news feed."
+        "heading": "What I ask the model for",
+        "body": "I use a structured record for each relationship. That lets the Next.js app find the same company across different stories, draw the connection on the map and link back to the source. If I kept only a paragraph of text, I’d have to pull those details out again every time I wanted to do something with them."
       },
       {
         "section": "learnings",
-        "heading": "What I Learned",
-        "body": "This project changed how I think about AI products in data-heavy domains. The impressive part is not simply asking a model to summarize an article. The real work is deciding what should become data, preserving enough evidence to make the result trustworthy, and designing the interface so uncertainty remains visible. Finerel also reminded me that a good product can be narrow. A focused morning briefing with a clear relationship model is more actionable than an oversized dashboard that tries to answer every market question at once."
+        "heading": "How I’d check a connection",
+        "body": "Each connection has a confidence score. I’d still open the source. There’s a fairly important difference between two companies discussing a supply deal and signing one. I want to see which of those the article actually says."
       },
       {
         "section": "conclusion",
-        "heading": "A Better Way to Read the Market",
-        "body": "Finerel is my experiment in making financial research more connected. It does not try to replace judgment or predict prices. It gives that judgment a better starting point: the companies, relationships, evidence, and confidence levels hiding inside the overnight news cycle. The result is a calmer way to begin the day and a clearer view of how one company's story can become another company's signal."
+        "heading": "Back to the battery company",
+        "body": "The question I’d start with in the morning is simple. Did anyone mention a company I follow while writing about somebody else? That’s the story I’d probably miss scrolling through headlines."
       }
     ]
   },
   {
     "id": "my-nextjs-ai-journey",
-    "title": "From Idea to Intelligence: Why I Build AI-Powered Apps with Next.js",
+    "title": "Why I keep using Next.js for my projects",
     "date": "2026-03-17",
     "category": "Development",
     "author": "Yordan Yordanov",
     "tags": ["Next.js", "AI", "Full-Stack", "Security"],
-    "description": "Why I reach for Next.js when building AI-powered apps, and how I balance speed with validation and security.",
+    "description": "How I work on both sides of an AI feature in Next.js, from the Send button to the request that reaches the model.",
     "content": [
       {
         "section": "intro",
-        "heading": "Why Next.js?",
-        "body": "When I started my journey into full-stack development, I wasn't just looking for a framework—I was looking for a workflow that didn't get in my way. Next.js felt like the right choice because it handles the heavy lifting like routing, optimization, and SSR. This allows me to focus on what I actually love: building features and experimenting with AI."
+        "heading": "What happens when you click Send?",
+        "body": "One thing I like about Next.js is that I can start working on a button and a few minutes later I’m in the backend, still working on the same feature. Take a chat input. If you type a message and click Send, I can follow that request all the way to the AI provider without leaving the project."
       },
       {
         "section": "workflow",
-        "heading": "The Power of 'Full Stack' in One Place",
-        "body": "Coming from a Windows environment, I really appreciate how seamless the developer experience is. Being able to write my frontend components and then immediately switch to a Server Action or an API route in the same project is a total game-changer. It makes the 'full-stack' title feel less like a hurdle and more like a superpower for a solo builder."
+        "heading": "How long can the message be?",
+        "body": "Say I want to limit a message to 1,000 characters. I can add a counter to the input and disable Send when you go over the limit. Now, what happens if I send 1,001 characters directly to the API?"
       },
       {
         "section": "ai_integration",
-        "heading": "Where the Magic Happens: Integrating AI",
-        "body": "The real fun starts when you bring AI into the mix. I've been using Next.js to build apps that don't just display data but actually 'think.' Whether I'm streaming responses from an LLM or building intelligent automation tools, the framework's ability to handle server-side logic securely means I can keep my API keys safe while delivering a snappy, interactive experience for the user."
+        "heading": "Where I check the request",
+        "body": "This is where I switch from the React component to the route handler. I want the server to reject that message before it calls the model. In Next.js I can put the limit in a small TypeScript file and import it in both places. If I change my mind about the 1,000 characters, I only have to change the number once."
       },
       {
         "section": "security",
-        "heading": "Security is Not an Afterthought",
-        "body": "As a builder, I believe that if it isn't secure, it isn't finished. Using Next.js allows me to leverage Server Components to keep sensitive logic off the client-side. By keeping my secrets on the server and using TypeScript to catch errors early, I can reduce the attack surface of my apps from day one."
+        "heading": "What stays on the server",
+        "body": "For a message that passes the check, the route handler uses my API key to call the AI provider. I can stream the reply back to the page as it comes in. The browser never needs the key."
       },
       {
         "section": "conclusion",
-        "heading": "What's Next?",
-        "body": "I'm still learning every day, but the combination of Next.js, TypeScript, and AI has opened doors I didn't even know existed. I'm not just building apps; I'm building my future as a developer, one commit at a time."
+        "heading": "What about exactly 1,000?",
+        "body": "This is the case I’d check first. Say the page lets you send up to 1,000 characters, but the server rejects anything greater than or equal to 1,000. Both use the same number. You can still end up with a counter telling you the message fits and an error when you click Send. I’d move the length check into that same file and share the function too."
       }
     ]
   },
   {
     "id": "ghosty-ai-collaborative-system-design",
-    "title": "Ghosty AI — A Real-Time Collaborative System Design Workspace",
+    "title": "How I built a shared canvas for Ghosty AI",
     "date": "2026-06-21",
     "category": "Development",
     "author": "Yordan Yordanov",
     "tags": ["Next.js", "AI", "Real-Time", "Liveblocks", "System Design"],
-    "description": "How Ghosty AI combines a live canvas, collaborative editing and streaming AI for system design sessions.",
+    "description": "How Ghosty AI turns a prompt into an editable diagram, keeps collaborators in sync and generates a spec from the current canvas.",
     "content": [
       {
         "section": "what_it_does",
-        "heading": "What It Does",
-        "body": "The core flow is straightforward. You sign in, create a project, and land in a canvas workspace. From there you can either start from scratch by dragging shapes — rectangles, diamonds, cylinders, hexagons — onto the canvas, or pick a starter template (monolith, microservices, event-driven, serverless) to get a head start. The interesting part is the AI Architect. You open the sidebar, type something like \"design a notification system with email, SMS, and push channels,\" and the agent generates a full architecture directly into the canvas — nodes, edges, labels, all of it. You and your collaborators can then move things around, relabel components, change colors, add connections, and keep iterating. Everything syncs in real time. Once the design looks right, you hit \"Generate Spec\" and the AI reads the current graph plus your chat history and produces a Markdown technical specification saved and available for download straight from the app."
+        "heading": "What happens after the AI draws the diagram?",
+        "body": "Ask Ghosty AI to design a notification system with email, SMS and push notifications. Now move a few boxes around, rename a service and let someone else add a connection. When you click Generate Spec, which version of the system should it describe?"
       },
       {
         "section": "stack",
-        "heading": "The Stack",
-        "body": "I built this with the tools I know best and a few new ones I wanted to learn. Next.js (App Router) handles the full-stack framework — server components, API routes, and server actions all in one place. React Flow powers the interactive canvas with nodes, edges, drag-and-drop, zoom, and pan. Liveblocks manages real-time collaboration — shared canvas state, live cursors, presence indicators, and room-scoped chat feeds. Clerk handles authentication including sign-in, sign-up, route protection, and user metadata for presence avatars. Drizzle ORM with Neon Postgres stores projects, collaborators, task run ownership, and spec metadata. Vercel Blob holds canvas snapshots and generated specs stored privately. Trigger.dev runs durable background tasks so both the design agent and the spec generator don't block the UI. The AI layer is powered by the Vercel AI SDK with GPT-4o-mini — structured generation for canvas architectures and free-form generation for Markdown specs. The interface is built with Tailwind CSS and shadcn/ui."
+        "heading": "What the agent puts on the canvas",
+        "body": "I use React Flow for the canvas. The AI Architect generates nodes and edges, so you can edit the result with the same tools you’d use if you drew it yourself. When you ask for a Markdown spec, the generator reads the current graph along with the chat history. That includes changes nobody typed into the chat."
       },
       {
         "section": "decision_liveblocks",
-        "heading": "Liveblocks as the Real-Time Source of Truth",
-        "body": "The canvas state lives in Liveblocks storage, not in my database. Postgres only stores the project metadata and a Vercel Blob URL for autosaved snapshots. This means the collaboration layer is fast and conflict-free, and the database stays simple. I didn't want to manage operational transforms or CRDTs myself — Liveblocks handles all of that, and wiring React Flow's node/edge state through useLiveblocksFlow gave me a fully collaborative canvas with relatively little glue code once I understood the model."
+        "heading": "Where the current diagram lives",
+        "body": "This was my first serious project with Liveblocks. The part that took me a while to get used to was leaving the live diagram out of Postgres. I connected React Flow to Liveblocks with useLiveblocksFlow. Liveblocks keeps the canvas in sync while Postgres tracks the project, its collaborators and a link to the saved snapshot in Vercel Blob."
       },
       {
         "section": "decision_background_tasks",
-        "heading": "Background Tasks for AI Generation",
-        "body": "Both the design agent and the spec generator run through Trigger.dev. The API route triggers the task, returns a run ID immediately (HTTP 202), and the frontend subscribes to updates via a scoped public token. The user sees live progress in the sidebar while the agent works. This keeps the request cycle short and the generation resilient — no timeout pressure, no lost work if the connection drops mid-generation."
+        "heading": "Why I return a run ID",
+        "body": "Drawing a diagram and writing a spec can both take a while. I run those jobs in Trigger.dev. The Next.js route starts the job and returns a run ID with an HTTP 202 response. The sidebar subscribes to progress updates, so the original request can finish while the agent is still working."
       },
       {
         "section": "decision_access_control",
-        "heading": "Server-Side Access Control Everywhere",
-        "body": "Every API route and workspace page checks project access through a shared hasProjectAccess function — owner or collaborator, case-insensitive email match. The workspace page itself is a Server Component that redirects unauthenticated users and renders an access-denied screen for unauthorized ones. There are no client-side-only gates. If a request reaches the server and the caller isn't authorized, they get nothing — not even a loading state."
+        "heading": "Who can open the project?",
+        "body": "Sharing a diagram also means deciding who gets to see it. I use the same hasProjectAccess check on the workspace page and the API routes. If you send someone a project URL, the server checks whether they own the project or were added as a collaborator."
       },
       {
         "section": "learnings",
-        "heading": "What I Learned",
-        "body": "This was my first serious project with Liveblocks, and the collaboration model took some trial and error to internalize. The AI agent pipeline taught me a lot about structured output — I started with generateObject but OpenAI rejected the JSON Schema for discriminated unions, so I switched to generateText with manual JSON extraction and Zod validation, including a retry on parse failure. It's less elegant but more reliable in practice. I also learned that AI-generated canvas layouts need work beyond just producing correct nodes and edges. Positioning and spacing matter a lot for readability, and that's something I'm still improving in the agent's prompt."
+        "heading": "Getting the model to draw something I could use",
+        "body": "I started with generateObject. OpenAI rejected the JSON Schema for the discriminated unions I was using, so I switched to generateText, extracted the JSON and checked it with Zod. I retry if parsing fails. That got me usable data, but a diagram can have every connection right and still be hard to read. I’m still working on how the agent spaces the nodes."
       },
       {
         "section": "conclusion",
-        "heading": "Try It",
-        "body": "The app is live at ghosty-ai.vercel.app. Sign up, create a project, and try prompting the AI Architect — or just drag some shapes around and see the real-time sync if you open a second browser tab."
+        "heading": "Try it in two tabs",
+        "body": "Open the same project in two tabs at ghosty-ai.vercel.app. Generate the notification system in one tab and rename a service in the other. Once the new name appears in both tabs, generate the spec and look for it there too."
       }
     ]
   },
   {
     "id": "pineforge-ai-pine-script-generator",
-    "title": "PineForge — An AI-Powered Pine Script Generator for TradingView Traders",
+    "title": "How I added an AI agent to PineForge without locking it out",
     "date": "2026-06-21",
     "category": "Development",
     "author": "Yordan Yordanov",
     "tags": ["Next.js", "AI", "Trading", "xAI", "Agents"],
-    "description": "How PineForge streams Pine Script generation, validation and strategy tooling for TradingView workflows.",
+    "description": "Why refining a Pine Script from inside Forge needs different handling from clicking Refine on the page.",
     "content": [
       {
         "section": "how_it_works",
-        "heading": "How It Works",
-        "body": "You land on the generator page, pick a strategy template or write your own description, set your account balance, and hit Generate. The right panel streams the Pine Script live as it's being written. Once it's done, you get syntax highlighting, a validation badge, and a one-click copy to paste straight into TradingView's Pine Editor. But generation is just the starting point. PineForge is built around the idea that strategies evolve. You can refine any script through a conversational follow-up — tell it to add a volume filter or switch from EMA to VWAP — and each refinement saves as a new version linked to the original. Your full history is searchable, taggable, and organized into collections."
+        "heading": "One stream per user",
+        "body": "In PineForge you can generate a TradingView script and ask for a change, like adding a volume filter. You can also ask Forge, the chat agent, to make that change for you. I limit each user to one active stream. So what happens when Forge is already streaming and needs to call Refine?"
       },
       {
         "section": "forge_agent",
-        "heading": "The Forge Agent",
-        "body": "The feature I'm most proud of is Forge — an AI strategy workflow agent that ties every PineForge capability into one conversational surface. Instead of clicking through separate tabs, you talk to the agent and it orchestrates everything: generate a script, run a health score on it, produce a backtesting checklist, create webhook templates for your broker, search your saved strategies, or refine an existing script — all in a single chat thread. Forge has persistent memory. It learns your preferred markets, timeframes, indicators, and risk tolerance across conversations, so it gets more useful over time. It also has guardrails — it's a strategy workflow tool, not a financial advisor. It won't give buy/sell recommendations, predict prices, or connect to brokers. Under the hood, the agent uses tool calling with seven tools that wrap PineForge's existing backend features. Each tool call shows up inline in the chat with a collapsible card so you can see exactly what the agent did and inspect the results."
+        "heading": "What Forge can do",
+        "body": "I started with a single page that streamed Pine Script as it was generated. By the time I added Forge, you could save scripts, compare versions and check a strategy’s structure. I wanted to be able to do that work in one conversation. Forge has seven tools, and you can open each tool call in the chat to see what it did."
       },
       {
         "section": "features",
-        "heading": "What Else Is In There",
-        "body": "Beyond the core generator and the Forge Agent, PineForge has a lot of depth. Strategy Health Score is an AI analysis that rates your script 1–10 on structural quality (not profitability) and flags specific risks like missing volume filters or tight stop placement. Backtesting Summary produces a structured research checklist with recommended timeframes, markets to test on, what to look for in the equity curve, and common failure modes for your strategy type. Alert Message Templates generates ready-to-use webhook JSON for 3Commas, Alertatron, WunderTrading, and custom setups alongside your Pine Script. Strategy DNA Fingerprint creates a deterministic procedural SVG badge for each script in your history, encoding its characteristics so you can visually scan a long list without reading titles. Comparison Reports let you select 2–3 scripts and the AI produces a structured comparison covering entry logic differences, risk profiles, and a coverage map. Strategy Variants quick-generates three alternatives after generation — tighter stops, wider stops, and an alternative indicator approach — each saved with lineage back to the original. Snapshot Export packages everything into a self-contained HTML file with syntax-highlighted Pine Script, health score, backtesting summary, alert templates, and a QR code. Works offline and prints cleanly."
+        "heading": "Which version am I looking at?",
+        "body": "Say you change an EMA to VWAP and then ask for a volume filter. Each refinement saves a new version linked to the previous one. You can go back and compare the last two scripts to see what the filter changed without mixing in the earlier edit."
       },
       {
         "section": "stack",
-        "heading": "The Stack",
-        "body": "Next.js (App Router) is the full-stack framework handling server components, API routes, and server actions. TypeScript and Zod validate every API input before any LLM call touches it. xAI Grok via the Vercel AI SDK handles streaming generation across multiple model tiers. Clerk provides auth with custom themed pages and route protection via a proxy middleware. Drizzle ORM with Neon Postgres stores scripts, collections, agent conversations, and memory profiles. Upstash Redis handles rate limiting — per-IP and per-user tier buckets — along with stream concurrency locks. The interface is built with Tailwind CSS and shadcn/ui in a terminal-themed dark UI with a light mode toggle. Shiki applies syntax highlighting post-stream to avoid layout shift during generation."
+        "heading": "Where the work happens",
+        "body": "The Next.js app streams model responses through the Vercel AI SDK. I keep the scripts and conversations in Postgres. For the question of whether you already have a stream running, I use a lock in Upstash Redis."
       },
       {
         "section": "architecture_zod",
-        "heading": "Zod Everywhere",
-        "body": "Every API route validates input with Zod before touching the LLM. Structured AI outputs — health scores, backtesting summaries, alert templates — go through a two-pass validation: a loose schema for the LLM call, then a strict schema before the response leaves the server. The client never sees unvalidated AI output. This two-pass approach lets the LLM be creative in how it fills the structure while still guaranteeing the shape the frontend expects."
+        "heading": "What comes back from a tool",
+        "body": "A health check gives you a score for the structure of the script. It tells you nothing about profitability. I use a loose schema when asking the model for the report and a stricter Zod schema before sending it to the page. That way the UI knows which fields it can display."
       },
       {
         "section": "architecture_rate_limiting",
-        "heading": "Rate Limiting and Entitlements as Separate Layers",
-        "body": "Upstash handles the daily quota as a shared bucket across all AI actions. Model entitlement is a separate check — free users are locked to the fastest model, and Pro models return 403 for free accounts. Stream concurrency is a third layer — one active stream per user via a Redis lock. All three run through a single protectAiRoute() wrapper so every AI endpoint has identical security without duplicating logic. This separation matters: mixing quota, entitlement, and concurrency into one check would make it impossible to give users clear error messages about which limit they hit."
+        "heading": "Why a request might stop",
+        "body": "You could have requests left for the day and still be using a model your plan doesn’t include. Or you could have access to that model and already have a stream running. I keep those checks separate inside protectAiRoute() because the message you need in each case is different."
       },
       {
         "section": "architecture_agent_tools",
-        "heading": "Forge Agent Tools Reuse Existing Backend Logic",
-        "body": "The seven tool executors are in-process equivalents of the existing API routes — they import the same system prompts, token budgets, and Zod schemas. So the agent's health score output is identical to what you'd get from the manual Health tab. No shape translation, no drift between agent and direct outputs. The refine tool is a special case: it skips the stream concurrency lock because the parent agent stream already holds it, and acquiring it again would deadlock."
+        "heading": "The lock Forge already holds",
+        "body": "When you click Refine yourself, the request needs to acquire the stream lock. When Forge calls Refine, the parent stream already holds it. Forge would be waiting for Refine to finish while Refine waited for Forge to release the lock. So the internal tool skips that second lock request."
       },
       {
         "section": "learnings",
-        "heading": "What I Learned",
-        "body": "Building PineForge taught me how to think in phases. The project went from a single-page generator to a 68-feature product with an AI agent, and the only reason it didn't collapse under its own weight is that every phase was specced before implementation started. Each feature has its own spec file, and the progress tracker is the source of truth for what's shipped and what's next. The Forge Agent specifically taught me about tool-calling architecture — how to structure tool contracts separately from executors, how to handle stream concurrency when tools themselves make LLM calls, and how to persist multi-turn conversations with atomic jsonb appends instead of loading and rewriting the full thread."
+        "heading": "What I could reuse",
+        "body": "The tools call the same backend logic as the individual features. I can change the prompt, token budget or validation schema for a health check in one place. With Refine, the important difference was who started the work. That determined who was responsible for the lock."
       },
       {
         "section": "conclusion",
-        "heading": "Try It",
-        "body": "PineForge is live at pine-forge.vercel.app. Try describing a strategy — something like \"RSI divergence on BTC 15-minute with a 2:1 risk-reward ratio\" — and see what comes out."
+        "heading": "Try the same edit both ways",
+        "body": "Generate a script at pine-forge.vercel.app. Try adding a volume filter from the page, then ask Forge to do it from the original version. Open the tool call and compare the saved scripts. I’d check which version each edit started from before comparing the code."
       }
     ]
   },
   {
     "id": "spec-driven-development",
-    "title": "Spec-Driven, Not Vibe-Driven: How I Build Real Projects with AI",
+    "title": "What I write down before I start a new AI coding session",
     "date": "2026-05-19",
     "category": "Development",
     "author": "Yordan Yordanov",
     "tags": ["Spec-Driven Development", "AI", "Workflow", "Process"],
-    "description": "The spec-driven workflow I use so AI-assisted builds stay aligned with reviewed product and architecture decisions.",
+    "description": "How I use project notes, feature specs and a progress tracker to pick up work on PineForge after a week away.",
     "content": [
       {
         "section": "intro",
-        "heading": "Where Vibe Coding Falls Apart",
-        "body": "When I started building with AI, I did what most people do — I described what I wanted, let the model generate code, and kept nudging it until things worked. That gets you surprisingly far on a weekend project. But the moment a project grows past a handful of features, vibe coding collapses. The AI forgets decisions you made three prompts ago, reintroduces bugs you already fixed, and quietly drifts away from your architecture because nothing is holding it to a plan. I learned this the hard way, watching a promising app turn into a tangle nobody — human or model — could reason about anymore."
+        "heading": "Where did I leave off?",
+        "body": "When I came back to PineForge after a week away, I could open the progress tracker and see what I’d finished and what was next. I didn’t have to go through the last chat to work out what I’d been thinking. I could point the coding agent to the same files."
       },
       {
         "section": "what_it_is",
-        "heading": "What Spec-Driven Development Means to Me",
-        "body": "Spec-driven development is simple to state: write the specs before you write the code, and treat those specs as the source of truth for both you and the AI. Instead of holding the plan in my head and dribbling it out one prompt at a time, I write it down — what the product is, how it's structured, what the conventions are, what's been built, and what's next. The model doesn't get to improvise the architecture. It reads the specs, works within them, and updates the tracker when something ships. The specs are the contract; the code is just the current implementation of that contract."
+        "heading": "What I used to keep in the chat",
+        "body": "When I started building with AI, I’d describe a feature, try the result and keep asking for changes until it worked. That got me quite far. The problem came when I had to explain a decision again or fix a bug I’d already fixed in an earlier session. I started writing those decisions down before asking for code."
       },
       {
         "section": "context_files",
-        "heading": "The Six Files I Build Around",
-        "body": "Every serious project I work on now lives on a small set of context files. There's a project overview — what the product is, who it's for, and the boundaries it won't cross. An architecture file documents the system design and the invariants every change has to respect. A code-standards file fixes conventions and file structure so the codebase stays consistent no matter how many sessions it takes. An AI workflow rules file tells the model how to behave in the repo — read the specs first, don't drift, ask before touching the data contract. A progress tracker is the single source of truth for what's shipped and what's next. And a UI context file holds the design tokens and component patterns so the interface stays coherent. Six files, and together they keep a large project from collapsing under its own weight."
+        "heading": "Where I put each decision",
+        "body": "I use six files on larger projects. The overview says what I’m building and who it’s for. Architecture covers how the parts fit together. I keep coding conventions and UI patterns in their own files so I can point to an existing example. The workflow rules tell the agent when to stop and ask me, especially before changing a data contract. The tracker tells us where to pick up."
       },
       {
         "section": "ai_contract",
-        "heading": "The Specs Are the AI's Contract",
-        "body": "The reason this works so well with AI is that a model is only as good as the context it's given. Drop it into a big codebase cold and it guesses. Hand it a clear set of specs and it stops guessing — it has the architecture, the conventions, and the history right there. I start most work sessions by pointing the model at the relevant spec files, and I end them by having it update the progress tracker. Because the rules are written down, the output is consistent across sessions and even across different models. The spec is what survives; the chat history is disposable."
+        "heading": "How I start and finish a session",
+        "body": "I point the agent to the files relevant to the feature and the spec for that piece of work. At the end I ask it to update the tracker. If we discussed a change and decided to leave it for later, I want to be able to tell that apart from something I can open and use today."
       },
       {
         "section": "results",
-        "heading": "What It Changed",
-        "body": "The clearest proof is PineForge. It went from a single-page generator to a sixty-eight-feature product with its own AI agent, and the only reason it didn't turn into spaghetti is that every phase was specced before a line of implementation was written. Each feature got its own small spec, the progress tracker stayed the source of truth, and the architecture file kept new features honest about the invariants. When I came back after a week away, I didn't have to reconstruct what I was thinking — the specs told me, and they told the AI too. Planning up front feels slower for the first hour. It is dramatically faster across the whole life of a project."
+        "heading": "How that worked on PineForge",
+        "body": "PineForge started as a single page for generating Pine Script. By the time it had 68 features, including its own agent, each feature had a small spec. If I wanted to check how refining a script was supposed to work, I could go straight to that spec. If I wanted to know whether it had shipped, I’d open the tracker."
       },
       {
         "section": "conclusion",
-        "heading": "Start Small",
-        "body": "You don't need six files to begin. Start with two: a short overview of what you're building, and a running progress tracker. Point your AI assistant at them before each session and have it keep them current. Once you feel how much steadier the work becomes, the rest of the files will earn their place naturally. Spec-driven development isn't bureaucracy — it's the difference between a project you can keep building on and one that quietly becomes unmaintainable."
+        "heading": "What I’d start with today",
+        "body": "For a new project I’d start with two files. Write a short overview of what you want to build and keep a running list of what’s done and what’s next. Then open a fresh chat. Can you pick up where you left off without pasting anything from the previous conversation?"
       }
     ]
   }

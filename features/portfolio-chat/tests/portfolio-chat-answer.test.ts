@@ -1,4 +1,5 @@
 // @vitest-environment node
+import articles from "@/articles/articles.json";
 import { expect, it, vi } from "vitest";
 import { chatStartersFor } from "../client/lib/chatStarters";
 import { isPortfolioRequest } from "../server/scope";
@@ -78,7 +79,7 @@ it("resolves AI Spec Blueprint for both turns without trusting the client title"
   for (const request of [{ ...article, page }, { page, history, message: "Обясни го накратко" }]) {
     const { selected, input } = prepared(request, portfolioKnowledge, budget);
     expect(selected[0].id).toBe("article:" + slug);
-    expect(selected[0].text).toContain("Chat History Is Not Project Architecture");
+    expect(selected[0].text).toContain(articles.find(item => item.id === slug)!.content[0].heading);
     expect(input.messages.slice(0, -1)).toEqual(request.history);
     expect(JSON.parse(input.messages.at(-1)!.content).question).toBe(request.message);
     expect(JSON.stringify(input)).not.toContain(page.title);

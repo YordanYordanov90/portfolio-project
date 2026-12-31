@@ -1,3 +1,4 @@
+import { shareImage } from "@/lib/share-image";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -65,13 +66,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       publishedTime: article.date,
       authors: [article.author],
       tags: article.tags,
-      images: ["/og.png"],
+      images: [shareImage(article.id, title)],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og.png"],
+      images: [shareImage(article.id, title)],
     },
   };
 }
@@ -96,7 +97,7 @@ export default async function ArticlePage({ params }: PageProps) {
     publisher: { "@id": `${SITE_ORIGIN}/#person` },
     mainEntityOfPage: `${SITE_ORIGIN}/blog/${article.id}`,
     url: `${SITE_ORIGIN}/blog/${article.id}`,
-    image: `${SITE_ORIGIN}/og.png`,
+    image: shareImage(article.id, article.title).url,
   };
 
   return (

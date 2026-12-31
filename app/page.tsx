@@ -4,10 +4,6 @@ import { portfolioChatEnabled } from "@/lib/portfolio-chat/enabled";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  openGraph: {
-    url: "/",
-    type: "website",
-  },
 };
 
 export default function Home() {

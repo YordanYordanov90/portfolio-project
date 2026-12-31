@@ -1,9 +1,12 @@
+import { shareImage } from "@/lib/share-image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import articles from "@/articles/articles.json";
 import type { Metadata } from "next";
 import { formatArticleDate } from "./format";
 import s from "./reading.module.css";
+
+const blogImage = shareImage("blog", "AI & Full-Stack Engineering Blog — Yordan Yordanov");
 
 export const metadata: Metadata = {
   title: "AI & Full-Stack Engineering Blog — Yordan Yordanov",
@@ -16,14 +19,14 @@ export const metadata: Metadata = {
       "Articles on building AI assistants, integrating language models, testing software and developing full-stack applications.",
     url: "/blog",
     type: "website",
-    images: ["/og.png"],
+    images: [blogImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "AI & Full-Stack Engineering Blog — Yordan Yordanov",
     description:
       "Articles on building AI assistants, integrating language models, testing software and developing full-stack applications.",
-    images: ["/og.png"],
+    images: [blogImage],
   },
 };
 

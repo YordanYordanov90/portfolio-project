@@ -1,3 +1,4 @@
+import { shareImage } from "@/lib/share-image";
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/space-grotesk/index.css";
 import "@fontsource-variable/manrope/index.css";
@@ -36,6 +37,8 @@ const websiteJsonLd = {
   inLanguage: "en",
 };
 
+const homeImage = shareImage("home", websiteJsonLd.name);
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
@@ -54,14 +57,8 @@ export const metadata: Metadata = {
       "Explore the AI assistants, web apps and developer tools I build, how I test them and the engineering decisions behind them.",
     siteName: "Yordan Yordanov",
     type: "website",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Yordan Yordanov — Full-Stack & AI Engineer",
-      },
-    ],
+    url: "/",
+    images: [homeImage],
   },
   twitter: {
     card: "summary_large_image",
@@ -69,7 +66,7 @@ export const metadata: Metadata = {
     description:
       "Explore the AI assistants, web apps and developer tools I build, how I test them and the engineering decisions behind them.",
     creator: "@yordanov_y_",
-    images: ["/og.png"],
+    images: [homeImage],
   },
 };
 

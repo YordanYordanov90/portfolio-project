@@ -57,6 +57,7 @@ export function SectionNavigation() {
     <nav className={s.jumps} aria-label="Portfolio sections" data-floating={active ? true : undefined}>
       {sections.map(({ id, label }) => (
         <Link key={id} href={id === "blog" ? "/blog" : `#${id}`}
+          prefetch={id === "blog" ? null : false}
           aria-current={active === id ? "location" : undefined}>
           {label}
         </Link>

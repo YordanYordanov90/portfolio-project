@@ -1,5 +1,5 @@
 import { shareImage } from "@/lib/share-image";
-import Link from "next/link";
+import { ArticleLink } from "@/components/article-link";
 import { ArrowUpRight } from "lucide-react";
 import articles from "@/articles/articles.json";
 import type { Metadata } from "next";
@@ -50,7 +50,7 @@ export default function BlogPage() {
           <article className={s.section} key={post.id}>
             <p className={s.meta}><time dateTime={post.date}>{formatArticleDate(post.date)}</time> <span aria-hidden="true">·</span> {post.category}</p>
             <h2 className={s.postTitle}>
-              <Link href={`/blog/${post.id}`}>{post.title} <ArrowUpRight aria-hidden="true" /></Link>
+              <ArticleLink href={`/blog/${post.id}`}>{post.title} <ArrowUpRight aria-hidden="true" /></ArticleLink>
             </h2>
             <p className={s.intro}>{getExcerpt("description" in post && post.description ? post.description : post.content[0].body)}</p>
           </article>

@@ -67,7 +67,13 @@ type Settings = {
   dpr?: number;
 };
 
-type Program = { program: WebGLProgram; uniforms: Record<string, WebGLUniformLocation | null> };
+type Program = {
+  program: WebGLProgram;
+  uniforms: Record<string, WebGLUniformLocation | null>;
+  settings?: Settings;
+  width?: number;
+  height?: number;
+};
 
 type Variant = { program: WebGLProgram | null; linked: Program | null; done: boolean };
 
@@ -438,8 +444,16 @@ const Galaxy = ({
       return rgb;
     };
     const colors = new Float32Array(MAX_COLORS * 3);
+    const updatePalette = (palette: string[]) => {
+      palette.forEach((value, index) => colors.set(parse(value, [1, 1, 1]), index * 3));
+    };
+    const getBackground = (s: Settings) => parse(s.backgroundColor, s.lightMode ? [1, 1, 1] : [0, 0, 0]);
+    updatePalette(initial.palette);
+    let background = getBackground(initial);
 
     const pointer = { x: 0.5, y: 0.5, inside: false };
+    let pendingMove: PointerEvent | null = null;
+    let bounds: DOMRect | undefined;
     const state = {
       time: 0,
       gloss: 0,
@@ -457,9 +471,6 @@ const Galaxy = ({
 
     const render = () => {
       const s = settingsRef.current;
-      s.palette.forEach((value, index) => colors.set(parse(value, [1, 1, 1]), index * 3));
-      const mode = s.lightMode ? (s.transparent ? 3 : 2) : s.transparent ? 1 : 0;
-      const background = parse(s.backgroundColor, s.lightMode ? [1, 1, 1] : [0, 0, 0]);
       const reveal = state.reveal;
       const palette = s.palette.length > 0;
       const repel = s.autoCenterRepulsion > 0 || (s.mouseRepulsion && s.repulsionStrength > 0 && state.active > 0);
@@ -471,36 +482,46 @@ const Galaxy = ({
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.useProgram(program.program);
       gl.bindVertexArray(vao);
+      // Uniform values belong to the linked program, including inactive variants.
+      if (program.settings !== s) {
+        const mode = s.lightMode ? (s.transparent ? 3 : 2) : s.transparent ? 1 : 0;
+        gl.uniform2f(u.uFocal, s.focal[0], s.focal[1]);
+        gl.uniform2f(u.uRotation, s.rotation[0], s.rotation[1]);
+        gl.uniform1f(u.uDensity, s.density);
+        gl.uniform1f(u.uHueShift, s.hueShift);
+        gl.uniform1f(u.uSpeed, s.speed);
+        gl.uniform1f(u.uFlareGain, s.glowIntensity * s.flareIntensity);
+        gl.uniform1f(u.uSaturation, s.saturation);
+        gl.uniform1f(u.uMouseRepulsion, s.mouseRepulsion ? 1 : 0);
+        gl.uniform1f(u.uTwinkleIntensity, s.twinkleIntensity);
+        gl.uniform1f(u.uRepulsionStrength, s.repulsionStrength);
+        gl.uniform1f(u.uAutoCenterRepulsion, s.autoCenterRepulsion);
+        gl.uniform1i(u.uLayers, s.layers);
+        gl.uniform3fv(u.uColors, colors);
+        gl.uniform1i(u.uColorCount, s.palette.length);
+        gl.uniform1f(u.uMode, mode);
+        gl.uniform3fv(u.uBackground, background);
+        gl.uniform1f(u.uOpacity, s.opacity);
+        program.settings = s;
+      }
+      if (program.width !== canvas.width || program.height !== canvas.height) {
+        gl.uniform2f(u.uResolution, canvas.width, canvas.height);
+        program.width = canvas.width;
+        program.height = canvas.height;
+      }
+
       gl.uniform1f(u.uTime, state.time);
-      gl.uniform2f(u.uResolution, canvas.width, canvas.height);
-      gl.uniform2f(u.uFocal, s.focal[0], s.focal[1]);
-      gl.uniform2f(u.uRotation, s.rotation[0], s.rotation[1]);
       gl.uniform1f(u.uGloss, state.gloss);
       gl.uniform1f(u.uDepth, state.depth);
-      gl.uniform1f(u.uDensity, s.density);
-      gl.uniform1f(u.uHueShift, s.hueShift);
-      gl.uniform1f(u.uSpeed, s.speed);
       gl.uniform2f(u.uMouse, state.mx, state.my);
       const stretch = 1 + state.boost * 5;
       gl.uniform1f(u.uStarGlow, (0.05 * s.glowIntensity * s.starSize) / Math.pow(stretch, 0.6));
-      gl.uniform1f(u.uFlareGain, s.glowIntensity * s.flareIntensity);
       gl.uniform1f(u.uSquash, 1 - 1 / (stretch * stretch));
-      gl.uniform1f(u.uSaturation, s.saturation);
-      gl.uniform1f(u.uMouseRepulsion, s.mouseRepulsion ? 1 : 0);
-      gl.uniform1f(u.uTwinkleIntensity, s.twinkleIntensity);
       gl.uniform1f(u.uRotationAngle, state.angle);
-      gl.uniform1f(u.uRepulsionStrength, s.repulsionStrength);
       gl.uniform1f(u.uMouseActiveFactor, state.active);
-      gl.uniform1f(u.uAutoCenterRepulsion, s.autoCenterRepulsion);
-      gl.uniform1i(u.uLayers, s.layers);
-      gl.uniform3fv(u.uColors, colors);
-      gl.uniform1i(u.uColorCount, s.palette.length);
       gl.uniform1f(u.uWarp, state.boost);
       const fade = Math.min(1, reveal / 0.35);
       gl.uniform1f(u.uReveal, fade * fade * (3 - 2 * fade));
-      gl.uniform1f(u.uMode, mode);
-      gl.uniform3fv(u.uBackground, background);
-      gl.uniform1f(u.uOpacity, s.opacity);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
@@ -530,6 +551,10 @@ const Galaxy = ({
       state.boost *= Math.exp(-dt * 1.3);
       if (state.boost < 0.001) state.boost = 0;
 
+      if (pendingMove) {
+        locate(pendingMove);
+        pendingMove = null;
+      }
       const follow = 1 - Math.exp(-dt / 0.325);
       const engaged = s.mouseInteraction && pointer.inside && !reduce;
       if (engaged) {
@@ -550,19 +575,24 @@ const Galaxy = ({
       if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
     };
 
-    const resize = () => {
+    const resize = (forceRender = false) => {
+      // The fixed backdrop stays in viewport coordinates while the page scrolls.
+      bounds = undefined;
       const s = settingsRef.current;
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
       const ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.round(width * ratio));
-      canvas.height = Math.max(1, Math.round(height * ratio));
+      const nextWidth = Math.max(1, Math.round(width * ratio));
+      const nextHeight = Math.max(1, Math.round(height * ratio));
+      if (!forceRender && canvas.width === nextWidth && canvas.height === nextHeight) return;
+      if (canvas.width !== nextWidth) canvas.width = nextWidth;
+      if (canvas.height !== nextHeight) canvas.height = nextHeight;
       render();
       wake();
     };
 
     const locate = (event: PointerEvent) => {
-      const rect = container.getBoundingClientRect();
+      const rect = bounds ??= container.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
       pointer.inside = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
@@ -571,24 +601,26 @@ const Galaxy = ({
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      locate(event);
+      pendingMove = event;
       wake();
     };
 
     const onPointerDown = (event: PointerEvent) => {
       const s = settingsRef.current;
+      pendingMove = null;
       locate(event);
       if (!pointer.inside || !s.clickWarp || reduce) return;
       state.boost = Math.min(1.6, state.boost + 1);
       wake();
     };
 
-    const onPointerUp = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') pointer.inside = false;
+    const onPointerLeave = () => {
+      pendingMove = null;
+      pointer.inside = false;
     };
 
-    const onPointerLeave = () => {
-      pointer.inside = false;
+    const onPointerUp = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') onPointerLeave();
     };
 
     const onVisibility = () => {
@@ -596,7 +628,7 @@ const Galaxy = ({
       wake();
     };
 
-    const resizeObserver = new ResizeObserver(resize);
+    const resizeObserver = new ResizeObserver(() => resize());
     resizeObserver.observe(container);
     const intersection = new IntersectionObserver(entries => {
       visible = entries.some(entry => entry.isIntersecting);
@@ -612,7 +644,7 @@ const Galaxy = ({
     window.addEventListener('pointercancel', onPointerUp, { passive: true });
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onVisibility);
-    resize();
+    resize(true);
 
     const repelling = initial.autoCenterRepulsion > 0 || (initial.mouseInteraction && initial.mouseRepulsion);
     const tinted = initial.palette.length > 0;
@@ -620,12 +652,20 @@ const Galaxy = ({
     if (repelling) entry(tinted, true, false);
     if (repelling && initial.clickWarp) entry(tinted, true, true);
 
-    let lastDpr = settingsRef.current.dpr;
+    let previous = initial;
     wakeRef.current = () => {
       const s = settingsRef.current;
-      if (s.dpr !== lastDpr) {
-        lastDpr = s.dpr;
-        resize();
+      if (s.palette.length !== previous.palette.length ||
+          s.palette.some((value, index) => value !== previous.palette[index])) {
+        updatePalette(s.palette);
+      }
+      if (s.backgroundColor !== previous.backgroundColor || s.lightMode !== previous.lightMode) {
+        background = getBackground(s);
+      }
+      const dprChanged = s.dpr !== previous.dpr;
+      previous = s;
+      if (dprChanged) {
+        resize(true);
         return;
       }
       if (!raf) render();

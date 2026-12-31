@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArticleLink } from "@/components/article-link";
 import { ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import articles from "@/articles/articles.json";
@@ -42,9 +43,9 @@ function ProjectRow({ project, preview = false }: { project: PortfolioProject; p
           <ArrowUpRight aria-hidden="true" />
         </a>
         {project.article && (
-          <Link className={s.caseLink} href={project.article}>
+          <ArticleLink className={s.caseLink} href={project.article}>
             {project.title} case study <ArrowUpRight aria-hidden="true" />
-          </Link>
+          </ArticleLink>
         )}
       </div>
     </article>
@@ -69,7 +70,7 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
       <a href="#selected-work" className={s.skip}>Skip to selected work</a>
       <div className={s.stack}>
         <header id="profile-intro" className={s.section}>
-          <Image className={s.avatar} src={PROFILE_IMAGE} alt="" width={116} height={116} preload />
+          <Image className={s.avatar} src={PROFILE_IMAGE} alt="" width={116} height={116} loading="eager" />
           <h1>{IDENTITY.name}</h1>
           <strong className={s.role}>{IDENTITY.role}</strong>
           <p>{IDENTITY.hero}</p>
@@ -93,7 +94,7 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
             <p>{ghosty.summary}</p>
             <figure className={s.preview}>
               <Image src={ghosty.image} alt="Ghosty AI account creation screen" width={2422} height={1430}
-                sizes="(max-width: 720px) 94vw, 660px" />
+                sizes="(max-width: 720px) 94vw, 660px" preload fetchPriority="high" />
               <figcaption>
                 <strong>Edge case</strong> What if someone opens a shared URL without an invite?
                 Ghosty checks access on the server before it loads the canvas.
@@ -104,9 +105,9 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
                 Explore Ghosty AI <ArrowUpRight aria-hidden="true" />
               </a>
               {ghosty.article && (
-                <Link className={s.textLink} href={ghosty.article}>
+                <ArticleLink className={s.textLink} href={ghosty.article}>
                   Ghosty AI case study <ArrowUpRight aria-hidden="true" />
-                </Link>
+                </ArticleLink>
               )}
             </div>
           </section>
@@ -121,9 +122,9 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
             <div className={s.featuredActions}>
               <OpenAssistantButton enabled={chatEnabled} />
               {assistant.article && (
-                <Link className={s.textLink} href={assistant.article}>
+                <ArticleLink className={s.textLink} href={assistant.article}>
                   Assistant case study <ArrowUpRight aria-hidden="true" />
-                </Link>
+                </ArticleLink>
               )}
               <a className={s.textLink} href={assistant.link}>
                 View source on GitHub <Github aria-hidden="true" />
@@ -190,7 +191,7 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
           <h2 id="blog-title">Latest articles</h2>
           <div className={s.articleList}>
             {recentArticles.map(article => (
-              <Link key={article.id} href={`/blog/${article.id}`} className={s.articleLink}>
+              <ArticleLink key={article.id} href={`/blog/${article.id}`} className={s.articleLink}>
                 <span>
                   <time dateTime={article.date}>
                     {new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(article.date))}
@@ -198,7 +199,7 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
                   <strong>{article.title}</strong>
                 </span>
                 <ArrowUpRight aria-hidden="true" />
-              </Link>
+              </ArticleLink>
             ))}
           </div>
           <Link className={s.textLink} href="/blog">View all articles <ArrowUpRight aria-hidden="true" /></Link>

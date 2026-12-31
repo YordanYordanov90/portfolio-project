@@ -32,6 +32,17 @@ describe("ChatWidget (simulated transport)", () => {
     vi.restoreAllMocks();
   });
 
+  it("prepares messaging only when the panel opens, without sending a request", async () => {
+    const user = userEvent.setup();
+    const prepareSend = vi.fn();
+    const sendMessage = vi.fn();
+    render(<ChatWidget {...baseProps} prepareSend={prepareSend} sendMessage={sendMessage} />);
+    expect(prepareSend).not.toHaveBeenCalled();
+    await openPanel(user);
+    expect(prepareSend).toHaveBeenCalledOnce();
+    expect(sendMessage).not.toHaveBeenCalled();
+  });
+
   it("opens from the AI prompt and hides it while open", async () => {
     const user = userEvent.setup();
     render(<ChatWidget {...baseProps} />);

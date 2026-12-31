@@ -14,7 +14,7 @@ interface ArticleContent {
   heading: string;
   link?: string;
   body: string;
-  figures?: { src: string; width: number; height: number; alt: string; caption: string }[];
+  figures?: { src: string; preview?: string; width: number; height: number; alt: string; caption: string }[];
   links?: { href: string; label: string }[];
 }
 
@@ -143,10 +143,10 @@ export default async function ArticlePage({ params }: PageProps) {
                 <p>{section.body}</p>
                 {section.figures && (
                   <div className={s.figures}>
-                    {section.figures.map(({ src, width, height, alt, caption }) => (
+                    {section.figures.map(({ src, preview, width, height, alt, caption }) => (
                       <figure key={src}>
                         <a href={src} aria-label={`View full size: ${alt}`}>
-                          <Image src={src} width={width} height={height} alt={alt} unoptimized />
+                          <Image src={preview ?? src} width={width} height={height} alt={alt} unoptimized />
                         </a>
                         <figcaption>{caption}</figcaption>
                       </figure>

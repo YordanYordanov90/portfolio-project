@@ -1,59 +1,19 @@
-/* Hallmark · macrostructure: Marquee Hero · tone: technical glass · anchor hue: silver · studied: yes · DNA-source: url */
 @import "tailwindcss";
 
 :root {
-  --background: #080808;
-  --background-raised: #18191d;
-  --background-soft: #202228;
-  --foreground: #f9fafb;
-  --card: #1b1d22;
-  --card-foreground: #f9fafb;
-  --border: #343943;
-  --border-strong: #5b6270;
-  --muted: #202228;
-  --muted-foreground: #a8afbd;
   --glass-surface: color-mix(in srgb, var(--background-raised) 72%, transparent);
   --glass-surface-strong: color-mix(in srgb, var(--background-raised) 88%, transparent);
   --glass-border: color-mix(in srgb, var(--foreground) 14%, transparent);
   --glass-shadow: 0 18px 48px rgb(0 0 0 / 22%);
   --error: oklch(68% 0.16 25);
-  --success: oklch(72% 0.12 155);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms;
-  --dur-short: 220ms;
-  --dur-long: 420ms;
   --radius-button: 0.25rem;
-  --radius-card: 1.25rem;
-  --space-xs: 0.5rem;
-  --space-sm: 0.75rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2.5rem;
-  --space-2xl: 4rem;
-  /* System stacks keep production builds deterministic when external font fetching is unavailable. */
-  --font-display: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
-  --z-base: 1;
-  --z-raised: 10;
-  --z-sticky: 200;
-  --header-height: 4.5rem;
 }
 
 html {
   color-scheme: dark;
   background-color: var(--background);
   scroll-behavior: smooth;
-  overflow-x: clip;
-}
-
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-body);
-  overflow-x: clip;
 }
 
 .site-shell {
@@ -62,34 +22,9 @@ body {
 }
 
 .site-shell::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  height: min(54rem, 86svh);
-  background-image:
-    linear-gradient(180deg, color-mix(in srgb, var(--background) 36%, transparent), var(--background) 88%),
-    url("/background.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.24;
-  pointer-events: none;
-  mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
-}
-
-.site-shell::after {
-  content: "";
-  position: absolute;
-  inset: var(--header-height) 0 auto;
-  z-index: -1;
-  height: min(36rem, 66svh);
-  background: radial-gradient(
-    ellipse 48% 55% at 18% 16%,
-    color-mix(in srgb, var(--primary) 10%, transparent),
-    transparent 72%
-  );
-  pointer-events: none;
 }
 
 @theme {
@@ -131,22 +66,7 @@ body::before {
 }
 
 .btn-primary {
-  display: inline-flex;
   height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-button);
-  background-color: var(--primary);
-  padding-inline: var(--space-lg);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--primary-foreground);
-  white-space: nowrap;
-  transition: transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
-}
-
-.btn-primary:active {
-  transform: translateY(1px);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -156,21 +76,7 @@ body::before {
 }
 
 .btn-secondary {
-  display: inline-flex;
   height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-button);
-  border: 1px solid var(--border);
-  padding-inline: var(--space-lg);
-  font-size: 0.875rem;
-  color: var(--foreground);
-  white-space: nowrap;
-  transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-}
-
-.btn-secondary:active {
-  transform: translateY(1px);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -225,10 +131,6 @@ body::before {
   }
 }
 
-.section-anchor {
-  scroll-margin-top: var(--header-height);
-}
-
 .btn-content {
   transition: filter 180ms var(--ease-out), opacity 180ms var(--ease-out),
     transform 180ms var(--ease-out);
@@ -239,30 +141,10 @@ body::before {
   opacity: 0.6;
 }
 
-.focus-ring:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
-
-.grain-line {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--border) 20%,
-    var(--border) 80%,
-    transparent
-  );
-  height: 1px;
-}
-
 .mobile-menu {
-  transform-origin: top center;
-  /* Keep the menu fully opaque so underlying sections never compete with its links. */
+  /* Opaque fallback for browsers without color-mix(). */
   background: var(--background);
-  -webkit-backdrop-filter: blur(16px) saturate(120%);
-  backdrop-filter: blur(16px) saturate(120%);
   z-index: 1;
-  transition: transform 200ms var(--ease-out), opacity 180ms var(--ease-out);
 }
 
 .mobile-menu[data-open="false"] {
@@ -274,8 +156,6 @@ body::before {
 }
 
 .mobile-menu[data-open="true"] {
-  transform: scaleY(1);
-  opacity: 1;
   visibility: visible;
 }
 
@@ -284,9 +164,6 @@ body::before {
 }
 
 .glass-panel {
-  background: var(--glass-surface);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
   -webkit-backdrop-filter: blur(18px) saturate(120%);
   backdrop-filter: blur(18px) saturate(120%);
 }
@@ -309,8 +186,6 @@ body::before {
   background-color: var(--glass-surface);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out),
-    background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -321,66 +196,14 @@ body::before {
   }
 }
 
-/* Hallmark · technical portfolio surface */
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  font-style: normal;
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-
 .site-header {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: var(--z-sticky);
   width: 100%;
-  border-bottom: 1px solid var(--glass-border);
-  background: color-mix(in srgb, var(--background) 76%, transparent);
   -webkit-backdrop-filter: blur(16px) saturate(120%);
   backdrop-filter: blur(16px) saturate(120%);
 }
 
 .site-header.is-scrolled {
   background: var(--glass-surface-strong);
-}
-
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  color: var(--foreground);
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-.wordmark__mark {
-  display: grid;
-  width: 1.5rem;
-  height: 1.5rem;
-  place-items: center;
-  border: 1px solid var(--primary);
-  border-radius: 50%;
-  color: var(--primary);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-}
-
-.header-cv {
-  min-height: 2.25rem;
-  align-items: center;
-  border: 1px solid color-mix(in srgb, var(--primary) 72%, var(--glass-border));
-  border-radius: var(--radius-button);
-  padding-inline: var(--space-md);
-  color: var(--primary);
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
 }
 
 .header-cv:hover {

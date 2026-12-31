@@ -5,7 +5,7 @@ import "@fontsource-variable/manrope/index.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 import "../tokens.css";
-import "./new-ui.css";
+import "./shared-ui.css";
 import { PortfolioChatHost } from "@/components/portfolio-chat-host";
 import { articleTitles } from "@/lib/portfolio-chat/knowledge";
 import { portfolioChatEnabled } from "@/lib/portfolio-chat/enabled";

@@ -1,4 +1,5 @@
 // @vitest-environment node
+import articles from "@/articles/articles.json";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { chatLimits } from "../shared/limits";
 import { POST } from "@/app/api/chat/route";
@@ -8,6 +9,7 @@ vi.mock("server-only", () => ({}));
 
 const slug = "ai-spec-blueprint-system-definition-layer";
 const article = articleTitles.find(item => item.id === slug)!;
+const heading = articles.find(item => item.id === slug)!.content[0].heading;
 const body = {
   message: "Summarize this article",
   history: [],
@@ -45,8 +47,7 @@ it.each([undefined, "false", "1", "TRUE"])("rejects disabled POST without extern
 });
 
 it("streams the Step 8 article after both Redis checks with server-selected evidence", async () => {
-  const title = "Chat History Is Not Project Architecture";
-  const citations = [{ id: "article:" + slug, claim: title, quote: title }];
+  const citations = [{ id: "article:" + slug, claim: heading, quote: heading }];
   const delta = { content: JSON.stringify(citations[0]) };
   const choices = [{ index: 0, delta, finish_reason: "stop" }];
   network.mockResolvedValueOnce(admitted()).mockResolvedValueOnce(admitted())
@@ -103,7 +104,7 @@ it.each([1, 2, 3])("stops without retries on service failure at call %i", async 
 });
 
 it("preserves partial output without publishing sources after a provider interruption", async () => {
-  const content = JSON.stringify({ id: "article:" + slug, claim: "Partial answer", quote: "Chat History Is Not Project Architecture" }) + "\n";
+  const content = JSON.stringify({ id: "article:" + slug, claim: "Partial answer", quote: heading }) + "\n";
   const choices = [{ index: 0, delta: { content }, finish_reason: null }];
   const stream = "data: " + JSON.stringify({ choices }) + "\n\ndata: invalid\n\n";
   network.mockResolvedValueOnce(admitted()).mockResolvedValueOnce(admitted())
@@ -220,8 +221,8 @@ it.each([
 it("does not stream a second unsafe record after a supported first claim", async () => {
   const cited = {
     id: "article:" + slug,
-    quote: "Chat History Is Not Project Architecture",
-    claim: "AI Spec Blueprint defines architecture before agent-written code.",
+    quote: "Blueprint lets me leave that choice open while I review the rest of the architecture.",
+    claim: "AI Spec Blueprint lets you leave decisions open during review.",
   };
   replyWith(JSON.stringify(cited) + "\n", "console.", "log(123)");
   const output = await (await POST(request())).text();

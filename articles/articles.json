@@ -17,6 +17,22 @@
         "section": "missing-link",
         "heading": "Where did the Blog link go?",
         "body": "I asked Codex to simplify my portfolio. A design audit had suggested trimming the navigation, so we went from five links to three. The header looked cleaner. Then I wanted to open my own blog and had to ask where the button had gone. We’d saved a few pixels and added a search task. I put Blog back.",
+        "figures": [
+          {
+            "src": "/articles/less-is-more/navigation-before.png",
+            "width": 320,
+            "height": 262,
+            "alt": "Profile card above Work, Services and Contact.",
+            "caption": "Before — Three links looked tidy. Readers had to scroll to find my writing."
+          },
+          {
+            "src": "/articles/less-is-more/navigation-after.png",
+            "width": 375,
+            "height": 268,
+            "alt": "Open header with Blog between Services and Contact.",
+            "caption": "After — I removed the frame and put Blog back within one tap."
+          }
+        ],
         "links": [
           {
             "href": "/downloads/less-is-more.zip",
@@ -32,12 +48,44 @@
       {
         "section": "cards",
         "heading": "The part worth copying was already on the page",
-        "body": "Almost every section sat inside a glass card. Farther down the page, the project list used thin dividers and open space. I liked that part enough to ask what the entire site would look like that way. We tried it on the homepage and blog. The headings and spacing still made the groups clear. The cards stayed gone."
+        "body": "Almost every section sat inside a glass card. Farther down the page, the project list used thin dividers and open space. I liked that part enough to ask what the entire site would look like that way. We tried it on the homepage and blog. The headings and spacing still made the groups clear. The cards stayed gone.",
+        "figures": [
+          {
+            "src": "/articles/less-is-more/project-before.png",
+            "width": 375,
+            "height": 425,
+            "alt": "Ghosty AI inside a rounded card with a featured project label and a diagram of a web app, API and data.",
+            "caption": "Before — The card and label said this project mattered. The diagram could have belonged to almost any app."
+          },
+          {
+            "src": "/articles/less-is-more/project-after.png",
+            "width": 375,
+            "height": 478,
+            "alt": "Ghosty AI heading, account creation screen and a question about opening a shared URL without an invitation.",
+            "caption": "After — The heading does the grouping. The screenshot and access question show what I built and how I think about it."
+          }
+        ]
       },
       {
         "section": "contrast",
         "heading": "Sometimes I had to add something",
-        "body": "I liked the silver palette, but a case study link looked almost like body text until I hovered over it. Try discovering that on a phone. We gave text links a pale blue accent that’s visible at rest. The glow and little arrow movement are still there for people using a mouse. Now the link is recognizable before anyone interacts with it."
+        "body": "I liked the silver palette, but a case study link looked almost like body text until I hovered over it. Try discovering that on a phone. We gave text links a pale blue accent that’s visible at rest. The glow and little arrow movement are still there for people using a mouse. Now the link is recognizable before anyone interacts with it.",
+        "figures": [
+          {
+            "src": "/articles/less-is-more/link-before.png",
+            "width": 234,
+            "height": 116,
+            "alt": "Silver Ghosty AI case study link below the Explore Ghosty AI button.",
+            "caption": "Before — The link and the button label share the same silver tone."
+          },
+          {
+            "src": "/articles/less-is-more/link-after.png",
+            "width": 234,
+            "height": 116,
+            "alt": "Pale blue Ghosty AI case study link below the same silver button.",
+            "caption": "After — The blue link stands out even when no one is hovering."
+          }
+        ]
       },
       {
         "section": "personality",

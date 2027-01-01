@@ -12,6 +12,7 @@ import { portfolioChatEnabled } from "@/lib/portfolio-chat/enabled";
 import { SiteChrome } from "@/components/site-chrome";
 import { SOCIAL_LINKS } from "@/lib/constants";
 import { SITE_ORIGIN } from "@/lib/site-origin";
+import { Analytics } from "@vercel/analytics/next"
 
 export const viewport: Viewport = {
   themeColor: "#080808",
@@ -77,6 +78,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+     
       <body
         className="antialiased min-h-screen bg-background text-foreground"
       >
@@ -90,6 +92,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
+        <Analytics />
       </body>
     </html>
   );

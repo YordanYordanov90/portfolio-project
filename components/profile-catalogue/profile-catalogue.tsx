@@ -116,7 +116,7 @@ export function ProfileCatalogue({ chatEnabled = false }: ProfileCatalogueProps)
         {assistant && (
           <section className={s.section} aria-labelledby="assistant-title">
             <Image className={s.assistantPreview} src={assistant.image} alt={assistant.imageAlt}
-              width={1440} height={940} sizes="540px" />
+              width={1440} height={824} sizes="540px" />
             <h2 id="assistant-title">{assistant.title}</h2>
             <p>{assistant.summary}</p>
             <div className={s.featuredActions}>

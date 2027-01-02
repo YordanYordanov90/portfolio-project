@@ -1,5 +1,59 @@
 [
   {
+    "id": "vynfrm-responsive-previews",
+    "title": "How Vynfrm keeps your place when you switch sizes",
+    "date": "2027-01-02",
+    "category": "Case study",
+    "author": "Yordan Yordanov",
+    "tags": [
+      "Responsive design",
+      "React",
+      "TypeScript"
+    ],
+    "description": "On a phone, Vynfrm shows one preview at a time. Here’s how I kept the other layouts available without loading all three up front.",
+    "content": [
+      {
+        "section": "comparison",
+        "heading": "Where did the menu go?",
+        "body": "Look at the top of the MŌRA example in Vynfrm. At 768 pixels wide you can still see the navigation links. At 390 you get a Menu button. Somewhere between the two, the layout changed. How far do you have to go from 768 to find it? One pixel.",
+        "figures": [
+          {
+            "src": "/projects/vynfrm.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Vynfrm showing the Casa Alba project in desktop, tablet and phone layouts",
+            "caption": "The tablet keeps the links even though the project title already wraps onto two lines."
+          }
+        ]
+      },
+      {
+        "section": "switching",
+        "heading": "What happens when you go back to Phone?",
+        "body": "On a phone I only show one preview at a time. Imagine you paste your site’s URL, scroll halfway down the Phone preview to check a pricing table, then tap Tablet. When you tap Phone again, you want to be looking at that table. If I replace the frame every time you switch, you’re back at the top of the page.",
+        "figures": [
+          {
+            "src": "/articles/vynfrm/phone.webp",
+            "width": 390,
+            "height": 844,
+            "alt": "Vynfrm on a phone with Phone selected above the MŌRA preview",
+            "caption": "On a narrow screen, the three sizes share the same space."
+          }
+        ]
+      },
+      {
+        "section": "frames",
+        "heading": "Each size gets its own frame",
+        "body": "I keep track of which sizes you’ve opened for the current URL. On a narrow screen, if you only use Phone, the browser loads your site once. Tap Tablet and I add a second iframe. The first one stays on the page, hidden, so the browser keeps your scroll position. Desktop can wait until you need it."
+      },
+      {
+        "section": "try",
+        "heading": "Try Vynfrm",
+        "body": "To see the menu change, scroll down to Find the breakpoint, focus the slider at 768 pixels and press the left arrow once.",
+        "link": "https://www.vynfrm.dev/"
+      }
+    ]
+  },
+  {
     "id": "less-is-more",
     "title": "Less Is More, a Codex skill for deciding what to keep",
     "date": "2026-12-31",
@@ -259,10 +313,10 @@
             "caption": "Paper · Home and answer states"
           },
           {
-            "src": "/articles/assistant/desktop.png",
-            "preview": "/articles/assistant/desktop.webp",
+            "src": "/articles/assistant/desktop-galaxy.png",
+            "preview": "/articles/assistant/desktop-galaxy.webp",
             "width": 1440,
-            "height": 940,
+            "height": 824,
             "alt": "Desktop chat with the Living Orb’s eyes visible in the header and the launcher below the panel.",
             "caption": "Implementation · Desktop at 1440 px"
           }

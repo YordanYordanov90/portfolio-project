@@ -29,6 +29,7 @@ export const TECH_STACK = [
 
 /** Selected-work section order (excludes featured Ghosty and the assistant card). */
 export const CATALOGUE_WORK_ORDER = [
+  "vynfrm",
   "waveless",
   "finerel",
   "pineforge",
@@ -78,10 +79,21 @@ export const PROJECTS = [
     summary:
       "I built the assistant on this site to answer questions about my work. It uses published sources, streams replies and links you to the relevant project or article. I tested how it handles unrelated requests, interrupted replies and keyboard navigation.",
     focus: "Conversational UI and accessibility",
-    image: "/articles/assistant/desktop.png",
+    image: "/articles/assistant/desktop-galaxy.png",
     imageAlt: "Portfolio homepage with the assistant open",
     link: "https://github.com/YordanYordanov90/portfolio-project",
     article: "/blog/ai-portfolio-assistant",
+  },
+  {
+    id: "vynfrm",
+    title: "Vynfrm",
+    status: "Live product",
+    summary: "Paste a URL to compare desktop, tablet and phone layouts side by side.",
+    focus: "Responsive layout testing",
+    image: "/projects/vynfrm.webp",
+    imageAlt: "Vynfrm showing the MŌRA website at three widths",
+    link: "https://www.vynfrm.dev/",
+    article: "/blog/vynfrm-responsive-previews",
   },
   {
     id: "waveless",
